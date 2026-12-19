@@ -44,6 +44,7 @@ CPP = (["cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug", "cmake --build build --c
 UNITTEST = "python -m unittest discover -s tests -v"
 COMMANDS = {
     "python": (["python -m compileall -q tools tests"], [UNITTEST]),
+    "updater": (['python -m pip install -e ".[dev]"'], ["python -m pytest tests -q"]),
     "node-server": (["npm ci", "npm run typecheck", "npm run build"], ["npm test"]),
     "node-web": (["npm ci", "npm run typecheck", "npm run build"], ["npm test"]),
     "sdk": (["npm --prefix typescript ci", "npm --prefix typescript run typecheck"], [UNITTEST, "npm --prefix typescript test"]),
@@ -390,6 +391,73 @@ managed_components/
     }
 
 
+# ---- the updater: pytest, a virtual environment of its own and no hardware -------------------------------------------------------------------------
+UPDATER = "SYNWAVE-UPDATER"
+
+
+def updater_files(checkout: str, setup_python: str) -> dict[str, str]:
+    """The workflow and the launchers of the updater, which replace the ones of the other repositories."""
+    head = "# SYNWAVE - written by the generators of SYNWAVE-DOCS; do not edit this copy.\n"
+    files = {".github/workflows/ci.yml": head + f"""name: SYNWAVE updater CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{{{ github.workflow }}}}-${{{{ github.ref }}}}
+  cancel-in-progress: ${{{{ github.ref != 'refs/heads/main' }}}}
+
+jobs:
+  baseline:
+    name: Validate, lint and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: {checkout}
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: {setup_python}
+        with:
+          python-version: "3.11"
+      - name: Validate manifest and documents
+        run: python tools/synwave_ci_validate.py
+      - name: Install the development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Lint and type-check
+        run: |
+          python -m ruff check src tests
+          python -m mypy
+      - name: Test
+        run: python -m pytest tests -q
+"""}
+    steps = {"build": [("pip", 'install -e ".[dev,gui]"')], "test": [("pytest", "tests -q")],
+             "build-test": [("pip", 'install -e ".[dev,gui]"'), ("ruff", "check src tests"), ("mypy", ""), ("pytest", "tests -q")]}
+    for script, lines in steps.items():
+        sh = ["#!/usr/bin/env bash", "# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", "set -euo pipefail",
+              'cd "$(dirname "${BASH_SOURCE[0]}")"', "[ -d .venv ] || python3 -m venv .venv", "source .venv/bin/activate"]
+        bat = ["@echo off", "REM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", 'cd /d "%~dp0"',
+               "if not exist .venv\\Scripts\\python.exe py -3 -m venv .venv", "if errorlevel 1 exit /b 1"]
+        for module, arguments in lines:
+            sh.append(f"python -m {module} {arguments}".rstrip())
+            bat += [f".venv\\Scripts\\python.exe -m {module} {arguments}".rstrip(), "if errorlevel 1 exit /b 1"]
+        files[f"{script}.sh"] = "\n".join(sh) + "\n"
+        files[f"{script}.bat"] = "\n".join(bat) + "\n"
+    files["run.sh"] = ("#!/usr/bin/env bash\n# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+                       'cd "$(dirname "${BASH_SOURCE[0]}")"\nPY=python3\n[ -x .venv/bin/python ] && PY=.venv/bin/python\n'
+                       'PYTHONPATH="$PWD/src" exec "$PY" -m synwave_updater.main "$@"\n')
+    files["run.bat"] = ("@echo off\nREM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+                        'cd /d "%~dp0"\nif "%~1"=="" (\n  wscript.exe //B "%~dp0run-gui.vbs"\n  exit /b\n)\nset "PYTHONPATH=%~dp0src"\nif exist .venv\\Scripts\\python.exe (\n  .venv\\Scripts\\python.exe -m synwave_updater.main %*\n'
+                        ") else (\n  py -3 -m synwave_updater.main %*\n)\n")
+    return files
+
+
 def shared(entry: dict) -> dict[str, str]:
     name = entry["name"]
     build, test = commands(entry)
@@ -409,6 +477,8 @@ def shared(entry: dict) -> dict[str, str]:
     if name in RUN:
         out["run.sh"] = sh(entry, [RUN[name]])
         out["run.bat"] = bat(entry, [RUN[name]])
+    if name == UPDATER:
+        out.update(updater_files(CHECKOUT, SETUP_PYTHON))
     return out
 
 

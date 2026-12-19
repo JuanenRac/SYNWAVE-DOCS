@@ -105,6 +105,8 @@ ENTRIES = {
     "typescript": L("TypeScript client", "Cliente TypeScript", "TypeScript-Client", "Client TypeScript", "Client TypeScript", "TypeScript クライアント", "TypeScript 客户端", "Cliente TypeScript"),
     "index.html": L("Entry page", "Página de entrada", "Einstiegsseite", "Page d'entrée", "Pagina iniziale", "エントリーページ", "入口页面", "Página de entrada"),
     "synwave.project.json": L("Project manifest", "Manifiesto del proyecto", "Projektmanifest", "Manifeste du projet", "Manifesto del progetto", "プロジェクトマニフェスト", "项目清单", "Manifesto do projeto"),
+    "run-gui.vbs": L("Windows launcher of the window", "Lanzador de la ventana en Windows", "Windows-Starter des Fensters", "Lanceur de la fenêtre sous Windows",
+                     "Avvio della finestra in Windows", "Windows 用ウィンドウ起動スクリプト", "Windows 窗口启动脚本", "Lançador da janela no Windows"),
     "LICENSE": L("License text", "Texto de la licencia", "Lizenztext", "Texte de la licence", "Testo della licenza", "ライセンス本文", "许可证全文", "Texto da licença"),
     "CHANGELOG.md": L("Change history", "Historial de cambios", "Änderungsverlauf", "Historique des changements", "Cronologia delle modifiche", "変更履歴", "变更记录", "Histórico de alterações"),
     "readmes": L("This document in eight languages", "Este documento en ocho idiomas", "Dieses Dokument in acht Sprachen", "Ce document en huit langues", "Questo documento in otto lingue", "この文書の 8 言語版", "本文档的八种语言版本", "Este documento em oito idiomas"),

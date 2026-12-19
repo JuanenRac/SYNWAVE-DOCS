@@ -105,6 +105,9 @@ REPOSITORIES = [
     _r("SYNWAVE-SDK", "support", "CLIENT LIBRARIES", "sdk", GPL, ["Python", "TypeScript", "HTTP API"],
        "Python 3.11+, TypeScript", "Third-party programs", "Client libraries of the public API", "Clients",
        [("Your program", "Python or TypeScript"), ("SYNWAVE-SDK", "client"), ("SYNWAVE-SERVER", "public API")]),
+    _r("SYNWAVE-UPDATER", "support", "UPDATER", "updater", GPL, ["Python", "PySide6", "Git", "GitHub"],
+       "Python 3.10+, PySide6 optional", "Developer workstation", "Detects, installs and updates the SYNWAVE repositories", "Support",
+       [("GitHub", "manifests and signed tags"), ("SYNWAVE-UPDATER", "verify, build, promote"), ("Workspace", "checkouts")]),
 ]
 
 BY_NAME = {entry["name"]: entry for entry in REPOSITORIES}

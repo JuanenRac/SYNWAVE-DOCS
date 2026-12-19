@@ -98,4 +98,7 @@
   <rect x="903" y="346" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
   <text x="915" y="364" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-SDK</text>
   <text x="915" y="379" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">CLIENT LIBRARIES</text>
+  <rect x="903" y="396" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="414" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-UPDATER</text>
+  <text x="915" y="429" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">UPDATER</text>
 </svg>

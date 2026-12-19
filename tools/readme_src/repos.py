@@ -654,6 +654,35 @@ REPOS = {
             "一个读取相邻各 SYNWAVE 检出目录清单并报告版本与问题的命令，附带测试。",
             "Um comando que lê o manifesto de cada cópia SYNWAVE ao lado e indica versões e problemas, com testes."),
     },
+    "SYNWAVE-UPDATER": {
+        "what": L(
+            'Finds, installs and updates the SYNWAVE repositories on a computer, one project at a time, from the command line or a window in eight languages.',
+            'Busca, instala y actualiza los repositorios de SYNWAVE en un ordenador, un proyecto cada vez, desde la línea de comandos o una ventana en ocho idiomas.',
+            'Findet, installiert und aktualisiert die SYNWAVE-Repositorys auf einem Rechner, Projekt für Projekt, per Kommandozeile oder in einem Fenster in acht Sprachen.',
+            'Trouve, installe et met à jour les dépôts SYNWAVE sur un ordinateur, un projet à la fois, en ligne de commande ou dans une fenêtre en huit langues.',
+            'Trova, installa e aggiorna i repository SYNWAVE su un computer, un progetto alla volta, da riga di comando o da una finestra in otto lingue.',
+            'コンピューター上の SYNWAVE リポジトリを、コマンドラインまたは 8 言語のウィンドウから、1 プロジェクトずつ検出・インストール・更新します。',
+            '在计算机上逐个查找、安装和更新 SYNWAVE 仓库，可使用命令行或支持八种语言的窗口。',
+            'Encontra, instala e atualiza os repositórios SYNWAVE num computador, um projeto de cada vez, na linha de comandos ou numa janela em oito idiomas.'),
+        "fit": L(
+            'It reads the manifest each repository publishes, builds a candidate in a staging folder and only then puts it in place, keeping backups to go back to.',
+            'Lee el manifiesto que publica cada repositorio, compila la versión candidata en una carpeta aparte y solo entonces la pone en su sitio, guardando copias para volver atrás.',
+            'Es liest das Manifest jedes Repositorys, baut den Kandidaten in einem separaten Ordner und setzt ihn erst dann ein; Sicherungen erlauben den Rückweg.',
+            "Il lit le manifeste publié par chaque dépôt, compile la version candidate dans un dossier séparé et ne la met en place qu'ensuite, avec des copies pour revenir en arrière.",
+            'Legge il manifesto pubblicato da ogni repository, compila la versione candidata in una cartella separata e solo dopo la mette al suo posto, con copie per tornare indietro.',
+            '各リポジトリが公開するマニフェストを読み、候補版を別フォルダーでビルドしてから配置します。戻すためのバックアップも残します。',
+            '它读取每个仓库发布的清单，在单独的暂存文件夹中构建候选版本，通过后才替换到位，并保留可回退的备份。',
+            'Lê o manifesto que cada repositório publica, compila a versão candidata numa pasta separada e só depois a coloca no lugar, guardando cópias para voltar atrás.'),
+        "today": L(
+            'The engine, the command line and the windows are written and tried only with automated tests. No SYNWAVE repository has a release yet and no release key is configured, so the default release channel installs nothing. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.',
+            'El motor, la línea de comandos y las ventanas están escritos y solo se han probado con pruebas automáticas. Ningún repositorio de SYNWAVE tiene todavía releases y no hay clave de releases configurada, así que el canal por defecto (releases) no instala nada. El canal de desarrollo, que se elige a mano, sigue la rama principal y avisa de los commits sin firmar.',
+            'Engine, Kommandozeile und Fenster sind geschrieben und nur mit automatischen Tests erprobt. Noch hat kein SYNWAVE-Repository ein Release und es ist kein Release-Schlüssel eingerichtet, daher installiert der voreingestellte Release-Kanal nichts. Der von Hand gewählte Entwicklungskanal folgt dem Hauptzweig und warnt vor unsignierten Commits.',
+            "Le moteur, la ligne de commande et les fenêtres sont écrits et n'ont été essayés qu'avec des tests automatiques. Aucun dépôt SYNWAVE n'a encore de release et aucune clé de release n'est configurée : le canal par défaut (releases) n'installe donc rien. Le canal de développement, choisi à la main, suit la branche principale et signale les commits non signés.",
+            'Il motore, la riga di comando e le finestre sono scritti e provati solo con test automatici. Nessun repository SYNWAVE ha ancora una release e non è configurata alcuna chiave di release, quindi il canale predefinito (release) non installa nulla. Il canale di sviluppo, scelto a mano, segue il ramo principale e avvisa dei commit non firmati.',
+            'エンジン、コマンドライン、ウィンドウは実装済みですが、自動テストでしか試していません。SYNWAVE のリポジトリにはまだリリースがなく、リリース用の鍵も未設定のため、既定のリリースチャネルは何もインストールしません。手動で選ぶ開発チャネルはメインブランチを追い、署名のないコミットを警告します。',
+            '引擎、命令行和窗口已经编写完成，但仅通过自动化测试验证。目前还没有任何 SYNWAVE 仓库发布版本，也未配置发布密钥，因此默认的发布通道不会安装任何内容。手动选择的开发通道跟随主分支，并对未签名的提交发出警告。',
+            'O motor, a linha de comandos e as janelas estão escritos e só foram experimentados com testes automáticos. Nenhum repositório SYNWAVE tem ainda releases e não há chave de releases configurada, pelo que o canal predefinido (releases) não instala nada. O canal de desenvolvimento, escolhido à mão, segue o ramo principal e avisa dos commits sem assinatura.'),
+    },
     "SYNWAVE-TEST": {
         "what": L(
             "Simulators, conformance vectors and test benches for the whole ecosystem.",
