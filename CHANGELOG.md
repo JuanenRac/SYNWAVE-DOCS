@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 - SYNWAVE-UPDATER in the registry, the generated README files, the family map and the overview.
 - README sources: what SYNWAVE-CORE holds today, in eight languages.
+- README sources: what SYNWAVE-SERVER holds today, in eight languages, and its features marked as started in the status table.
 
 ### Changed
 

@@ -15,6 +15,10 @@ def L(*texts):
     return dict(zip(LANGUAGES, texts, strict=True))
 
 
+# Repositories whose "Features" row in the status table is started rather than only planned.
+FEATURES_STARTED = {"SYNWAVE-SERVER"}
+
+
 REPOS = {
     "SYNWAVE-CORE": {
         "what": L(
@@ -94,14 +98,14 @@ REPOS = {
             "它提供 HTTP、WebSocket 和 MQTT，契约来自 SYNWAVE-CORE，从不直接访问硬件。Studio、应用和 SDK 依赖它，而不是相反。",
             "Disponibiliza HTTP, WebSocket e MQTT, vai buscar os contratos ao SYNWAVE-CORE e nunca toca diretamente no hardware. O Studio, as aplicações e o SDK dependem dele, e não o contrário."),
         "today": L(
-            "A minimal TypeScript server: health and information endpoints, a WebSocket status channel, an optional MQTT publisher that is off by default, and tests. It listens on the local computer only.",
-            "Un servidor TypeScript mínimo: rutas de salud e información, un canal de estado por WebSocket, un publicador MQTT opcional desactivado por defecto y pruebas. Solo escucha en el propio equipo.",
-            "Ein minimaler TypeScript-Server: Endpunkte für Zustand und Information, ein WebSocket-Statuskanal, ein optionaler, standardmäßig deaktivierter MQTT-Publisher und Tests. Er lauscht nur auf dem eigenen Rechner.",
-            "Un serveur TypeScript minimal : routes de santé et d'information, un canal d'état WebSocket, un émetteur MQTT facultatif désactivé par défaut et des tests. Il n'écoute que sur la machine locale.",
-            "Un server TypeScript minimo: endpoint di stato e informazioni, un canale di stato WebSocket, un publisher MQTT facoltativo disattivato di default e test. Ascolta solo sul computer locale.",
-            "最小構成の TypeScript サーバーです。ヘルスと情報のエンドポイント、WebSocket の状態チャンネル、既定で無効の MQTT パブリッシャー、テストがあります。待ち受けは自機のみです。",
-            "一个最小化的 TypeScript 服务器：健康和信息接口、WebSocket 状态通道、默认关闭的可选 MQTT 发布器以及测试。它只在本机监听。",
-            "Um servidor TypeScript mínimo: rotas de saúde e informação, um canal de estado por WebSocket, um publicador MQTT opcional desativado por omissão e testes. Só escuta no próprio computador."),
+            "A first TypeScript server over a simulated subsystem: state, telemetry with quality and freshness, alarms, events, configuration transactions and five user roles, with tests. Nobody can log in until a user file is given, it listens on the local computer only and no request can make it transmit. The draft API is in docs/API.md.",
+            "Un primer servidor TypeScript sobre un subsistema simulado: estado, telemetría con calidad y frescura, alarmas, eventos, transacciones de configuración y cinco roles de usuario, con pruebas. Nadie puede entrar hasta que se le da un fichero de usuarios, solo escucha en el propio equipo y ninguna petición puede hacerle transmitir. La API, en borrador, está en docs/API.md.",
+            "Ein erster TypeScript-Server über einem simulierten Teilsystem: Zustand, Telemetrie mit Qualität und Aktualität, Alarme, Ereignisse, Konfigurationstransaktionen und fünf Benutzerrollen, mit Tests. Ohne Benutzerdatei kann sich niemand anmelden, er lauscht nur auf dem eigenen Rechner, und keine Anfrage kann ihn zum Senden bringen. Der API-Entwurf steht in docs/API.md.",
+            "Un premier serveur TypeScript sur un sous-système simulé : état, télémétrie avec qualité et fraîcheur, alarmes, événements, transactions de configuration et cinq rôles d'utilisateur, avec des tests. Personne ne peut se connecter sans fichier d'utilisateurs, il n'écoute que sur la machine locale et aucune requête ne peut le faire émettre. L'API, à l'état de brouillon, est décrite dans docs/API.md.",
+            "Un primo server TypeScript su un sottosistema simulato: stato, telemetria con qualità e attualità, allarmi, eventi, transazioni di configurazione e cinque ruoli utente, con test. Nessuno può accedere finché non gli si dà un file degli utenti, ascolta solo sul computer locale e nessuna richiesta può farlo trasmettere. L'API, in bozza, è in docs/API.md.",
+            "シミュレーションしたサブシステム上で動く最初の TypeScript サーバーです。状態、品質と鮮度を持つテレメトリ、アラーム、イベント、設定トランザクション、5 つのユーザーロール、テストがあります。ユーザーファイルを与えるまで誰もログインできず、待ち受けは自機のみで、どの要求でも送信させることはできません。API の草案は docs/API.md にあります。",
+            "基于模拟子系统的首个 TypeScript 服务器：状态、带质量和时效的遥测、告警、事件、配置事务以及五种用户角色，并附测试。在提供用户文件之前任何人都无法登录，它只在本机监听，任何请求都无法让它发射。API 草案见 docs/API.md。",
+            "Um primeiro servidor TypeScript sobre um subsistema simulado: estado, telemetria com qualidade e frescura, alarmes, eventos, transações de configuração e cinco funções de utilizador, com testes. Ninguém consegue entrar sem um ficheiro de utilizadores, só escuta no próprio computador e nenhum pedido o faz emitir. A API, em rascunho, está em docs/API.md."),
     },
     "SYNWAVE-STUDIO": {
         "what": L(
