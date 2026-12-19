@@ -30,6 +30,8 @@ SETUP_JAVA = "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3
 CODEQL_INIT = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 CODEQL_ANALYZE = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 ZIZMOR = "JuanenRac/JuanenRac/.github/workflows/zizmor.yml@4552158e2195748d66a5cc81d0ff6f12ad039935 # main"
+# the SYNWAVE-SERVER commit that Studio is checked against; move it when the API changes
+STUDIO_SERVER_REF = "57da628bf439397d082224574e891869df076562"
 
 HEADER = """# =============================================================================
 # SYNWAVE - {title}
@@ -163,6 +165,40 @@ jobs:
     timeout-minutes: 30
     steps:
 """ + "\n".join(steps)
+    if entry["name"] == "SYNWAVE-STUDIO":
+        text += f"""
+  server:
+    name: Against the server with its simulated subsystem
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: {CHECKOUT}
+        with:
+          persist-credentials: false
+      - name: Check out SYNWAVE-SERVER
+        uses: {CHECKOUT}
+        with:
+          repository: JuanenRac/SYNWAVE-SERVER
+          ref: {STUDIO_SERVER_REF}
+          path: synwave-server
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: {SETUP_NODE}
+        with:
+          node-version: "22"
+      - name: Build the server
+        working-directory: synwave-server
+        run: |
+          npm ci
+          npm run build
+      - name: Test against it
+        env:
+          SYNWAVE_SERVER_DIR: synwave-server
+        run: |
+          npm ci
+          npm run test:server
+"""
     if kind == "idf":
         text += f"""
   firmware:

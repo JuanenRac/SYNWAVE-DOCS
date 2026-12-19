@@ -16,7 +16,7 @@ def L(*texts):
 
 
 # Repositories whose "Features" row in the status table is started rather than only planned.
-FEATURES_STARTED = {"SYNWAVE-SERVER"}
+FEATURES_STARTED = {"SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
 
 
 REPOS = {
@@ -127,14 +127,14 @@ REPOS = {
             "它只与 SYNWAVE-SERVER 通信。它无法自行启用射频：许可由服务器端决定，最终由硬件决定。",
             "Só fala com o SYNWAVE-SERVER. Não consegue ativar RF sozinha: a permissão é decidida pelo servidor e, em última instância, pelo hardware."),
         "today": L(
-            "A React and TypeScript shell with the thirteen areas in the menu, eight languages, the brand colours and tests. The areas are empty placeholders.",
-            "Un armazón en React y TypeScript con las trece áreas en el menú, ocho idiomas, los colores de la marca y pruebas. Las áreas están vacías.",
-            "Ein Grundgerüst in React und TypeScript mit den dreizehn Bereichen im Menü, acht Sprachen, den Markenfarben und Tests. Die Bereiche sind leere Platzhalter.",
-            "Une ossature React et TypeScript avec les treize domaines au menu, huit langues, les couleurs de la marque et des tests. Les domaines sont vides.",
-            "Una struttura React e TypeScript con le tredici aree nel menu, otto lingue, i colori del marchio e test. Le aree sono segnaposto vuoti.",
-            "13 の領域をメニューに持つ React と TypeScript の骨組み、8 言語、ブランドカラー、テストがあります。各領域はまだ空です。",
-            "一个 React 和 TypeScript 框架，菜单中有十三个功能区、八种语言、品牌配色和测试。各功能区目前为空白占位。",
-            "Uma estrutura em React e TypeScript com as treze áreas no menu, oito idiomas, as cores da marca e testes. As áreas são marcadores vazios."),
+            "A first Studio over the draft API of SYNWAVE-SERVER, tried against its simulated subsystem: sign-in with a token, dashboard with telemetry quality and freshness, alarms with acknowledgement according to the role, events and the configuration transaction with its guards, in eight languages. The other areas of the menu are still empty. No action leads to transmission. Running it is described in docs/USAGE.md.",
+            "Un primer Studio sobre la API en borrador de SYNWAVE-SERVER, probado contra su subsistema simulado: acceso con token, panel con calidad y frescura de la telemetría, alarmas con reconocimiento según el rol, eventos y la transacción de configuración con sus guardas, en ocho idiomas. Las demás áreas del menú siguen vacías. Ninguna acción lleva a transmitir. Cómo ponerlo en marcha está en docs/USAGE.md.",
+            "Ein erstes Studio über dem API-Entwurf von SYNWAVE-SERVER, gegen dessen simuliertes Teilsystem erprobt: Anmeldung mit Token, Übersicht mit Qualität und Aktualität der Telemetrie, Alarme mit Quittierung je nach Rolle, Ereignisse und die Konfigurationstransaktion mit ihren Schutzbedingungen, in acht Sprachen. Die übrigen Bereiche des Menüs sind noch leer. Keine Aktion führt zum Senden. Der Start ist in docs/USAGE.md beschrieben.",
+            "Un premier Studio sur l'API à l'état de brouillon de SYNWAVE-SERVER, essayé contre son sous-système simulé : connexion par jeton, tableau de bord avec qualité et fraîcheur de la télémétrie, alarmes avec acquittement selon le rôle, événements et transaction de configuration avec ses gardes, en huit langues. Les autres domaines du menu sont encore vides. Aucune action ne mène à l'émission. Le lancement est décrit dans docs/USAGE.md.",
+            "Un primo Studio sull'API in bozza di SYNWAVE-SERVER, provato contro il suo sottosistema simulato: accesso con token, pannello con qualità e attualità della telemetria, allarmi con riconoscimento secondo il ruolo, eventi e transazione di configurazione con le sue protezioni, in otto lingue. Le altre aree del menu sono ancora vuote. Nessuna azione porta a trasmettere. Come avviarlo è descritto in docs/USAGE.md.",
+            "SYNWAVE-SERVER の草案 API を使う最初の Studio で、シミュレーションしたサブシステムで試しています。トークンによるサインイン、テレメトリの品質と鮮度を示すダッシュボード、ロールに応じたアラーム確認、イベント、ガード付きの設定トランザクションを 8 言語で備えます。メニューの他の領域はまだ空です。どの操作も送信にはつながりません。起動方法は docs/USAGE.md にあります。",
+            "基于 SYNWAVE-SERVER 草案 API 的首个 Studio，已在其模拟子系统上试用：令牌登录、带遥测质量与时效的仪表板、按角色确认告警、事件，以及带防护条件的配置事务，支持八种语言。菜单中的其他功能区仍为空白。任何操作都不会导致发射。运行方法见 docs/USAGE.md。",
+            "Um primeiro Studio sobre a API em rascunho do SYNWAVE-SERVER, experimentado contra o seu subsistema simulado: acesso com token, painel com qualidade e frescura da telemetria, alarmes com reconhecimento segundo a função, eventos e a transação de configuração com as suas guardas, em oito idiomas. As restantes áreas do menu continuam vazias. Nenhuma ação leva a emitir. Como o pôr a funcionar está em docs/USAGE.md."),
     },
     "SYNWAVE-HMI": {
         "what": L(
