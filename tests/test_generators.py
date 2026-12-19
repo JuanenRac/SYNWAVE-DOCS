@@ -1,0 +1,42 @@
+# =============================================================================
+# SYNWAVE - tests/test_generators.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import make_brand  # noqa: E402
+import sync_ci_tools  # noqa: E402
+from readme_src.repos import LANGUAGES, REPOS  # noqa: E402
+from readme_src.ui import ENTRIES, UI  # noqa: E402
+from registry import BY_NAME, REPOSITORIES  # noqa: E402
+
+
+class GeneratorsTest(unittest.TestCase):
+    def test_every_repository_has_its_words_in_eight_languages(self):
+        self.assertEqual(set(REPOS), set(BY_NAME))
+        texts = [field for words in REPOS.values() for field in words.values()] + list(UI.values()) + list(ENTRIES.values())
+        for words in texts:
+            self.assertEqual(set(words), set(LANGUAGES))
+            self.assertTrue(all(words.values()))
+
+    def test_banners_are_valid_and_carry_the_name(self):
+        for entry in REPOSITORIES:
+            root = ET.fromstring(make_brand.banner(entry))
+            self.assertIn(entry["name"], [element.text for element in root.iter()])
+        for text in (make_brand.icon(), make_brand.ecosystem_banner(), make_brand.family()):
+            ET.fromstring(text)
+
+    def test_every_repository_gets_the_shared_files(self):
+        for entry in REPOSITORIES:
+            files = sync_ci_tools.shared(entry)
+            for name in ("LICENSE", ".github/workflows/ci.yml", "tools/synwave_ci_validate.py", "build-test.sh"):
+                self.assertIn(name, files)
+
+
+if __name__ == "__main__":
+    unittest.main()

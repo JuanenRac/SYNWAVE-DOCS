@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" role="img">
+  <title>SYNWAVE family</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16171A"/><stop offset="0.55" stop-color="#0B0B0D"/><stop offset="1" stop-color="#0B0B0D"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D90429" stop-opacity="0.45"/><stop offset="1" stop-color="#D90429" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#EBEFF3"/><stop offset="0.65" stop-color="#B2BAC2"/><stop offset="0.85" stop-color="#F5F7F9"/><stop offset="1" stop-color="#8F98A3"/></linearGradient>
+    <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#646B73"/><stop offset="1" stop-color="#191B20"/></linearGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5464"/><stop offset="0.35" stop-color="#E60017"/><stop offset="0.7" stop-color="#94000C"/><stop offset="1" stop-color="#FF2A3C"/></linearGradient>
+    <linearGradient id="redline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B0000" stop-opacity="0.15"/><stop offset="0.5" stop-color="#FF2A3C"/><stop offset="1" stop-color="#8B0000" stop-opacity="0.15"/></linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1" fill="#D90429" fill-opacity="0.16"/></pattern>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bg)"/>
+  <rect width="1200" height="640" fill="url(#dots)"/>
+  <rect x="10" y="10" width="1180" height="620" rx="6" fill="none" stroke="#5E656E" stroke-opacity="0.7"/><path d="M10 36V10H36 M1164 10H1190V36 M10 604V630H36 M1164 630H1190V604" fill="none" stroke="#FF2A3C" stroke-width="3"/>
+  <text x="600" y="58" text-anchor="middle" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="800" font-size="30" fill="url(#silver)" letter-spacing="8">SYNWAVE FAMILY</text>
+  <line x1="260" y1="76" x2="940" y2="76" stroke="url(#redline)" stroke-width="2"/>
+  <rect x="36" y="96" width="273" height="504" rx="10" fill="#16171A" stroke="#5E656E"/>
+  <rect x="36" y="96" width="273" height="4" rx="2" fill="#D90429"/>
+  <text x="172" y="128" text-anchor="middle" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="11" fill="#FF2A3C" letter-spacing="1.5">PLATFORM</text>
+  <rect x="48" y="146" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="164" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-CORE</text>
+  <text x="60" y="179" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">SHARED CONTRACTS</text>
+  <rect x="48" y="196" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="214" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-DOCS</text>
+  <text x="60" y="229" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">DOCUMENTATION</text>
+  <rect x="48" y="246" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="264" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-SERVER</text>
+  <text x="60" y="279" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">SERVER</text>
+  <rect x="48" y="296" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="314" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-STUDIO</text>
+  <text x="60" y="329" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">WEB STUDIO</text>
+  <rect x="48" y="346" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="364" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-HMI</text>
+  <text x="60" y="379" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">LOCAL PANEL</text>
+  <rect x="48" y="396" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="414" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-ANDROID</text>
+  <text x="60" y="429" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">MOBILE APP</text>
+  <rect x="48" y="446" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="60" y="464" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-WATCH-ANDROID</text>
+  <text x="60" y="479" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">WATCH APP</text>
+  <rect x="321" y="96" width="273" height="504" rx="10" fill="#16171A" stroke="#5E656E"/>
+  <rect x="321" y="96" width="273" height="4" rx="2" fill="#D90429"/>
+  <text x="457" y="128" text-anchor="middle" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="11" fill="#FF2A3C" letter-spacing="1.5">SIGNAL AND CONTROL CHAIN</text>
+  <rect x="333" y="146" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="164" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-MEDIA</text>
+  <text x="345" y="179" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">MEDIA INGEST</text>
+  <rect x="333" y="196" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="214" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-ENCODER</text>
+  <text x="345" y="229" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">AUDIO ENCODING</text>
+  <rect x="333" y="246" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="264" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-MUX</text>
+  <text x="345" y="279" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">MULTIPLEXING</text>
+  <rect x="333" y="296" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="314" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-BROADCAST</text>
+  <text x="345" y="329" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">BROADCAST PLANNING</text>
+  <rect x="333" y="346" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="364" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-CONTROL</text>
+  <text x="345" y="379" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">HARDWARE CONTROL</text>
+  <rect x="333" y="396" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="414" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-FPGA</text>
+  <text x="345" y="429" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">FPGA DESIGN</text>
+  <rect x="333" y="446" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="464" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-RF</text>
+  <text x="345" y="479" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">RF CONTROL</text>
+  <rect x="333" y="496" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="345" y="514" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-RF-ANALYZER</text>
+  <text x="345" y="529" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">RF MEASUREMENT</text>
+  <rect x="606" y="96" width="273" height="504" rx="10" fill="#16171A" stroke="#5E656E"/>
+  <rect x="606" y="96" width="273" height="4" rx="2" fill="#D90429"/>
+  <text x="742" y="128" text-anchor="middle" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="11" fill="#FF2A3C" letter-spacing="1.5">HARDWARE AND FIRMWARE</text>
+  <rect x="618" y="146" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="630" y="164" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-HARDWARE</text>
+  <text x="630" y="179" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">CARRIER DESIGN</text>
+  <rect x="618" y="196" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="630" y="214" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-PA</text>
+  <text x="630" y="229" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">POWER AMPLIFIER</text>
+  <rect x="618" y="246" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="630" y="264" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-POWER</text>
+  <text x="630" y="279" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">POWER DISTRIBUTION</text>
+  <rect x="618" y="296" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="630" y="314" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-FIRMWARE</text>
+  <text x="630" y="329" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">MODULE FIRMWARE</text>
+  <rect x="891" y="96" width="273" height="504" rx="10" fill="#16171A" stroke="#5E656E"/>
+  <rect x="891" y="96" width="273" height="4" rx="2" fill="#D90429"/>
+  <text x="1027" y="128" text-anchor="middle" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="11" fill="#FF2A3C" letter-spacing="1.5">SUPPORT</text>
+  <rect x="903" y="146" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="164" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-OS</text>
+  <text x="915" y="179" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">OPERATING SYSTEM</text>
+  <rect x="903" y="196" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="214" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-INFRA</text>
+  <text x="915" y="229" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">DELIVERY</text>
+  <rect x="903" y="246" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="264" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-TOOLS</text>
+  <text x="915" y="279" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">DEVELOPER TOOLS</text>
+  <rect x="903" y="296" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="314" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-TEST</text>
+  <text x="915" y="329" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">TEST AND SIMULATION</text>
+  <rect x="903" y="346" width="249" height="42" rx="6" fill="#0B0B0D" stroke="#5E656E" stroke-opacity="0.6"/>
+  <text x="915" y="364" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">SYNWAVE-SDK</text>
+  <text x="915" y="379" font-family="'Montserrat','Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#9BA1A8">CLIENT LIBRARIES</text>
+</svg>
