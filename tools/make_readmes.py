@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from readme_src.repos import LANGUAGES, REPOS  # noqa: E402
+from readme_src.repos import FEATURES_STARTED, LANGUAGES, REPOS  # noqa: E402
 from readme_src.ui import ENTRIES, TARGETS, UI  # noqa: E402
 from registry import CERN, OWNER, REPOSITORIES  # noqa: E402
 from sync_ci_tools import commands  # noqa: E402
@@ -151,7 +151,7 @@ def readme(entry: dict, language: str, version: str) -> str:
     build, test = commands(entry)
     run = "\n".join(["python tools/synwave_ci_validate.py", *build, *test])
     related = ", ".join(f"[{other['name']}](https://github.com/{OWNER}/{other['name']})" for other in REPOSITORIES if other["name"] != name)
-    status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | 💡 |", f"| {ui('row_hardware')} | 🔴 |"))
+    status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | 🔴 |"))
     glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {ui('scaffolding')} |",
                         f"| {ui('stack')} | {entry['stack']} |", f"| {ui('runs')} | {TARGETS[entry['deployment_target']][language]} |", f"| {ui('license')} | {entry['license']} |"))
     return f"""<p align="center">
