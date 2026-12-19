@@ -36,14 +36,14 @@ REPOS = {
             "它不依赖任何其他仓库。服务器、服务和客户端从这里获取消息结构和状态名称，从而共用同一个模型。",
             "Não depende de nenhum outro repositório. O servidor, os serviços e os clientes vão buscar aqui o formato das mensagens e os nomes de estado, partilhando um único modelo."),
         "today": L(
-            "A small Python package with the telemetry quality states and the configuration transaction states, a JSON schema and a first OpenAPI file, with tests.",
-            "Un pequeño paquete Python con los estados de calidad de la telemetría y de la transacción de configuración, un esquema JSON y un primer fichero OpenAPI, con pruebas.",
-            "Ein kleines Python-Paket mit den Qualitätszuständen der Telemetrie und den Zuständen der Konfigurationstransaktion, ein JSON-Schema und eine erste OpenAPI-Datei, mit Tests.",
-            "Un petit paquet Python avec les états de qualité de la télémétrie et ceux de la transaction de configuration, un schéma JSON et un premier fichier OpenAPI, avec des tests.",
-            "Un piccolo pacchetto Python con gli stati di qualità della telemetria e della transazione di configurazione, uno schema JSON e un primo file OpenAPI, con test.",
-            "テレメトリの品質状態と設定トランザクションの状態を持つ小さな Python パッケージ、JSON スキーマ、最初の OpenAPI ファイルと、そのテストがあります。",
-            "一个小型 Python 包，包含遥测质量状态和配置事务状态、一个 JSON Schema 和首个 OpenAPI 文件，并附带测试。",
-            "Um pequeno pacote Python com os estados de qualidade da telemetria e da transação de configuração, um esquema JSON e um primeiro ficheiro OpenAPI, com testes."),
+            "A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language and tests. The contracts are a draft, described in `docs/CONTRACTS.md`.",
+            "Un paquete Python sin dependencias con el modelo común: calidad de la telemetría, códigos de error, sobre de los mensajes, transacción de configuración, estados del transmisor y permiso de emisión, validación de perfiles, alarmas y eventos. Incluye esquemas JSON, documentos de conformidad para cualquier lenguaje y pruebas. Los contratos son un borrador, descrito en `docs/CONTRACTS.md`.",
+            "Ein Python-Paket ohne Abhängigkeiten mit dem gemeinsamen Modell: Telemetriequalität, Fehlercodes, Nachrichtenumschlag, Konfigurationstransaktion, Senderzustände und Sendeerlaubnis, Profilprüfung, Alarme und Ereignisse. Dazu gehören JSON-Schemas, Konformitätsdokumente für jede Sprache und Tests. Die Verträge sind ein Entwurf, beschrieben in `docs/CONTRACTS.md`.",
+            "Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage et de tests. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`.",
+            "Un pacchetto Python senza dipendenze con il modello comune: qualità della telemetria, codici di errore, busta dei messaggi, transazione di configurazione, stati del trasmettitore e permesso di trasmissione, validazione dei profili, allarmi ed eventi. Comprende schemi JSON, documenti di conformità per qualsiasi linguaggio e test. I contratti sono una bozza, descritta in `docs/CONTRACTS.md`.",
+            "依存関係のない Python パッケージで、共通モデルを含みます。テレメトリ品質、エラーコード、メッセージエンベロープ、設定トランザクション、送信機の状態と送信許可、プロファイル検証、アラームとイベントです。JSON スキーマ、言語を問わない適合性確認用ドキュメント、テストが付属します。契約は草案で、`docs/CONTRACTS.md` に記述しています。",
+            "一个无依赖的 Python 包，包含共享模型：遥测质量、错误码、消息信封、配置事务、发射机状态与发射许可、配置档校验、告警和事件。附带 JSON Schema、适用于任何语言的一致性文档和测试。这些契约仍是草案，见 `docs/CONTRACTS.md`。",
+            "Um pacote Python sem dependências com o modelo comum: qualidade da telemetria, códigos de erro, envelope das mensagens, transação de configuração, estados do transmissor e permissão de emissão, validação de perfis, alarmes e eventos. Inclui esquemas JSON, documentos de conformidade para qualquer linguagem e testes. Os contratos são um rascunho, descrito em `docs/CONTRACTS.md`."),
     },
     "SYNWAVE-DOCS": {
         "what": L(
