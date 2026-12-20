@@ -1,6 +1,6 @@
 # =============================================================================
 # SYNWAVE - tools/readme_src/repos.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The words of every repository, in the eight languages: what it is, how it fits, and what its skeleton holds today.

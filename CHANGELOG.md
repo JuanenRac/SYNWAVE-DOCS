@@ -16,6 +16,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - The workflows use the newer pinned versions of the actions they call.
 
 ## [0.0.1]

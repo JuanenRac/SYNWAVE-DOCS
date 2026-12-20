@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # SYNWAVE - tools/registry.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The list of the repositories of SYNWAVE and the facts every generator needs.

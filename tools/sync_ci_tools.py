@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # SYNWAVE - tools/sync_ci_tools.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Writes the files every SYNWAVE repository shares: validator, workflows, community files, licence and launchers.
@@ -35,7 +35,7 @@ STUDIO_SERVER_REF = "b327dfaa1bda8a24ea5dcc0bd2e9479fdb16e383"
 
 HEADER = """# =============================================================================
 # SYNWAVE - {title}
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # {license} - see LICENSE
 # =============================================================================
 # Written by SYNWAVE-DOCS/tools/sync_ci_tools.py - do not edit this copy.
@@ -73,14 +73,14 @@ def python_path(entry: dict) -> str | None:
 
 
 def sh(entry: dict, lines: list[str]) -> str:
-    out = ["#!/usr/bin/env bash", "set -euo pipefail", 'cd "$(dirname "${BASH_SOURCE[0]}")"']
+    out = ["#!/usr/bin/env bash", f"# {entry['name']}. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. {entry['license']}.", "set -euo pipefail", 'cd "$(dirname "${BASH_SOURCE[0]}")"']
     if python_path(entry):
         out.append(f'export PYTHONPATH="$PWD/{python_path(entry)}"')
     return "\n".join(out + lines) + "\n"
 
 
 def bat(entry: dict, lines: list[str]) -> str:
-    out = ["@echo off", f"REM {entry['name']} - written by SYNWAVE-DOCS/tools/sync_ci_tools.py", 'cd /d "%~dp0"']
+    out = ["@echo off", f"REM {entry['name']} - written by SYNWAVE-DOCS/tools/sync_ci_tools.py", "REM Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>", 'cd /d "%~dp0"']
     if python_path(entry):
         out.append(f'set "PYTHONPATH=%~dp0{python_path(entry).replace("/", chr(92))}"')
     for line in lines:
@@ -476,19 +476,19 @@ jobs:
     steps = {"build": [("pip", 'install -e ".[dev,gui]"')], "test": [("pytest", "tests -q")],
              "build-test": [("pip", 'install -e ".[dev,gui]"'), ("ruff", "check src tests"), ("mypy", ""), ("pytest", "tests -q")]}
     for script, lines in steps.items():
-        sh = ["#!/usr/bin/env bash", "# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", "set -euo pipefail",
+        sh = ["#!/usr/bin/env bash", "# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.", "set -euo pipefail",
               'cd "$(dirname "${BASH_SOURCE[0]}")"', "[ -d .venv ] || python3 -m venv .venv", "source .venv/bin/activate"]
-        bat = ["@echo off", "REM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.", 'cd /d "%~dp0"',
+        bat = ["@echo off", "REM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.", 'cd /d "%~dp0"',
                "if not exist .venv\\Scripts\\python.exe py -3 -m venv .venv", "if errorlevel 1 exit /b 1"]
         for module, arguments in lines:
             sh.append(f"python -m {module} {arguments}".rstrip())
             bat += [f".venv\\Scripts\\python.exe -m {module} {arguments}".rstrip(), "if errorlevel 1 exit /b 1"]
         files[f"{script}.sh"] = "\n".join(sh) + "\n"
         files[f"{script}.bat"] = "\n".join(bat) + "\n"
-    files["run.sh"] = ("#!/usr/bin/env bash\n# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+    files["run.sh"] = ("#!/usr/bin/env bash\n# SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
                        'cd "$(dirname "${BASH_SOURCE[0]}")"\nPY=python3\n[ -x .venv/bin/python ] && PY=.venv/bin/python\n'
                        'PYTHONPATH="$PWD/src" exec "$PY" -m synwave_updater.main "$@"\n')
-    files["run.bat"] = ("@echo off\nREM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.\n"
+    files["run.bat"] = ("@echo off\nREM SYNWAVE-UPDATER. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.\n"
                         'cd /d "%~dp0"\nif "%~1"=="" (\n  wscript.exe //B "%~dp0run-gui.vbs"\n  exit /b\n)\nset "PYTHONPATH=%~dp0src"\nif exist .venv\\Scripts\\python.exe (\n  .venv\\Scripts\\python.exe -m synwave_updater.main %*\n'
                         ") else (\n  py -3 -m synwave_updater.main %*\n)\n")
     return files

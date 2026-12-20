@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # SYNWAVE - tools/make_brand.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Draws the SYNWAVE brand: the banner and icon of every repository, the banner of the ecosystem and the map of the family.

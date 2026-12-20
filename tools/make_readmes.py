@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # SYNWAVE - tools/make_readmes.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Writes the eight README files, docs/ARCHITECTURE.md and the two figures of every SYNWAVE repository.
@@ -133,6 +133,20 @@ def badge(label: str, value: str, colour: str) -> str:
     return f'  <img src="https://img.shields.io/badge/{part(label)}-{part(value)}-{colour}.svg" alt="{label}: {value}">'
 
 
+AUTHOR_HEAD = """<!-- =============================================================================
+{name}
+Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+{license} - see LICENSE
+============================================================================= -->
+
+"""
+
+
+FAMILY_INTRO = {'en': '**SYNWAVE** is made of independent repositories. Each one has its own version, its own tests and its own README; this is the whole family:', 'es': '**SYNWAVE** está formado por repositorios independientes. Cada uno tiene su versión, sus pruebas y su README; esta es la familia completa:', 'de': '**SYNWAVE** besteht aus unabhängigen Repositorys. Jedes hat seine eigene Version, eigene Tests und ein eigenes README; das ist die ganze Familie:', 'fr': '**SYNWAVE** est composé de dépôts indépendants. Chacun a sa version, ses tests et son README ; voici toute la famille :', 'it': "**SYNWAVE** è formato da repository indipendenti. Ognuno ha la sua versione, i suoi test e il suo README; questa è l'intera famiglia:", 'ja': '**SYNWAVE** は独立したリポジトリで構成されています。それぞれに固有のバージョン、テスト、README があります。全体は次のとおりです。', 'zh': '**SYNWAVE** 由相互独立的仓库组成。每个仓库有自己的版本、测试和 README，完整列表如下：', 'pt': '**SYNWAVE** é composto por repositórios independentes. Cada um tem a sua versão, os seus testes e o seu README; esta é a família completa:'}
+THIS_REPO = {'en': 'this repository', 'es': 'este repositorio', 'de': 'dieses Repository', 'fr': 'ce dépôt', 'it': 'questo repository', 'ja': 'このリポジトリ', 'zh': '本仓库', 'pt': 'este repositório'}
+AUTHOR = {"en": "Author", "es": "Autor", "de": "Autor", "fr": "Auteur", "it": "Autore", "ja": "作者", "zh": "作者", "pt": "Autor"}
+
+
 def readme(entry: dict, language: str, version: str) -> str:
     name, words = entry["name"], REPOS[entry["name"]]
 
@@ -150,7 +164,10 @@ def readme(entry: dict, language: str, version: str) -> str:
     del license_label
     build, test = commands(entry)
     run = "\n".join(["python tools/synwave_ci_validate.py", *build, *test])
-    related = ", ".join(f"[{other['name']}](https://github.com/{OWNER}/{other['name']})" for other in REPOSITORIES if other["name"] != name)
+    family = "\n".join(
+        (f"* **{other['name']}** ({THIS_REPO[language]})" if other["name"] == name else f"* **[{other['name']}](https://github.com/{OWNER}/{other['name']})**")
+        + f" - {REPOS[other['name']]['what'][language]}" for other in REPOSITORIES)
+    related = FAMILY_INTRO[language] + "\n\n" + family
     status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | 🔴 |"))
     glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {ui('scaffolding')} |",
                         f"| {ui('stack')} | {entry['stack']} |", f"| {ui('runs')} | {TARGETS[entry['deployment_target']][language]} |", f"| {ui('license')} | {entry['license']} |"))
@@ -230,6 +247,10 @@ def readme(entry: dict, language: str, version: str) -> str:
 
 {related}
 
+## 👤 {AUTHOR[language]}
+
+**JuanenRac (Electro Hobby 3D)** · electrohobby3d@gmail.com
+
 ## 📄 {ui('license')}
 
 {ui('see')} [LICENSE](LICENSE) ({entry['license']}).
@@ -260,7 +281,7 @@ def assets() -> dict[Path, str]:
                 path.write_text("", encoding="utf-8")
         out[folder / "images" / "repository-structure.svg"] = structure_svg(entry["name"])
         for language in LANGUAGES:
-            out[folder / FILE_NAME[language]] = readme(entry, language, version)
+            out[folder / FILE_NAME[language]] = AUTHOR_HEAD.format(name=entry["name"], license=entry["license"]) + readme(entry, language, version)
     return out
 
 
