@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 - README sources: what SYNWAVE-STUDIO holds today, in eight languages, and its features marked as started.
 - Workflow of SYNWAVE-STUDIO: a job that tests it against a pinned SYNWAVE-SERVER with its simulated subsystem.
 - README sources: SYNWAVE-STUDIO offers only what the role may do, clears latched faults and asks to mute RF, in eight languages.
+- README sources: what SYNWAVE-SDK holds today (token, readings, orders to mute RF, acknowledge and clear a fault, errors with their code), in eight languages.
 - Workflow of SYNWAVE-STUDIO: the pinned SYNWAVE-SERVER is now one that says who a token belongs to (`GET /api/v1/me`).
 
 ### Changed
