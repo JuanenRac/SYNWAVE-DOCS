@@ -16,7 +16,7 @@ def L(*texts):
 
 
 # Repositories whose "Features" row in the status table is started rather than only planned.
-FEATURES_STARTED = {"SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
+FEATURES_STARTED = {"SYNWAVE-HMI", "SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
 
 
 REPOS = {
@@ -156,14 +156,14 @@ REPOS = {
             "它通过专用 USB 链路连接计算模块，不使用网络地址。它不是安全部件：过期数据会标记为过期，绝不显示为零或正常。",
             "Chega ao módulo de computação por uma ligação USB dedicada, sem endereço de rede. Não é um elemento de segurança: um valor desatualizado aparece como tal, nunca como zero nem como bom."),
         "today": L(
-            "A host-tested C++ core with the freshness rule, and a minimal ESP-IDF application that only starts and logs. No screen driver yet.",
-            "Un núcleo C++ probado en el ordenador con la regla de caducidad y una aplicación ESP-IDF mínima que solo arranca y escribe en el registro. Todavía sin controlador de pantalla.",
-            "Ein auf dem Rechner getesteter C++-Kern mit der Aktualitätsregel und eine minimale ESP-IDF-Anwendung, die nur startet und protokolliert. Noch kein Displaytreiber.",
-            "Un cœur C++ testé sur ordinateur avec la règle de fraîcheur, et une application ESP-IDF minimale qui démarre et journalise seulement. Pas encore de pilote d'écran.",
-            "Un nucleo C++ testato sul computer con la regola di validità temporale e un'applicazione ESP-IDF minima che si avvia e scrive nel log. Ancora senza driver del display.",
-            "鮮度ルールを持つ PC 上でテスト済みの C++ コアと、起動してログを出すだけの最小 ESP-IDF アプリがあります。画面ドライバーはまだありません。",
-            "一个在主机上测试过的 C++ 内核（含数据时效规则），以及只启动并写日志的最小 ESP-IDF 应用。尚无屏幕驱动。",
-            "Um núcleo C++ testado no computador com a regra de validade dos dados e uma aplicação ESP-IDF mínima que apenas arranca e regista. Ainda sem controlador de ecrã."),
+            "A host-tested C++ core with the freshness rule and the front-panel LED control (state to colour and pattern, brightness and current limits read from the configuration file, an abstract strip driver with a simulator), and a minimal ESP-IDF application that only starts and logs. Only the simulator has run: no screen driver and no LED driver for the real strips yet.",
+            "Un núcleo C++ probado en el ordenador con la regla de caducidad y el control de los LED del frontal (estado a color y patrón, límites de brillo y de corriente leídos del fichero de configuración, un controlador abstracto de tira con simulador), y una aplicación ESP-IDF mínima que solo arranca y escribe en el registro. Solo se ha ejecutado el simulador: todavía sin controlador de pantalla ni de las tiras reales.",
+            "Ein auf dem Rechner getesteter C++-Kern mit der Aktualitätsregel und der LED-Steuerung der Frontplatte (Zustand zu Farbe und Muster, Helligkeits- und Stromgrenzen aus der Konfigurationsdatei, ein abstrakter Streifentreiber mit Simulator) und eine minimale ESP-IDF-Anwendung, die nur startet und protokolliert. Nur der Simulator wurde ausgeführt: noch kein Displaytreiber und kein Treiber für die echten Streifen.",
+            "Un cœur C++ testé sur ordinateur avec la règle de fraîcheur et la commande des LED de la façade (état vers couleur et motif, limites de luminosité et de courant lues dans le fichier de configuration, un pilote de bandeau abstrait avec simulateur), et une application ESP-IDF minimale qui démarre et journalise seulement. Seul le simulateur a tourné : pas encore de pilote d'écran ni de pilote des vrais bandeaux.",
+            "Un nucleo C++ testato sul computer con la regola di validità temporale e il controllo dei LED del frontale (stato verso colore e schema, limiti di luminosità e di corrente letti dal file di configurazione, un driver astratto per le strisce con simulatore) e un'applicazione ESP-IDF minima che si avvia e scrive nel log. È stato eseguito solo il simulatore: ancora senza driver del display né delle strisce reali.",
+            "鮮度ルールと前面パネル LED の制御（状態から色とパターンへの変換、設定ファイルから読む明るさと電流の上限、シミュレーター付きの抽象ストリップドライバー）を持つ PC 上でテスト済みの C++ コアと、起動してログを出すだけの最小 ESP-IDF アプリがあります。実行済みなのはシミュレーターだけで、画面ドライバーも実機ストリップ用ドライバーもまだありません。",
+            "一个在主机上测试过的 C++ 内核，含数据时效规则和前面板 LED 控制（状态到颜色与图案、从配置文件读取的亮度与电流上限、带模拟器的抽象灯带驱动），以及只启动并写日志的最小 ESP-IDF 应用。目前只运行过模拟器：尚无屏幕驱动，也没有真实灯带的驱动。",
+            "Um núcleo C++ testado no computador com a regra de validade dos dados e o controlo dos LED da frente (estado para cor e padrão, limites de brilho e de corrente lidos do ficheiro de configuração, um controlador abstrato de fita com simulador) e uma aplicação ESP-IDF mínima que apenas arranca e regista. Só o simulador foi executado: ainda sem controlador de ecrã nem das fitas reais."),
     },
     "SYNWAVE-ANDROID": {
         "what": L(
