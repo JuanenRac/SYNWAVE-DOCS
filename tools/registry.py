@@ -13,7 +13,7 @@ from __future__ import annotations
 
 ECOSYSTEM = "SYNWAVE"
 OWNER = "JuanenRac"
-VERSION = "0.0.1"
+VERSION = "0.0.2"
 GPL = "GPL-3.0-or-later"
 CERN = "CERN-OHL-S-2.0"
 
