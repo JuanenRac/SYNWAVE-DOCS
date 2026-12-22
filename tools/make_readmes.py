@@ -168,6 +168,7 @@ def readme(entry: dict, language: str, version: str) -> str:
         (f"* **{other['name']}** ({THIS_REPO[language]})" if other["name"] == name else f"* **[{other['name']}](https://github.com/{OWNER}/{other['name']})**")
         + f" - {REPOS[other['name']]['what'][language]}" for other in REPOSITORIES)
     related = FAMILY_INTRO[language] + "\n\n" + family
+    sections = "".join(f"### {heading[language]}\n\n{body[language]}\n\n" for heading, body in words.get("sections", ()))
     status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | 🔴 |"))
     glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {ui('scaffolding')} |",
                         f"| {ui('stack')} | {entry['stack']} |", f"| {ui('runs')} | {TARGETS[entry['deployment_target']][language]} |", f"| {ui('license')} | {entry['license']} |"))
@@ -211,7 +212,7 @@ def readme(entry: dict, language: str, version: str) -> str:
 
 {words['fit'][language]}
 
-## 🔧 {ui('today')}
+{sections}## 🔧 {ui('today')}
 
 {words['today'][language]}
 
@@ -260,7 +261,8 @@ def readme(entry: dict, language: str, version: str) -> str:
 def architecture_md(entry: dict) -> str:
     words = REPOS[entry["name"]]
     flow = " -> ".join(f"{title} ({subtitle})" for title, subtitle in entry["flow"])
-    return (f"# {entry['name']} architecture\n\n{words['what']['en']}\n\n{words['fit']['en']}\n\nFlow: {flow}.\n\n## Today\n\n{words['today']['en']}\n\n"
+    sections = "".join(f"## {heading['en']}\n\n{body['en']}\n\n" for heading, body in words.get("sections", ()))
+    return (f"# {entry['name']} architecture\n\n{words['what']['en']}\n\n{words['fit']['en']}\n\nFlow: {flow}.\n\n{sections}## Today\n\n{words['today']['en']}\n\n"
             "![Architecture](../images/architecture.svg)\n")
 
 

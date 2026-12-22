@@ -16,7 +16,7 @@ def L(*texts):
 
 
 # Repositories whose "Features" row in the status table is started rather than only planned.
-FEATURES_STARTED = {"SYNWAVE-HMI", "SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
+FEATURES_STARTED = {"SYNWAVE-ENCODER", "SYNWAVE-HMI", "SYNWAVE-MEDIA", "SYNWAVE-MUX", "SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
 
 
 REPOS = {
@@ -243,14 +243,30 @@ REPOS = {
             "它为 SYNWAVE-ENCODER 提供数据，并遵循 SYNWAVE-CORE 的契约。支持哪些接入协议尚未确定。",
             "Alimenta o SYNWAVE-ENCODER e segue os contratos do SYNWAVE-CORE. Os protocolos de ingestão estão por decidir."),
         "today": L(
-            "A bounded sample buffer in C++ that counts what it has to drop, with tests.",
-            "Un búfer de muestras acotado en C++ que cuenta lo que tiene que descartar, con pruebas.",
-            "Ein begrenzter Sample-Puffer in C++, der Verworfenes zählt, mit Tests.",
-            "Un tampon d'échantillons borné en C++ qui compte ce qu'il doit rejeter, avec des tests.",
-            "Un buffer di campioni limitato in C++ che conta ciò che deve scartare, con test.",
-            "破棄した数を数える、上限付きの C++ サンプルバッファとそのテストがあります。",
-            "一个有界的 C++ 采样缓冲区，会统计被丢弃的数量，并附带测试。",
-            "Um buffer de amostras limitado em C++ que conta o que tem de descartar, com testes."),
+            "- A bounded sample buffer in C++ that counts what it has to drop, with tests.\n"
+            "- A high-quality resampler (polyphase, Kaiser window) from the usual input rates (32, 44.1, 48, 88.2 and 96 kHz) to 192 kHz or the rate the encoder asks for, with a declared latency, settings from a configuration text and host tests on synthetic signals. See `docs/RESAMPLER.md`, which also fixes the format of the frames handed to SYNWAVE-ENCODER.\n\n"
+            "Nothing has run on SYNWAVE hardware.",
+            "- Un búfer de muestras acotado en C++ que cuenta lo que tiene que descartar, con pruebas.\n"
+            "- Un remuestreador de alta calidad (polifásico, ventana Kaiser) desde las frecuencias de entrada habituales (32, 44,1, 48, 88,2 y 96 kHz) hasta 192 kHz o la frecuencia que pida el codificador, con latencia declarada, ajustes desde un texto de configuración y pruebas en el equipo anfitrión con señales sintéticas. Véase `docs/RESAMPLER.md`, que también fija el formato de las tramas que se entregan a SYNWAVE-ENCODER.\n\n"
+            "Nada se ha ejecutado en hardware SYNWAVE.",
+            "- Ein begrenzter Sample-Puffer in C++, der Verworfenes zählt, mit Tests.\n"
+            "- Ein hochwertiger Resampler (polyphasig, Kaiser-Fenster) von den üblichen Eingangsraten (32, 44,1, 48, 88,2 und 96 kHz) auf 192 kHz oder die vom Encoder verlangte Rate, mit angegebener Latenz, Einstellungen aus einem Konfigurationstext und Host-Tests mit synthetischen Signalen. Siehe `docs/RESAMPLER.md`; dort ist auch das Format der Frames festgelegt, die an SYNWAVE-ENCODER übergeben werden.\n\n"
+            "Auf SYNWAVE-Hardware ist noch nichts gelaufen.",
+            "- Un tampon d'échantillons borné en C++ qui compte ce qu'il doit rejeter, avec des tests.\n"
+            "- Un rééchantillonneur de haute qualité (polyphasé, fenêtre de Kaiser) des fréquences d'entrée usuelles (32, 44,1, 48, 88,2 et 96 kHz) vers 192 kHz ou la fréquence demandée par l'encodeur, avec une latence déclarée, des réglages lus dans un texte de configuration et des tests sur machine hôte avec des signaux synthétiques. Voir `docs/RESAMPLER.md`, qui fixe aussi le format des trames remises à SYNWAVE-ENCODER.\n\n"
+            "Rien n'a encore tourné sur du matériel SYNWAVE.",
+            "- Un buffer di campioni limitato in C++ che conta ciò che deve scartare, con test.\n"
+            "- Un ricampionatore di alta qualità (polifase, finestra di Kaiser) dalle frequenze di ingresso usuali (32, 44,1, 48, 88,2 e 96 kHz) a 192 kHz o alla frequenza richiesta dall'encoder, con latenza dichiarata, impostazioni da un testo di configurazione e test sull'host con segnali sintetici. Vedi `docs/RESAMPLER.md`, che fissa anche il formato delle trame consegnate a SYNWAVE-ENCODER.\n\n"
+            "Nulla è ancora stato eseguito su hardware SYNWAVE.",
+            "- 破棄した数を数える、上限付きの C++ サンプルバッファとそのテストがあります。\n"
+            "- 一般的な入力レート（32、44.1、48、88.2、96 kHz）から 192 kHz、またはエンコーダーが求めるレートへ変換する高品質リサンプラー（ポリフェーズ、カイザー窓）があります。遅延を明示し、設定はテキストから読み込み、ホスト上の合成信号でテストしています。詳細と SYNWAVE-ENCODER に渡すフレームの形式は `docs/RESAMPLER.md` にあります。\n\n"
+            "SYNWAVE のハードウェア上ではまだ何も動かしていません。",
+            "- 一个有界的 C++ 采样缓冲区，会统计被丢弃的数量，并附带测试。\n"
+            "- 一个高质量重采样器（多相、凯泽窗），可将常见输入采样率（32、44.1、48、88.2 和 96 kHz）转换为 192 kHz 或编码器要求的采样率，声明了延迟，设置来自配置文本，并在主机上用合成信号测试。详见 `docs/RESAMPLER.md`，其中也规定了交给 SYNWAVE-ENCODER 的帧格式。\n\n"
+            "尚未在 SYNWAVE 硬件上运行过任何内容。",
+            "- Um buffer de amostras limitado em C++ que conta o que tem de descartar, com testes.\n"
+            "- Um reamostrador de alta qualidade (polifásico, janela de Kaiser) das taxas de entrada habituais (32, 44,1, 48, 88,2 e 96 kHz) para 192 kHz ou a taxa que o codificador pedir, com latência declarada, definições lidas de um texto de configuração e testes no computador com sinais sintéticos. Veja `docs/RESAMPLER.md`, que também fixa o formato das tramas entregues ao SYNWAVE-ENCODER.\n\n"
+            "Ainda nada correu em hardware SYNWAVE."),
     },
     "SYNWAVE-ENCODER": {
         "what": L(
@@ -271,15 +287,65 @@ REPOS = {
             "SYNWAVE-MEDIA からサンプルを受け取り、SYNWAVE-MUX にフレームを渡します。最初に扱うコーデックと特許の扱いは未定です。",
             "它从 SYNWAVE-MEDIA 获取采样，向 SYNWAVE-MUX 交付帧。首个编解码器及其专利问题尚未确定。",
             "Recebe amostras do SYNWAVE-MEDIA e entrega tramas ao SYNWAVE-MUX. Qual o primeiro codec e a sua situação de patentes continuam em aberto."),
+        "sections": (
+            (L("Scope of the first laboratory step",
+               "Alcance del primer paso de laboratorio",
+               "Umfang des ersten Laborschritts",
+               "Périmètre de la première étape de laboratoire",
+               "Ambito del primo passo di laboratorio",
+               "最初の実験段階の範囲",
+               "第一个实验室阶段的范围",
+               "Âmbito do primeiro passo de laboratório"),
+             L("FM only, one carrier, no power amplifier. The work starts on the FM path (stereo audio prepared for the composite) and on a DAB+ data model at the same time. SYNWAVE-MUX makes the FM composite and the RDS data; this repository only codes and prepares audio and service signalling.",
+               "Solo FM, una portadora, sin amplificador de potencia. El trabajo empieza a la vez por el camino FM (audio estéreo preparado para el compuesto) y por un modelo de datos DAB+. SYNWAVE-MUX hace el compuesto FM y los datos RDS; este repositorio solo codifica y prepara el audio y la señalización de servicios.",
+               "Nur FM, ein Träger, kein Leistungsverstärker. Die Arbeit beginnt gleichzeitig beim FM-Pfad (für das Composite aufbereitetes Stereo-Audio) und bei einem DAB+-Datenmodell. SYNWAVE-MUX erzeugt das FM-Composite und die RDS-Daten; dieses Repository codiert und bereitet nur Audio und Dienstsignalisierung auf.",
+               "FM seulement, une porteuse, pas d'amplificateur de puissance. Le travail commence en même temps par le chemin FM (audio stéréo préparé pour le composite) et par un modèle de données DAB+. SYNWAVE-MUX fabrique le composite FM et les données RDS ; ce dépôt ne fait que coder et préparer l'audio et la signalisation des services.",
+               "Solo FM, una portante, nessun amplificatore di potenza. Il lavoro parte contemporaneamente dal percorso FM (audio stereo preparato per il composito) e da un modello di dati DAB+. SYNWAVE-MUX produce il composito FM e i dati RDS; questo repository si limita a codificare e preparare l'audio e la segnalazione dei servizi.",
+               "FM のみ、搬送波は 1 つ、電力増幅器なし。作業は FM 経路（コンポジット用に整えたステレオ音声）と DAB+ のデータモデルから同時に始めます。FM コンポジットと RDS データは SYNWAVE-MUX が作り、このリポジトリは音声とサービス信号の符号化と準備だけを行います。",
+               "仅 FM、单载波、无功率放大器。工作同时从 FM 路径（为复合信号准备的立体声音频）和 DAB+ 数据模型开始。FM 复合信号和 RDS 数据由 SYNWAVE-MUX 生成；本仓库只负责音频编码以及业务信令的准备。",
+               "Apenas FM, uma portadora, sem amplificador de potência. O trabalho começa ao mesmo tempo pelo caminho FM (áudio estéreo preparado para o composto) e por um modelo de dados DAB+. O SYNWAVE-MUX faz o composto FM e os dados RDS; este repositório apenas codifica e prepara o áudio e a sinalização de serviços.")),
+        ),
         "today": L(
-            "A codec registry in C++ that reports that no codec is available yet, with tests. There is no encoder.",
-            "Un registro de códecs en C++ que informa de que todavía no hay ninguno, con pruebas. No hay ningún codificador.",
-            "Ein Codec-Verzeichnis in C++, das meldet, dass noch kein Codec vorhanden ist, mit Tests. Es gibt keinen Encoder.",
-            "Un registre de codecs en C++ qui indique qu'aucun codec n'est encore disponible, avec des tests. Il n'y a pas d'encodeur.",
-            "Un registro dei codec in C++ che segnala che non ce n'è ancora nessuno, con test. Non esiste alcun encoder.",
-            "まだコーデックがないことを報告する C++ のコーデック登録表とテストがあります。エンコーダーはありません。",
-            "一个会报告尚无可用编解码器的 C++ 编解码器注册表，并附带测试。目前没有编码器。",
-            "Um registo de codecs em C++ que informa que ainda não há nenhum, com testes. Não existe codificador."),
+            "- Audio input: interleaved PCM (16-bit, 24-bit, 32-bit float; mono or stereo) converted to floats, with the allowed sample rates taken from a configuration text.\n"
+            "- FM path: pre-emphasis of 50 us (default) or 75 us, or none, working at 96 kHz or more; audio at another rate has to be resampled first.\n"
+            "- DAB+: a data model of ensemble, services, components and dynamic label text, with validation and a text reader. No DAB+ coding.\n"
+            "- A codec registry in C++ that reports that no codec is available yet. There is no encoder.\n\n"
+            "All settings come from configuration texts, see `docs/examples/`. Everything runs on a host with synthetic data; nothing has run on SYNWAVE hardware.",
+            "- Entrada de audio: PCM entrelazado (16 bits, 24 bits, 32 bits en coma flotante; mono o estéreo) convertido a flotantes, con las frecuencias de muestreo admitidas tomadas de un texto de configuración.\n"
+            "- Camino FM: preénfasis de 50 us (por defecto) o 75 us, o ninguno, que trabaja a 96 kHz o más; el audio con otra frecuencia debe remuestrearse antes.\n"
+            "- DAB+: un modelo de datos de múltiplex, servicios, componentes y texto de etiqueta dinámica, con validación y lector de texto. Sin codificación DAB+.\n"
+            "- Un registro de códecs en C++ que informa de que todavía no hay ninguno. No hay ningún codificador.\n\n"
+            "Todos los ajustes salen de textos de configuración, véase `docs/examples/`. Todo se ejecuta en un equipo anfitrión con datos sintéticos; nada se ha ejecutado en hardware SYNWAVE.",
+            "- Audioeingang: verschachteltes PCM (16 Bit, 24 Bit, 32 Bit Gleitkomma; Mono oder Stereo), in Gleitkommawerte umgewandelt; die zulässigen Abtastraten stammen aus einem Konfigurationstext.\n"
+            "- FM-Pfad: Preemphasis von 50 us (Standard) oder 75 us oder keine, arbeitet bei 96 kHz oder mehr; Audio mit anderer Rate muss vorher neu abgetastet werden.\n"
+            "- DAB+: ein Datenmodell aus Ensemble, Diensten, Komponenten und dynamischem Labeltext, mit Validierung und Textleser. Keine DAB+-Codierung.\n"
+            "- Ein Codec-Verzeichnis in C++, das meldet, dass noch kein Codec vorhanden ist. Es gibt keinen Encoder.\n\n"
+            "Alle Einstellungen kommen aus Konfigurationstexten, siehe `docs/examples/`. Alles läuft auf einem Host mit synthetischen Daten; auf SYNWAVE-Hardware ist noch nichts gelaufen.",
+            "- Entrée audio : PCM entrelacé (16 bits, 24 bits, flottant 32 bits ; mono ou stéréo) converti en flottants, les fréquences d'échantillonnage admises venant d'un texte de configuration.\n"
+            "- Chemin FM : préaccentuation de 50 us (par défaut) ou 75 us, ou aucune, à 96 kHz ou plus ; un audio à une autre fréquence doit d'abord être rééchantillonné.\n"
+            "- DAB+ : un modèle de données d'ensemble, de services, de composants et de texte d'étiquette dynamique, avec validation et lecteur de texte. Pas de codage DAB+.\n"
+            "- Un registre de codecs en C++ qui indique qu'aucun codec n'est encore disponible. Il n'y a pas d'encodeur.\n\n"
+            "Tous les réglages viennent de textes de configuration, voir `docs/examples/`. Tout tourne sur une machine hôte avec des données synthétiques ; rien n'a encore tourné sur du matériel SYNWAVE.",
+            "- Ingresso audio: PCM interleaved (16 bit, 24 bit, virgola mobile a 32 bit; mono o stereo) convertito in valori in virgola mobile, con le frequenze di campionamento ammesse lette da un testo di configurazione.\n"
+            "- Percorso FM: pre-enfasi di 50 us (predefinita) o 75 us, o nessuna, che lavora a 96 kHz o più; l'audio a un'altra frequenza va prima ricampionato.\n"
+            "- DAB+: un modello di dati di ensemble, servizi, componenti e testo dell'etichetta dinamica, con validazione e lettore di testo. Nessuna codifica DAB+.\n"
+            "- Un registro dei codec in C++ che segnala che non ce n'è ancora nessuno. Non esiste alcun encoder.\n\n"
+            "Tutte le impostazioni vengono da testi di configurazione, vedi `docs/examples/`. Tutto gira su un host con dati sintetici; nulla è ancora stato eseguito su hardware SYNWAVE.",
+            "- 音声入力：インターリーブ PCM（16 ビット、24 ビット、32 ビット浮動小数点、モノラルまたはステレオ）を浮動小数点に変換します。受け付けるサンプルレートは設定テキストから読み込みます。\n"
+            "- FM 経路：50 us（既定）または 75 us のプリエンファシス、またはなし。96 kHz 以上で動作し、それ以外のレートの音声は先にリサンプリングが必要です。\n"
+            "- DAB+：アンサンブル、サービス、コンポーネント、ダイナミックラベルのデータモデルと、検証およびテキスト読み込み。DAB+ の符号化はありません。\n"
+            "- まだコーデックがないことを報告する C++ のコーデック登録表。エンコーダーはありません。\n\n"
+            "設定はすべて設定テキストから読み込みます（`docs/examples/` を参照）。すべてホスト上の合成データで動作し、SYNWAVE のハードウェア上ではまだ何も動かしていません。",
+            "- 音频输入：交错的 PCM（16 位、24 位、32 位浮点；单声道或立体声）转换为浮点数，允许的采样率来自配置文本。\n"
+            "- FM 路径：50 us（默认）或 75 us 预加重，或不加重，工作在 96 kHz 及以上；其他采样率的音频需先重采样。\n"
+            "- DAB+：由复用集、业务、组件和动态标签文本构成的数据模型，带校验和文本读取器。没有 DAB+ 编码。\n"
+            "- 一个会报告尚无可用编解码器的 C++ 编解码器注册表。目前没有编码器。\n\n"
+            "所有设置都来自配置文本，见 `docs/examples/`。一切都在主机上用合成数据运行；尚未在 SYNWAVE 硬件上运行过任何内容。",
+            "- Entrada de áudio: PCM entrelaçado (16 bits, 24 bits, vírgula flutuante de 32 bits; mono ou estéreo) convertido em valores de vírgula flutuante, com as taxas de amostragem permitidas lidas de um texto de configuração.\n"
+            "- Caminho FM: pré-ênfase de 50 us (por omissão) ou 75 us, ou nenhuma, a funcionar a 96 kHz ou mais; o áudio com outra taxa tem de ser reamostrado antes.\n"
+            "- DAB+: um modelo de dados de multiplex, serviços, componentes e texto de etiqueta dinâmica, com validação e leitor de texto. Sem codificação DAB+.\n"
+            "- Um registo de codecs em C++ que informa que ainda não há nenhum. Não existe codificador.\n\n"
+            "Todas as definições vêm de textos de configuração, veja `docs/examples/`. Tudo corre num computador anfitrião com dados sintéticos; ainda nada correu em hardware SYNWAVE."),
     },
     "SYNWAVE-MUX": {
         "what": L(
@@ -300,15 +366,49 @@ REPOS = {
             "SYNWAVE-ENCODER からフレームを受け取ります。FM 多重とデータの FPGA との分担は未定です。",
             "它接收来自 SYNWAVE-ENCODER 的帧。FM 复用和数据业务与 FPGA 的分工尚未确定。",
             "Recebe as tramas do SYNWAVE-ENCODER. A divisão do multiplex FM e dos dados com a FPGA ainda não está decidida."),
+        "sections": (
+            (L("Scope of the first laboratory step",
+               "Alcance del primer paso de laboratorio",
+               "Umfang des ersten Laborschritts",
+               "Périmètre de la première étape de laboratoire",
+               "Ambito del primo passo di laboratorio",
+               "最初の実験段階の範囲",
+               "第一个实验室阶段的范围",
+               "Âmbito do primeiro passo de laboratório"),
+             L("FM only, one carrier, no power amplifier. SYNWAVE-MUX builds the FM composite (MPX) and the RDS data; SYNWAVE-ENCODER only prepares audio and service signalling. Everything runs on a host with synthetic signals; nothing has run on SYNWAVE hardware.",
+               "Solo FM, una portadora, sin amplificador de potencia. SYNWAVE-MUX construye el compuesto FM (MPX) y los datos RDS; SYNWAVE-ENCODER solo prepara el audio y la señalización de servicios. Todo se ejecuta en un equipo anfitrión con señales sintéticas; nada se ha ejecutado en hardware SYNWAVE.",
+               "Nur FM, ein Träger, kein Leistungsverstärker. SYNWAVE-MUX erzeugt das FM-Composite (MPX) und die RDS-Daten; SYNWAVE-ENCODER bereitet nur Audio und Dienstsignalisierung auf. Alles läuft auf einem Host mit synthetischen Signalen; auf SYNWAVE-Hardware ist noch nichts gelaufen.",
+               "FM seulement, une porteuse, pas d'amplificateur de puissance. SYNWAVE-MUX construit le composite FM (MPX) et les données RDS ; SYNWAVE-ENCODER ne fait que préparer l'audio et la signalisation des services. Tout tourne sur une machine hôte avec des signaux synthétiques ; rien n'a encore tourné sur du matériel SYNWAVE.",
+               "Solo FM, una portante, nessun amplificatore di potenza. SYNWAVE-MUX costruisce il composito FM (MPX) e i dati RDS; SYNWAVE-ENCODER si limita a preparare l'audio e la segnalazione dei servizi. Tutto gira su un host con segnali sintetici; nulla è ancora stato eseguito su hardware SYNWAVE.",
+               "FM のみ、搬送波は 1 つ、電力増幅器なし。FM コンポジット（MPX）と RDS データは SYNWAVE-MUX が作り、SYNWAVE-ENCODER は音声とサービス信号の準備だけを行います。すべてホスト上の合成信号で動作し、SYNWAVE のハードウェア上ではまだ何も動かしていません。",
+               "仅 FM、单载波、无功率放大器。SYNWAVE-MUX 构建 FM 复合信号（MPX）和 RDS 数据；SYNWAVE-ENCODER 只负责准备音频和业务信令。一切都在主机上用合成信号运行；尚未在 SYNWAVE 硬件上运行过任何内容。",
+               "Apenas FM, uma portadora, sem amplificador de potência. O SYNWAVE-MUX constrói o composto FM (MPX) e os dados RDS; o SYNWAVE-ENCODER apenas prepara o áudio e a sinalização de serviços. Tudo corre num computador anfitrião com sinais sintéticos; ainda nada correu em hardware SYNWAVE.")),
+            (L("Composite model",
+               "Modelo del compuesto",
+               "Composite-Modell",
+               "Modèle du composite",
+               "Modello del composito",
+               "コンポジットのモデル",
+               "复合信号模型",
+               "Modelo do composto"),
+             L("`MpxEncoder` makes one composite sample per left/right sample pair: the mono sum, the 38 kHz difference signal, the 19 kHz pilot (about 9 %) and RDS on 57 kHz (three times the pilot, so locked to it). A composite sample of 1.0 stands for the reference deviation (75 kHz at most). `rds.hpp` holds the RDS block coding, the group scheduler and a decoder used by the tests. All settings come from a configuration text, see `docs/examples/mux.conf`.",
+               "`MpxEncoder` produce una muestra del compuesto por cada par de muestras izquierda/derecha: la suma mono, la señal de diferencia de 38 kHz, el piloto de 19 kHz (cerca del 9 %) y el RDS en 57 kHz (tres veces el piloto, por lo que va enganchado a él). Una muestra del compuesto de 1,0 representa la desviación de referencia (75 kHz como máximo). `rds.hpp` contiene la codificación de bloques RDS, el planificador de grupos y un decodificador que usan las pruebas. Todos los ajustes salen de un texto de configuración, véase `docs/examples/mux.conf`.",
+               "`MpxEncoder` erzeugt pro Paar aus linkem und rechtem Sample ein Composite-Sample: die Mono-Summe, das 38-kHz-Differenzsignal, den 19-kHz-Pilotton (etwa 9 %) und RDS auf 57 kHz (das Dreifache des Pilottons, also an ihn gekoppelt). Ein Composite-Sample von 1,0 steht für den Referenzhub (höchstens 75 kHz). `rds.hpp` enthält die RDS-Blockcodierung, den Gruppenplaner und einen Decoder, den die Tests benutzen. Alle Einstellungen kommen aus einem Konfigurationstext, siehe `docs/examples/mux.conf`.",
+               "`MpxEncoder` produit un échantillon de composite par paire d'échantillons gauche/droite : la somme mono, le signal différence à 38 kHz, la pilote à 19 kHz (environ 9 %) et le RDS à 57 kHz (trois fois la pilote, donc verrouillé sur elle). Un échantillon de composite de 1,0 correspond à l'excursion de référence (75 kHz au plus). `rds.hpp` contient le codage des blocs RDS, le planificateur de groupes et un décodeur utilisé par les tests. Tous les réglages viennent d'un texte de configuration, voir `docs/examples/mux.conf`.",
+               "`MpxEncoder` produce un campione di composito per ogni coppia di campioni sinistro/destro: la somma mono, il segnale differenza a 38 kHz, il pilota a 19 kHz (circa il 9 %) e l'RDS a 57 kHz (tre volte il pilota, quindi agganciato a esso). Un campione di composito pari a 1,0 rappresenta la deviazione di riferimento (75 kHz al massimo). `rds.hpp` contiene la codifica dei blocchi RDS, il pianificatore dei gruppi e un decodificatore usato dai test. Tutte le impostazioni vengono da un testo di configurazione, vedi `docs/examples/mux.conf`.",
+               "`MpxEncoder` は左右のサンプル 1 組につきコンポジットのサンプルを 1 つ作ります。内訳は、モノラル和、38 kHz の差信号、19 kHz のパイロット（約 9 %）、57 kHz の RDS（パイロットの 3 倍で、パイロットに同期）です。コンポジットのサンプル値 1.0 は基準偏移（最大 75 kHz）を表します。`rds.hpp` には RDS のブロック符号化、グループのスケジューラ、テストで使うデコーダーがあります。設定はすべて設定テキストから読み込みます（`docs/examples/mux.conf` を参照）。",
+               "`MpxEncoder` 每处理一对左/右采样就生成一个复合信号采样：单声道和信号、38 kHz 差信号、19 kHz 导频（约 9 %）以及 57 kHz 的 RDS（导频的三倍，因此与导频锁定）。复合信号采样值 1.0 代表基准频偏（最大 75 kHz）。`rds.hpp` 包含 RDS 分组编码、组调度器和测试所用的解码器。所有设置都来自配置文本，见 `docs/examples/mux.conf`。",
+               "O `MpxEncoder` produz uma amostra do composto por cada par de amostras esquerda/direita: a soma mono, o sinal de diferença de 38 kHz, o piloto de 19 kHz (cerca de 9 %) e o RDS a 57 kHz (três vezes o piloto, pelo que fica preso a ele). Uma amostra do composto de 1,0 corresponde ao desvio de referência (75 kHz no máximo). O `rds.hpp` contém a codificação dos blocos RDS, o planeador de grupos e um descodificador usado pelos testes. Todas as definições vêm de um texto de configuração, veja `docs/examples/mux.conf`.")),
+        ),
         "today": L(
-            "A check of the planned frequency against the FM and DAB target bands, in C++, with tests. There is no multiplexer.",
-            "Una comprobación en C++ de la frecuencia prevista frente a las bandas objetivo FM y DAB, con pruebas. No hay multiplexor.",
-            "Eine Prüfung der geplanten Frequenz gegen die FM- und DAB-Zielbänder in C++, mit Tests. Es gibt keinen Multiplexer.",
-            "Une vérification en C++ de la fréquence prévue par rapport aux bandes visées FM et DAB, avec des tests. Il n'y a pas de multiplexeur.",
-            "Un controllo in C++ della frequenza prevista rispetto alle bande obiettivo FM e DAB, con test. Non esiste un multiplexer.",
-            "予定周波数が FM と DAB の目標帯域に入るかを確認する C++ コードとテストがあります。多重化器はありません。",
-            "用 C++ 检查计划频率是否落在 FM 和 DAB 目标频段内，并附带测试。目前没有复用器。",
-            "Uma verificação em C++ da frequência prevista face às bandas-alvo de FM e DAB, com testes. Não existe multiplexador."),
+            "A check of the planned frequency against the FM and DAB target bands, the FM composite model and the basic RDS generator, in C++, with host tests. There is no DAB multiplexer and no connection to the other stages yet.",
+            "Una comprobación en C++ de la frecuencia prevista frente a las bandas objetivo FM y DAB, el modelo del compuesto FM y el generador RDS básico, con pruebas en el equipo anfitrión. No hay multiplexor DAB ni conexión con las demás etapas todavía.",
+            "Eine Prüfung der geplanten Frequenz gegen die FM- und DAB-Zielbänder, das FM-Composite-Modell und der einfache RDS-Generator in C++, mit Host-Tests. Es gibt noch keinen DAB-Multiplexer und keine Verbindung zu den anderen Stufen.",
+            "Une vérification en C++ de la fréquence prévue par rapport aux bandes visées FM et DAB, le modèle du composite FM et le générateur RDS de base, avec des tests sur machine hôte. Il n'y a pas encore de multiplexeur DAB ni de lien avec les autres étapes.",
+            "Un controllo in C++ della frequenza prevista rispetto alle bande obiettivo FM e DAB, il modello del composito FM e il generatore RDS di base, con test sull'host. Non esiste ancora un multiplexer DAB né un collegamento con gli altri stadi.",
+            "予定周波数が FM と DAB の目標帯域に入るかを確認する C++ コード、FM コンポジットのモデル、基本的な RDS ジェネレーターと、ホスト上のテストがあります。DAB の多重化器と他の段との接続はまだありません。",
+            "用 C++ 检查计划频率是否落在 FM 和 DAB 目标频段内，另有 FM 复合信号模型和基础 RDS 生成器，并附带主机测试。目前还没有 DAB 复用器，也尚未与其他环节连接。",
+            "Uma verificação em C++ da frequência prevista face às bandas-alvo de FM e DAB, o modelo do composto FM e o gerador RDS básico, com testes no computador anfitrião. Ainda não existe multiplexador DAB nem ligação às restantes etapas."),
     },
     "SYNWAVE-BROADCAST": {
         "what": L(
