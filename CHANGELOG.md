@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The shared workflow and launchers of SYNWAVE-FPGA also build and run the testbenches of the mute check and of the control register bank.
 - The SYNWAVE-SERVER commit that SYNWAVE-STUDIO is checked against is moved to the one with persistence and users.
 
 ### Added
