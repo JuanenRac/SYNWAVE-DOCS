@@ -1,6 +1,6 @@
 # SYNWAVE overview
 
-SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level RF output for external power amplifiers. Everything is at skeleton stage.
+SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level RF output for external power amplifiers. Every repository is still at the scaffolding stage: what exists runs on a computer with simulated data, and nothing has been tried on SYNWAVE hardware.
 
 ## Layers
 
@@ -9,6 +9,14 @@ SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level
 3. **Signal and control chain**: SYNWAVE-MEDIA, SYNWAVE-ENCODER, SYNWAVE-MUX, SYNWAVE-BROADCAST, SYNWAVE-CONTROL, SYNWAVE-RF, SYNWAVE-RF-ANALYZER and SYNWAVE-FPGA.
 4. **Hardware and firmware**: SYNWAVE-HARDWARE, SYNWAVE-PA, SYNWAVE-POWER and SYNWAVE-FIRMWARE.
 5. **Support**: SYNWAVE-OS, SYNWAVE-INFRA, SYNWAVE-TOOLS, SYNWAVE-TEST, SYNWAVE-UPDATER and SYNWAVE-DOCS.
+
+## What is in place in software
+
+- DAB and DAB+: the FIC, the multiplex with ETI and EDI output and the PFT layer with FEC (SYNWAVE-MUX); the audio super frame and the dynamic label with DL Plus (SYNWAVE-ENCODER). No audio codec is included.
+- FM: a multiband audio processor, as a library (SYNWAVE-ENCODER).
+- RF mute: a request to mute is told apart from a confirmed mute, which needs three simulated readings that agree (SYNWAVE-CORE, SYNWAVE-SERVER and the clients). Nothing sends the request to a transmitter yet.
+- Updates of the server and Studio from GitHub or from a signed package, off by default, and an installer for a compute module with Studio over HTTPS (SYNWAVE-SERVER, SYNWAVE-OS, SYNWAVE-INFRA).
+- Themes in SYNWAVE-STUDIO and SYNWAVE-ANDROID.
 
 ## Ground rules
 
