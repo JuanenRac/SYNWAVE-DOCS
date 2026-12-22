@@ -7,10 +7,12 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The shared workflow and launchers of SYNWAVE-FPGA also build and run the testbenches of the mute check and of the control register bank.
+- `sync_ci_tools.py`: the consumers of SYNWAVE-SERVER are tested in CI against its current `main` (Studio, SDK and TEST), no longer a fixed commit.
 - The SYNWAVE-SERVER commit that SYNWAVE-STUDIO is checked against is moved to the one with persistence and users.
 
 ### Added
 
+- Screenshot entries for the SYNWAVE-HMI screens and for the new pages of SYNWAVE-STUDIO, in eight languages.
 - The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.
 - README sources, in eight languages, for what is already in the main branches: DAB and DAB+ (FIC, audio super frame, dynamic label, multiplex with ETI and EDI output, PFT with FEC), the multiband FM processor, the themes of Studio and Android, program updates (off by default), the installer for a compute module with HTTPS, the signing of packages, the state of a request to mute RF, users and backups, the client address behind the web proxy and the screen and USB link of the display; the overview lists what is in place.
 - Screenshot entries for SYNWAVE-ANDROID, SYNWAVE-SDK, SYNWAVE-SERVER, SYNWAVE-TEST, SYNWAVE-TOOLS, SYNWAVE-UPDATER and SYNWAVE-WATCH-ANDROID.
