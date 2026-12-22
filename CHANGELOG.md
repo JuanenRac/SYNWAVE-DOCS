@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The SYNWAVE-SERVER commit that SYNWAVE-STUDIO is checked against is moved to the one with persistence and users.
+
 ### Added
 
 - The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.

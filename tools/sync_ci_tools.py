@@ -31,7 +31,7 @@ CODEQL_INIT = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb
 CODEQL_ANALYZE = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 ZIZMOR = "JuanenRac/JuanenRac/.github/workflows/zizmor.yml@4552158e2195748d66a5cc81d0ff6f12ad039935 # main"
 # the SYNWAVE-SERVER commit that Studio is checked against; move it when the API changes
-STUDIO_SERVER_REF = "b327dfaa1bda8a24ea5dcc0bd2e9479fdb16e383"
+STUDIO_SERVER_REF = "4b195d2006eb443c25e741382771fccde227fa73"
 
 HEADER = """# =============================================================================
 # SYNWAVE - {title}
