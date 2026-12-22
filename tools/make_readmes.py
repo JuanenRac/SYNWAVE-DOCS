@@ -8,6 +8,7 @@
 
     python tools/make_readmes.py            # writes into every repository next to this one
     python tools/make_readmes.py --check    # exit 1 when a file differs from what would be written
+    python tools/make_readmes.py --repo MEDIA   # only one repository (repeat --repo for several)
 
 The facts come from tools/registry.py and the words from tools/readme_src/. The version is read from each repository's synwave.project.json.
 Run sync_ci_tools.py and make_brand.py first: the tree lists the files that are there.
@@ -290,9 +291,18 @@ def assets() -> dict[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
-    check = parser.parse_args().check
+    parser.add_argument("--repo", action="append", default=[], help="only this repository (SYNWAVE-X or X); repeat for several")
+    arguments = parser.parse_args()
+    check = arguments.check
+    wanted = {name if name.startswith("SYNWAVE-") else "SYNWAVE-" + name for name in arguments.repo}
+    unknown = wanted - {entry["name"] for entry in REPOSITORIES}
+    if unknown:
+        print("READMES=FAIL unknown repository " + ", ".join(sorted(unknown)))
+        return 2
     stale = []
     for path, content in assets().items():
+        if wanted and path.relative_to(ROOT).parts[0] not in wanted:
+            continue
         if path.is_file() and path.read_text(encoding="utf-8") == content:
             continue
         stale.append(path.relative_to(ROOT).as_posix())
@@ -300,7 +310,7 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
     if check and stale:
-        print("READMES=FAIL " + ", ".join(stale[:8]))
+        print(f"READMES=FAIL {len(stale)} stale: " + ", ".join(stale[:8]))
         return 1
     print(f"READMES=PASS written={0 if check else len(stale)}")
     return 0
