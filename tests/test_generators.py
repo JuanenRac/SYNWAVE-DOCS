@@ -50,6 +50,9 @@ class MakeReadmesRepoOptionTest(unittest.TestCase):
         finally:
             sys.argv = saved
 
+    def test_local_tool_caches_are_left_out_of_the_repository_tree(self):
+        self.assertLessEqual({".pytest_cache", ".ruff_cache", ".mypy_cache", ".venv"}, make_readmes.IGNORED)
+
     def test_the_architecture_text_of_every_repository_is_in_english(self):
         for entry in REPOSITORIES:
             text = make_readmes.architecture_md(entry)

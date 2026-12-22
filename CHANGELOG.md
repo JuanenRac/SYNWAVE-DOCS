@@ -9,6 +9,7 @@ All notable changes to this project are documented here.
 - `sync_ci_tools.py` writes a manual package build workflow into the repositories that produce an installable file.
 - `make_readmes.py --repo NAME` writes or checks one repository only (repeat it for several), and a failed check says how many files are stale.
 - Test of the `--repo` option and of the architecture text of every repository.
+- `make_readmes.py` leaves local tool caches (`.pytest_cache`, `.ruff_cache`, `.mypy_cache`, `.venv`) out of the repository tree instead of stopping on them.
 - README sources, in eight languages: what SYNWAVE-PA (protection model for standing-wave ratio and temperature), SYNWAVE-POWER (power-up order and rail limits model) and SYNWAVE-RF (level and gain along an RF chain) hold today.
 - README sources, in eight languages: what SYNWAVE-RF-ANALYZER holds today (the measurement model in Python and C++ with parity, declared uncertainties and the seeded synthetic generator) and what SYNWAVE-TEST holds today (the simulated transmitter bench with eight fault scenarios and its safety checker).
 - README sources, in eight languages: what SYNWAVE-STUDIO (status panel, permanent header and contract test), SYNWAVE-CORE (OpenAPI and AsyncAPI contracts) and SYNWAVE-SERVER (`/me` and contract tests) hold today.
