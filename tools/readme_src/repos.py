@@ -185,14 +185,14 @@ REPOS = {
             "它是 SYNWAVE-SERVER 的客户端，不访问硬件总线。无连接时绝不缓存关键指令。",
             "É um cliente do SYNWAVE-SERVER sem acesso aos barramentos do hardware. As ordens críticas nunca são postas em fila sem ligação."),
         "today": L(
-            "A Jetpack Compose screen that says it is not connected, in eight languages, and a unit test of the connection state. It builds in GitHub Actions only.",
-            "Una pantalla Jetpack Compose que indica que no está conectada, en ocho idiomas, y una prueba del estado de conexión. Se compila solo en GitHub Actions.",
-            "Ein Jetpack-Compose-Bildschirm, der in acht Sprachen anzeigt, dass keine Verbindung besteht, und ein Test des Verbindungszustands. Gebaut wird nur in GitHub Actions.",
-            "Un écran Jetpack Compose indiquant qu'aucune connexion n'est établie, en huit langues, et un test de l'état de connexion. La compilation se fait uniquement sur GitHub Actions.",
-            "Una schermata Jetpack Compose che dichiara di non essere connessa, in otto lingue, e un test dello stato di connessione. Si compila solo su GitHub Actions.",
-            "未接続であることを 8 言語で表示する Jetpack Compose の画面と、接続状態の単体テストがあります。ビルドは GitHub Actions のみです。",
-            "一个以八种语言提示未连接的 Jetpack Compose 界面，以及连接状态的单元测试。仅在 GitHub Actions 中构建。",
-            "Um ecrã Jetpack Compose que indica que não está ligado, em oito idiomas, e um teste do estado da ligação. Compila apenas no GitHub Actions."),
+            "Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no token or order sent. Eight languages and unit tests. It builds in GitHub Actions only.",
+            "Ajustes de la dirección del servidor por la red del equipo (Ethernet) y por la Wi-Fi de la pantalla, y el estado de la conexión con la antigüedad de la última respuesta, solo por HTTPS y sin enviar token ni órdenes. Ocho idiomas y pruebas unitarias. Se compila solo en GitHub Actions.",
+            "Einstellungen der Serveradresse im Gerätenetz (Ethernet) und über das WLAN des Wandbildschirms sowie der Verbindungszustand mit dem Alter der letzten Antwort, nur über HTTPS und ohne Token oder Befehle zu senden. Acht Sprachen und Unit-Tests. Gebaut wird nur in GitHub Actions.",
+            "Réglages de l'adresse du serveur sur le réseau de l'équipement (Ethernet) et par le Wi-Fi de l'écran mural, et état de la connexion avec l'âge de la dernière réponse, uniquement en HTTPS et sans envoyer de jeton ni d'ordre. Huit langues et tests unitaires. La compilation se fait uniquement sur GitHub Actions.",
+            "Impostazioni dell'indirizzo del server sulla rete dell'apparato (Ethernet) e tramite il Wi-Fi dello schermo a parete, e lo stato della connessione con l'età dell'ultima risposta, solo su HTTPS e senza inviare token né comandi. Otto lingue e test unitari. Si compila solo su GitHub Actions.",
+            "機器ネットワーク（イーサネット）と壁面画面の Wi-Fi それぞれのサーバーアドレス設定と、最後の応答からの経過時間を含む接続状態を表示します。HTTPS のみを使い、トークンや命令は送りません。8 言語対応で単体テストがあります。ビルドは GitHub Actions のみです。",
+            "可设置经设备网络（以太网）和壁挂屏幕 Wi-Fi 访问的服务器地址，并显示连接状态和最后一次应答的时间；仅使用 HTTPS，不发送令牌或指令。支持八种语言并附单元测试。仅在 GitHub Actions 中构建。",
+            "Definições do endereço do servidor na rede do equipamento (Ethernet) e pelo Wi-Fi do ecrã de parede, e o estado da ligação com a antiguidade da última resposta, apenas por HTTPS e sem enviar token nem ordens. Oito idiomas e testes unitários. Compila apenas no GitHub Actions."),
     },
     "SYNWAVE-WATCH-ANDROID": {
         "what": L(
