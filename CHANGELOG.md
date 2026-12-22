@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.
+- Screenshot entries for SYNWAVE-ANDROID, SYNWAVE-SDK, SYNWAVE-SERVER, SYNWAVE-TEST, SYNWAVE-TOOLS, SYNWAVE-UPDATER and SYNWAVE-WATCH-ANDROID.
 
 ## [0.0.2] - First release
 
