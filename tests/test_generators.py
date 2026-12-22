@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import make_brand  # noqa: E402
+import make_readmes  # noqa: E402
 import sync_ci_tools  # noqa: E402
 from readme_src.repos import LANGUAGES, REPOS  # noqa: E402
 from readme_src.ui import ENTRIES, UI  # noqa: E402
@@ -38,6 +39,21 @@ class GeneratorsTest(unittest.TestCase):
             files = sync_ci_tools.shared(entry)
             for name in ("LICENSE", ".github/workflows/ci.yml", "tools/synwave_ci_validate.py", "build-test.sh"):
                 self.assertIn(name, files)
+
+
+class MakeReadmesRepoOptionTest(unittest.TestCase):
+    def test_unknown_repository_is_refused(self):
+        saved = sys.argv
+        sys.argv = ["make_readmes.py", "--check", "--repo", "NO-SUCH-REPOSITORY"]
+        try:
+            self.assertEqual(make_readmes.main(), 2)
+        finally:
+            sys.argv = saved
+
+    def test_the_architecture_text_of_every_repository_is_in_english(self):
+        for entry in REPOSITORIES:
+            text = make_readmes.architecture_md(entry)
+            self.assertIn(REPOS[entry["name"]]["today"]["en"], text)
 
 
 if __name__ == "__main__":

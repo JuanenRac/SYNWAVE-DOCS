@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- `make_readmes.py --repo NAME` writes or checks one repository only (repeat it for several), and a failed check says how many files are stale.
+- Test of the `--repo` option and of the architecture text of every repository.
 - README sources: what SYNWAVE-MEDIA, SYNWAVE-ENCODER and SYNWAVE-MUX hold today (the resampler, the audio input with pre-emphasis and the DAB+ data model, the FM composite and the RDS generator), in eight languages, and their features marked as started in the status table.
 - README sources: a repository can now carry extra titled sections (`sections`) after its architecture text; SYNWAVE-ENCODER and SYNWAVE-MUX use them for the scope of the first laboratory step and, in MUX, the composite model. They are written to the README in eight languages and to `docs/ARCHITECTURE.md` in English.
 - README sources: what SYNWAVE-HMI holds today now includes the front-panel LED control, in eight languages.
@@ -20,6 +22,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README sources: what SYNWAVE-SDK holds today now names the configuration transactions and the follower of the WebSocket of events that reconnects without losing events, in eight languages, so the source agrees with its architecture document.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - The workflows use the newer pinned versions of the actions they call.
 
