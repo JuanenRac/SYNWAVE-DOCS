@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 - README sources, in eight languages: what SYNWAVE-STUDIO (status panel, permanent header and contract test), SYNWAVE-CORE (OpenAPI and AsyncAPI contracts) and SYNWAVE-SERVER (`/me` and contract tests) hold today.
 - README sources: what SYNWAVE-MEDIA, SYNWAVE-ENCODER and SYNWAVE-MUX hold today (the resampler, the audio input with pre-emphasis and the DAB+ data model, the FM composite and the RDS generator), in eight languages, and their features marked as started in the status table.
 - README sources: a repository can now carry extra titled sections (`sections`) after its architecture text; SYNWAVE-ENCODER and SYNWAVE-MUX use them for the scope of the first laboratory step and, in MUX, the composite model. They are written to the README in eight languages and to `docs/ARCHITECTURE.md` in English.
+- README sources, in eight languages: the pluggable codec interface of SYNWAVE-ENCODER, the EDI input of SYNWAVE-MUX and the host twin and supervisor of SYNWAVE-CONTROL are now extra sections, so regenerating the README files and `docs/ARCHITECTURE.md` keeps them; the "today" text of ENCODER and MUX names the codec interface and the EDI reader.
 - README sources: what SYNWAVE-HMI holds today now includes the front-panel LED control, in eight languages.
 - SYNWAVE-UPDATER in the registry, the generated README files, the family map and the overview.
 - README sources: what SYNWAVE-CORE holds today, in eight languages.
