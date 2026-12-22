@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.
+
 ## [0.0.2] - First release
 
 ### Added
