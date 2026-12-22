@@ -35,6 +35,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README sources: what SYNWAVE-ANDROID has today (server address over two paths and connection state).
 - README sources: what SYNWAVE-CONTROL holds today now covers the host twin of the transmitter with its supervisor, the strict configuration, the deterministic scenarios and the mute on request, and what SYNWAVE-TEST holds today now covers the transmitter model, the contract (version 1), the reference controller, the integration scenarios, the bench and the command line, in eight languages.
 - README sources: what SYNWAVE-SDK holds today now names the configuration transactions and the follower of the WebSocket of events that reconnects without losing events, in eight languages, so the source agrees with its architecture document.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
