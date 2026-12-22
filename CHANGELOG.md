@@ -34,6 +34,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- README sources, in eight languages, no longer call open what is already fixed: the inputs of the first version (SYNWAVE-MEDIA), no DAB+ codec in the equipment and the FM multiband processor still to be written (SYNWAVE-ENCODER), the split with the FPGA (SYNWAVE-MUX), the CAN bus of the module controllers (SYNWAVE-FIRMWARE) and Debian as the base system (SYNWAVE-OS). The repositories themselves pick the texts up when their documents are regenerated.
+
 - README sources of SYNWAVE-UPDATER, in eight languages: they no longer say that no release key is configured; the public key is shipped and pinned.
 
 ## [0.0.1]
