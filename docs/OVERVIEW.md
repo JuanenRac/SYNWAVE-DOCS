@@ -16,7 +16,8 @@ SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level
 - FM: a multiband audio processor, as a library (SYNWAVE-ENCODER).
 - RF mute: a request to mute is told apart from a confirmed mute, which needs three simulated readings that agree (SYNWAVE-CORE, SYNWAVE-SERVER and the clients). Nothing sends the request to a transmitter yet.
 - Updates of the server and Studio from GitHub or from a signed package, off by default, and an installer for a compute module with Studio over HTTPS (SYNWAVE-SERVER, SYNWAVE-OS, SYNWAVE-INFRA).
-- Themes in SYNWAVE-STUDIO and SYNWAVE-ANDROID.
+- Themes in SYNWAVE-STUDIO, SYNWAVE-ANDROID and SYNWAVE-HMI.
+- The screen of the display (SYNWAVE-HMI), compiled in CI and drawn by a simulator, not tried on a display.
 
 ## Ground rules
 

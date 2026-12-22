@@ -11,7 +11,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.
-- README sources, in eight languages, for what is already in the main branches: DAB and DAB+ (FIC, audio super frame, dynamic label, multiplex with ETI and EDI output, PFT with FEC), the multiband FM processor, the themes of Studio and Android, program updates (off by default), the installer for a compute module with HTTPS, the signing of packages, the state of a request to mute RF, users and backups, the client address behind the web proxy and the USB link of the display; the overview lists what is in place.
+- README sources, in eight languages, for what is already in the main branches: DAB and DAB+ (FIC, audio super frame, dynamic label, multiplex with ETI and EDI output, PFT with FEC), the multiband FM processor, the themes of Studio and Android, program updates (off by default), the installer for a compute module with HTTPS, the signing of packages, the state of a request to mute RF, users and backups, the client address behind the web proxy and the screen and USB link of the display; the overview lists what is in place.
 - Screenshot entries for SYNWAVE-ANDROID, SYNWAVE-SDK, SYNWAVE-SERVER, SYNWAVE-TEST, SYNWAVE-TOOLS, SYNWAVE-UPDATER and SYNWAVE-WATCH-ANDROID.
 
 ## [0.0.2] - First release
