@@ -32,6 +32,10 @@ All notable changes to this project are documented here.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - The workflows use the newer pinned versions of the actions they call.
 
+### Fixed
+
+- README sources of SYNWAVE-UPDATER, in eight languages: they no longer say that no release key is configured; the public key is shipped and pinned.
+
 ## [0.0.1]
 
 - Repository skeleton: Generators of the README files, banners, figures and shared repository files; architecture overview; tests.
