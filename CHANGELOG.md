@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.2] - First release
+
 ### Added
 
 - `sync_ci_tools.py` writes a manual package build workflow into the repositories that produce an installable file.
