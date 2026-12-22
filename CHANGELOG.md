@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 - `make_readmes.py --repo NAME` writes or checks one repository only (repeat it for several), and a failed check says how many files are stale.
 - Test of the `--repo` option and of the architecture text of every repository.
+- README sources, in eight languages: what SYNWAVE-PA (protection model for standing-wave ratio and temperature), SYNWAVE-POWER (power-up order and rail limits model) and SYNWAVE-RF (level and gain along an RF chain) hold today.
 - README sources, in eight languages: what SYNWAVE-RF-ANALYZER holds today (the measurement model in Python and C++ with parity, declared uncertainties and the seeded synthetic generator) and what SYNWAVE-TEST holds today (the simulated transmitter bench with eight fault scenarios and its safety checker).
 - README sources, in eight languages: what SYNWAVE-STUDIO (status panel, permanent header and contract test), SYNWAVE-CORE (OpenAPI and AsyncAPI contracts) and SYNWAVE-SERVER (`/me` and contract tests) hold today.
 - README sources: what SYNWAVE-MEDIA, SYNWAVE-ENCODER and SYNWAVE-MUX hold today (the resampler, the audio input with pre-emphasis and the DAB+ data model, the FM composite and the RDS generator), in eight languages, and their features marked as started in the status table.
