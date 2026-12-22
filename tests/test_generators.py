@@ -19,7 +19,9 @@ from registry import BY_NAME, REPOSITORIES  # noqa: E402
 class GeneratorsTest(unittest.TestCase):
     def test_every_repository_has_its_words_in_eight_languages(self):
         self.assertEqual(set(REPOS), set(BY_NAME))
-        texts = [field for words in REPOS.values() for field in words.values()] + list(UI.values()) + list(ENTRIES.values())
+        fields = [field for words in REPOS.values() for key, field in words.items() if key != "sections"]
+        sections = [text for words in REPOS.values() for pair in words.get("sections", ()) for text in pair]
+        texts = fields + sections + list(UI.values()) + list(ENTRIES.values())
         for words in texts:
             self.assertEqual(set(words), set(LANGUAGES))
             self.assertTrue(all(words.values()))
