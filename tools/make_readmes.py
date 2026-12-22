@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from readme_src.repos import FEATURES_STARTED, LANGUAGES, REPOS  # noqa: E402
+from readme_src.shots import SHOTS, TITLE  # noqa: E402
 from readme_src.ui import ENTRIES, TARGETS, UI  # noqa: E402
 from registry import CERN, OWNER, REPOSITORIES  # noqa: E402
 from sync_ci_tools import commands  # noqa: E402
@@ -217,7 +218,7 @@ def readme(entry: dict, language: str, version: str) -> str:
 
 {words['today'][language]}
 
-## 📊 {ui('status')}
+{screenshots(name, language)}## 📊 {ui('status')}
 
 {status}
 
@@ -257,6 +258,20 @@ def readme(entry: dict, language: str, version: str) -> str:
 
 {ui('see')} [LICENSE](LICENSE) ({entry['license']}).
 """
+
+
+def screenshots(name: str, language: str) -> str:
+    """The screenshots section of a repository; empty when it has none. An image listed but not on disk is an error."""
+    words = SHOTS.get(name)
+    if words is None:
+        return ""
+    out = [f"## 📸 {TITLE[language]}", "", words["note"][language], ""]
+    for file, size, caption in words["shots"]:
+        if not (ROOT / name / "docs" / "screenshots" / file).is_file():
+            raise FileNotFoundError(f"{name}: docs/screenshots/{file} is listed in readme_src/shots.py and is not there")
+        out += ['<p align="center">', f'  <img src="docs/screenshots/{file}" alt="{html.escape(caption[language])}" width="{size}">', "  <br>",
+                f"  <sub>{html.escape(caption[language], quote=False)}</sub>", "</p>", ""]
+    return "\n".join(out) + "\n"
 
 
 def architecture_md(entry: dict) -> str:

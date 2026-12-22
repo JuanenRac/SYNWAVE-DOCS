@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- The README files can carry a screenshots section (`tools/readme_src/shots.py`), in eight languages; a listed image that is missing stops the generator. SYNWAVE-STUDIO is the first with screenshots.
 - `sync_ci_tools.py` writes a manual package build workflow into the repositories that produce an installable file.
 - `make_readmes.py --repo NAME` writes or checks one repository only (repeat it for several), and a failed check says how many files are stale.
 - Test of the `--repo` option and of the architecture text of every repository.
