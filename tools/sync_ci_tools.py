@@ -494,6 +494,208 @@ jobs:
     return files
 
 
+# ---- package builds: repositories whose sources give a file that can be installed ----------------------------------------------------------------
+DOWNLOAD = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2"
+UPLOAD = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
+ATTEST = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2"
+PACKAGES = {"SYNWAVE-CORE": "wheel", "SYNWAVE-TEST": "wheel", "SYNWAVE-RF-ANALYZER": "wheel", "SYNWAVE-UPDATER": "wheel", "SYNWAVE-SDK": "sdk",
+            "SYNWAVE-SERVER": "server", "SYNWAVE-STUDIO": "web", "SYNWAVE-HMI": "idf"}
+
+PACK_TAR = """          python3 - "out/__NAME__-$VERSION.tgz" <<'PY'
+          import gzip, os, sys, tarfile
+          from pathlib import Path
+
+          entries = []
+          for source in __PARTS__:
+              path = Path(source)
+              if path.is_dir():
+                  entries += [item for item in sorted(path.rglob("*")) if item.is_file() and not item.name.endswith(".map")]
+              elif path.is_file():
+                  entries.append(path)
+              else:
+                  raise SystemExit("::error::missing " + source)
+          with open(sys.argv[1], "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as zipped:
+              with tarfile.open(fileobj=zipped, mode="w", format=tarfile.GNU_FORMAT) as tar:
+                  for path in entries:
+                      info = tarfile.TarInfo(path.as_posix())
+                      info.size = path.stat().st_size
+                      info.mode = 0o644
+                      info.mtime = int(os.environ["SOURCE_DATE_EPOCH"])
+                      with open(path, "rb") as handle:
+                          tar.addfile(info, handle)
+          print(len(entries), "files packed")
+          PY
+"""
+
+
+def run_step(title: str, script: str) -> str:
+    return f"      - name: {title}\n        shell: bash\n        run: |\n          set -euo pipefail\n" + script
+
+
+def lines_of(*lines: str) -> str:
+    return "".join(f"          {line}\n" for line in lines)
+
+
+def pack_tar(name: str, parts: list[str]) -> str:
+    return PACK_TAR.replace("__NAME__", name).replace("__PARTS__", repr(parts))
+
+
+def setup_python() -> str:
+    return f"""      - name: Set up Python
+        uses: {SETUP_PYTHON}
+        with:
+          python-version: "3.11"
+"""
+
+
+def setup_node() -> str:
+    return f"""      - name: Set up Node.js
+        uses: {SETUP_NODE}
+        with:
+          node-version: "22"
+"""
+
+
+def package_steps(entry: dict) -> str:
+    kind = PACKAGES[entry["name"]]
+    slug = entry["name"].lower()
+    wheel = run_step("Build the wheel and the source archive", lines_of(
+        "python -m pip install build==1.3.0", "python -m build --outdir out", "ls -l out"))
+    check_wheel = run_step("Install the wheel in a clean environment and import it", lines_of(
+        'python -m venv "$RUNNER_TEMP/clean"', '"$RUNNER_TEMP/clean/bin/python" -m pip install --no-deps out/*.whl',
+        'cd "$RUNNER_TEMP"', '"$RUNNER_TEMP/clean/bin/python" -c "import importlib.metadata as m, importlib, os; d = m.distribution(os.environ[\'DIST\']); '
+        'names = sorted({f.parts[0] for f in d.files if f.name == \'__init__.py\'}); assert names, d.files; [importlib.import_module(n) for n in names]; '
+        'assert d.version == os.environ[\'VERSION\'], d.version; print(names, d.version)"'))
+    dist = {"SYNWAVE-CORE": "synwave-core", "SYNWAVE-TEST": "synwave-sim", "SYNWAVE-RF-ANALYZER": "synwave-analyzer", "SYNWAVE-UPDATER": "synwave-updater",
+            "SYNWAVE-SDK": "synwave-sdk"}.get(entry["name"])
+    check_wheel = check_wheel.replace("        shell: bash\n", f"        shell: bash\n        env:\n          DIST: {dist}\n")
+    if kind == "wheel":
+        return setup_python() + wheel + check_wheel
+    if kind == "sdk":
+        return setup_python() + setup_node() + wheel + check_wheel + run_step("Check and pack the TypeScript client", lines_of(
+            "npm --prefix typescript ci --ignore-scripts", "npm --prefix typescript run typecheck", '(cd typescript && npm pack --pack-destination ../out)', "ls -l out"))
+    if kind == "server":
+        return setup_node() + run_step("Install the locked dependencies and build", lines_of(
+            "npm ci --ignore-scripts", "npm run typecheck", "npm run build", "node --check dist/server.mjs")) + run_step(
+            "Pack the program", lines_of("mkdir -p out") + pack_tar(slug, ["dist", "package.json", "package-lock.json", ".env.example", "LICENSE", "README.md"]))
+    if kind == "web":
+        return setup_node() + run_step("Install the locked dependencies and build", lines_of(
+            "npm ci --ignore-scripts", "npm run typecheck", "npm run build", "test -f dist/index.html")) + run_step(
+            "Pack the site", lines_of("mkdir -p out") + pack_tar(slug, ["dist", "LICENSE", "README.md"]))
+    return run_step("Build the ESP32-P4 application and name the images", lines_of(
+        '. "$IDF_PATH/export.sh"', "idf.py set-target esp32p4", "idf.py build", "idf.py merge-bin -o merged.bin", "mkdir -p out",
+        f'cp build/{slug.replace("-", "_")}.bin "out/{slug}-$VERSION-esp32p4-app.bin"', f'cp build/merged.bin "out/{slug}-$VERSION-esp32p4-complete.bin"',
+        f'grep -aqF "$VERSION" "out/{slug}-$VERSION-esp32p4-app.bin" || {{ echo "::error::the image does not carry the version $VERSION"; exit 1; }}', "ls -l out"))
+
+
+def package_yaml(entry: dict) -> str:
+    name = entry["name"]
+    idf = PACKAGES[name] == "idf"
+    container = "    container: espressif/idf:v5.5.5\n" if idf else ""
+    signature = "unsigned"
+    return HEADER.format(title="Manual package build (build here, sign locally)", license=entry["license"]) + f"""#
+# Started by hand only (workflow_dispatch). It builds the commit of the main branch it was started from, writes SHA256SUMS, attests the provenance of
+# the files and uploads them as one artifact. It holds no key, signs nothing ({signature} files) and publishes no release.
+
+name: Package build (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-build-${{{{ github.ref }}}}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and attest
+    runs-on: ubuntu-24.04
+{container}    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      version: ${{{{ steps.plan.outputs.version }}}}
+    steps:
+      - name: Check out repository
+        uses: {CHECKOUT}
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check the commit and the version
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          # only code that is already in main is built
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main || {{ echo "::error::this commit is not part of the main branch"; exit 1; }}
+          version="$(python3 -c "import json; print(json.load(open('synwave.project.json', encoding='utf-8'))['version'])")"
+          [[ "$version" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?$ ]] || {{ echo "::error::unexpected version $version"; exit 1; }}
+          grep -q "^## \\[$version\\]" CHANGELOG.md || {{ echo "::error::CHANGELOG.md has no section for $version"; exit 1; }}
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct HEAD)" >> "$GITHUB_ENV"
+
+""" + package_steps(entry) + f"""
+      - name: Write SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd out
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          cat SHA256SUMS
+          {{ echo "### {name} $VERSION (unsigned)"; sed 's/^/- /' SHA256SUMS; }} >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attest the provenance of the files
+        uses: {ATTEST}
+        with:
+          subject-path: out/*
+
+      - name: Upload the build
+        uses: {UPLOAD}
+        with:
+          name: {name.lower()}-${{{{ steps.plan.outputs.version }}}}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 30
+
+  verify:
+    name: Verify the artifact
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - name: Download the build
+        uses: {DOWNLOAD}
+        with:
+          name: {name.lower()}-${{{{ needs.build.outputs.version }}}}
+          path: build
+
+      - name: Check hashes and attestation
+        shell: bash
+        env:
+          GH_TOKEN: ${{{{ github.token }}}}
+        run: |
+          set -euo pipefail
+          cd build
+          sha256sum -c SHA256SUMS
+          for file in *; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/package-build.yml" --source-digest "$GITHUB_SHA" >/dev/null
+            echo "attestation ok: $file"
+          done
+"""
+
+
 def shared(entry: dict) -> dict[str, str]:
     name = entry["name"]
     build, test = commands(entry)
@@ -507,6 +709,8 @@ def shared(entry: dict) -> dict[str, str]:
     out[".github/workflows/ci.yml"] = ci_yaml(entry)
     out[".github/workflows/codeql.yml"] = codeql_yaml(entry)
     out[".github/workflows/zizmor.yml"] = zizmor_yaml(entry)
+    if name in PACKAGES:
+        out[".github/workflows/package-build.yml"] = package_yaml(entry)
     for script, lines in (("build", build), ("test", test), ("build-test", [validate, *build, *test])):
         out[f"{script}.sh"] = sh(entry, lines)
         out[f"{script}.bat"] = bat(entry, lines)
