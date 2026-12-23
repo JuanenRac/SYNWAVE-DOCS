@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- User and installation manual in eight languages (`docs/manual`), written by `tools/make_manual.py` from `tools/manual_src`: server, Studio, Android and watch apps, wall screen, installation on a compute module, updates, backup and safety limits. Nothing in it has been validated on hardware.
+- `docs/INSTALLATION.md` links the manual and no longer says that no signed release exists.
+
 - README sources: the FM multiplex chain and the DAB mode I OFDM modulator of SYNWAVE-FPGA, both in simulation only.
 
 ### Changed

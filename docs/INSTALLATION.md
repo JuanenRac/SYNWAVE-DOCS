@@ -12,4 +12,6 @@ Everything here runs on a computer with simulated data. Nothing transmits and no
 | Scripts and integrations | Python or TypeScript client | SYNWAVE-SDK |
 | Work computer with the sources | clone, update and launch | SYNWAVE-UPDATER |
 
-No signed release has been published yet, so the installer and the updates cannot install a published package today.
+The step by step manual for users, in eight languages, is [manual/USER_MANUAL.md](manual/USER_MANUAL.md).
+
+The releases of SYNWAVE-SERVER and SYNWAVE-STUDIO carry a package, its `.sha256` and its `.sig`. The installer and the updates check the signature with a public key that is not stored in the repositories.
