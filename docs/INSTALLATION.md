@@ -1,0 +1,15 @@
+# Installing SYNWAVE
+
+Everything here runs on a computer with simulated data. Nothing transmits and nothing has been tried on SYNWAVE hardware.
+
+| What | How | Guide |
+|---|---|---|
+| Server | Node.js 22 or newer, `npm ci && npm run build && npm start` | SYNWAVE-SERVER, `docs/INSTALL.md` |
+| Studio | `npm ci && npm run dev` on the same computer as the server | SYNWAVE-STUDIO, `docs/USAGE.md` |
+| Both on a compute module | installer with signed packages, prints a plan first | SYNWAVE-OS |
+| Signing, health check, backup | tools of the delivery repository | SYNWAVE-INFRA |
+| Screen of the display | firmware built in CI | SYNWAVE-HMI, `docs/PANEL.md` |
+| Scripts and integrations | Python or TypeScript client | SYNWAVE-SDK |
+| Work computer with the sources | clone, update and launch | SYNWAVE-UPDATER |
+
+No signed release has been published yet, so the installer and the updates cannot install a published package today.
