@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | Markdown, Python |
 | Destino | Documentación de los repositorios |
 | Licencia | GPL-3.0-or-later |
+| Pruebas | 7 (`unittest`) |
 
 ## 📡 Qué es
 

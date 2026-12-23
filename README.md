@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Stack | Markdown, Python |
 | Target | Repository documentation |
 | License | GPL-3.0-or-later |
+| Tests | 7 (`unittest`) |
 
 ## 📡 What it is
 

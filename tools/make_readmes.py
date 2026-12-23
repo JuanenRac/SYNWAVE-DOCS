@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from readme_src.repos import FEATURES_STARTED, LANGUAGES, REPOS  # noqa: E402
 from readme_src.shots import SHOTS, TITLE  # noqa: E402
+from readme_src.tests import LABEL as TESTS_LABEL, TESTS  # noqa: E402
 from readme_src.ui import ENTRIES, TARGETS, UI  # noqa: E402
 from registry import CERN, OWNER, REPOSITORIES  # noqa: E402
 from sync_ci_tools import commands  # noqa: E402
@@ -175,6 +176,8 @@ def readme(entry: dict, language: str, version: str) -> str:
     status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | 🔴 |"))
     glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {ui('scaffolding')} |",
                         f"| {ui('stack')} | {entry['stack']} |", f"| {ui('runs')} | {TARGETS[entry['deployment_target']][language]} |", f"| {ui('license')} | {entry['license']} |"))
+    if name in TESTS:
+        glance += f"\n| {TESTS_LABEL[language]} | {TESTS[name][0]} ({TESTS[name][1]}) |"
     return f"""<p align="center">
   <img src="images/SYNWAVE_BANNER.svg" alt="{name} banner" width="100%">
 </p>
