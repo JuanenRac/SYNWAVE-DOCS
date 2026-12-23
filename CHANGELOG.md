@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README generator: the quick facts of each repository give the number of automated tests, from `tools/readme_src/tests.py`.
+- README (eight languages): the quick facts give the number of automated tests.
+
 ## [0.0.3] - Family documentation and screenshots
 
 - SYNWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.

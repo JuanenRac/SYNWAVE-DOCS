@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技術構成 | Markdown, Python |
 | 対象 | リポジトリのドキュメント |
 | ライセンス | GPL-3.0-or-later |
+| テスト | 7 (`unittest`) |
 
 ## 📡 これは何か
 

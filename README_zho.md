@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技术栈 | Markdown, Python |
 | 目标环境 | 仓库文档 |
 | 许可证 | GPL-3.0-or-later |
+| 测试 | 7 (`unittest`) |
 
 ## 📡 项目简介
 
