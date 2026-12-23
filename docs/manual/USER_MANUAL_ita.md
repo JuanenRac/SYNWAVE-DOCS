@@ -87,7 +87,7 @@ curl -fsSLO "$base/$file"
 grep " $file\$" SHASUMS256.txt | sha256sum -c -
 ```
 
-**Passo 2.** Metti nella cartella `~/packages` i sei file delle versioni di server e Studio: `synwave-server-X.Y.Z.tgz` e `synwave-studio-X.Y.Z.tgz`, ciascuno con il suo `.sha256` e `.sig`. L'installatore rifiuta i pacchetti non firmati. Serve la chiave pubblica della firma (64 cifre esadecimali); non è nei repository: chiedila a chi ha firmato, oppure firma i tuoi pacchetti sul tuo computer con `tools/sign_package.mjs` di SYNWAVE-SERVER.
+**Passo 2.** Metti nella cartella `~/packages` i sei file delle versioni di server e Studio: `synwave-server-X.Y.Z.tgz` e `synwave-studio-X.Y.Z.tgz`, ciascuno con il suo `.sha256` e `.sig`. L'installatore rifiuta i pacchetti non firmati. La chiave pubblica della firma delle versioni pubblicate è `9f82f117a95f161e0aed3801250b510f038ca524f43d83624fc1273050c54bf0`; [come verificare un download](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md). Per firmare pacchetti propri, usa la tua chiave e `tools/sign_package.mjs` di SYNWAVE-SERVER.
 
 **Passo 3.** Verifica, leggi il piano (secondo comando, non cambia nulla), poi installa. `<host>` è il nome o l'indirizzo che userà il browser. Togli `--https-bind 0.0.0.0` se Studio deve essere raggiungibile solo dalla macchina stessa.
 

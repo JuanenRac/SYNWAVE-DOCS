@@ -48,7 +48,7 @@ Das Installationsprogramm wurde in einem Container erprobt, **nicht auf einem ec
 
 @@os_fetch@@
 
-**Schritt 2.** Lege die sechs Dateien der Server- und Studio-Versionen in den Ordner `~/packages`: `synwave-server-X.Y.Z.tgz` und `synwave-studio-X.Y.Z.tgz`, jeweils mit `.sha256` und `.sig`. Unsignierte Pakete werden abgelehnt. Du brauchst den öffentlichen Schlüssel der Signatur (64 Hexadezimalziffern); er liegt nicht in den Repositorys. Frage die Person, die signiert hat, oder signiere eigene Pakete auf deinem Rechner mit `tools/sign_package.mjs` aus SYNWAVE-SERVER.
+**Schritt 2.** Lege die sechs Dateien der Server- und Studio-Versionen in den Ordner `~/packages`: `synwave-server-X.Y.Z.tgz` und `synwave-studio-X.Y.Z.tgz`, jeweils mit `.sha256` und `.sig`. Unsignierte Pakete werden abgelehnt. Der öffentliche Schlüssel der Signatur der veröffentlichten Versionen ist `9f82f117a95f161e0aed3801250b510f038ca524f43d83624fc1273050c54bf0`; [wie man einen Download prüft](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md). Eigene Pakete signierst du mit deinem eigenen Schlüssel und `tools/sign_package.mjs` aus SYNWAVE-SERVER.
 
 **Schritt 3.** Prüfen, den Plan lesen (zweiter Befehl, er ändert nichts), dann installieren. `<host>` ist der Name oder die Adresse, die der Browser verwendet. Lass `--https-bind 0.0.0.0` weg, wenn das Studio nur auf dem Gerät selbst erreichbar sein soll.
 

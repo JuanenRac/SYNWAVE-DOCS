@@ -14,4 +14,4 @@ Everything here runs on a computer with simulated data. Nothing transmits and no
 
 The step by step manual for users, in eight languages, is [manual/USER_MANUAL.md](manual/USER_MANUAL.md).
 
-The releases of SYNWAVE-SERVER and SYNWAVE-STUDIO carry a package, its `.sha256` and its `.sig`. The installer and the updates check the signature with a public key that is not stored in the repositories.
+The releases of SYNWAVE-SERVER and SYNWAVE-STUDIO carry a package, its `.sha256` and its `.sig`. The installer and the updates check the signature with a public key set on the machine. That key is published, with the steps to check a download, in SYNWAVE-SERVER [`docs/VERIFYING_DOWNLOADS.md`](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md).

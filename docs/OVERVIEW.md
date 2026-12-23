@@ -19,6 +19,10 @@ SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level
 - Themes in SYNWAVE-STUDIO, SYNWAVE-ANDROID and SYNWAVE-HMI.
 - The screen of the display (SYNWAVE-HMI), compiled in CI and drawn by a simulator, not tried on a display.
 
+## FM multiplex: software, not FPGA
+
+In the equipment the FM chain and the multiplex (MPX) run in software (SYNWAVE-MUX and SYNWAVE-ENCODER). The FM/MPX chain in SYNWAVE-FPGA is only a reference bench, in simulation: it is not part of the signal path of the equipment.
+
 ## Ground rules
 
 - Nothing transmits by default. Arming is separate from applying a configuration.
