@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- SYNWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
 - The public key of the release signatures is given in the user manual (eight languages) and `docs/INSTALLATION.md`, with a link to the steps to check a download.
 - `docs/OVERVIEW.md` says that FM/MPX runs in software in the equipment and that the chain in SYNWAVE-FPGA is only a reference bench.
 - User and installation manual in eight languages (`docs/manual`), written by `tools/make_manual.py` from `tools/manual_src`: server, Studio, Android and watch apps, wall screen, installation on a compute module, updates, backup and safety limits. Nothing in it has been validated on hardware.
