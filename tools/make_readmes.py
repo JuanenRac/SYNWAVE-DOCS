@@ -29,6 +29,7 @@ from registry import CERN, OWNER, REPOSITORIES  # noqa: E402
 from sync_ci_tools import commands  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+ARCHITECTURE_EXTRA = Path(__file__).resolve().parent / "readme_src" / "architecture"
 FILE_NAME = {"en": "README.md", "es": "README_spa.md", "de": "README_deu.md", "fr": "README_fra.md", "it": "README_ita.md",
              "ja": "README_jpn.md", "zh": "README_zho.md", "pt": "README_por.md"}
 LANGUAGE_NAMES = {"en": "English", "es": "Español", "de": "Deutsch", "fr": "Français", "it": "Italiano", "ja": "日本語", "zh": "简体中文", "pt": "Português"}
@@ -278,6 +279,9 @@ def architecture_md(entry: dict) -> str:
     words = REPOS[entry["name"]]
     flow = " -> ".join(f"{title} ({subtitle})" for title, subtitle in entry["flow"])
     sections = "".join(f"## {heading['en']}\n\n{body['en']}\n\n" for heading, body in words.get("sections", ()))
+    # further English sections of this page only, kept apart from the words of the READMEs
+    extra = ARCHITECTURE_EXTRA / f"{entry['name']}.md"
+    sections += extra.read_text(encoding="utf-8") + "\n" if extra.is_file() else ""
     return (f"# {entry['name']} architecture\n\n{words['what']['en']}\n\n{words['fit']['en']}\n\nFlow: {flow}.\n\n{sections}## Today\n\n{words['today']['en']}\n\n"
             "![Architecture](../images/architecture.svg)\n")
 

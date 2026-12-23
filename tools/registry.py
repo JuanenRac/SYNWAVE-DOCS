@@ -56,7 +56,7 @@ REPOSITORIES = [
        [("Phone", "iPhone"), ("SYNWAVE-IOS", "client"), ("SYNWAVE-SERVER", "public API")]),
     _r("SYNWAVE-WATCH-ANDROID", "platform", "WATCH APP", "watch", GPL, ["Kotlin", "Wear OS", "Compose"],
        "Kotlin, Compose for Wear OS", "Wear OS watches", "Alerts and summary on the wrist", "Clients",
-       [("Watch", "Wear OS"), ("SYNWAVE-WATCH-ANDROID", "alerts and summary"), ("Phone or server", "link to be decided")]),
+       [("Watch", "Wear OS"), ("SYNWAVE-WATCH-ANDROID", "alerts and summary"), ("SYNWAVE-SERVER", "public API over HTTPS")]),
     _r("SYNWAVE-MEDIA", "chain", "MEDIA INGEST", "cpp", GPL, ["C++20", "CMake", "Buffers"],
        "C++20", "Linux on the compute module", "Source ingest, buffers, resampling and metadata", "Signal chain",
        [("Sources", "audio and metadata"), ("SYNWAVE-MEDIA", "bounded buffers"), ("SYNWAVE-ENCODER", "samples")]),

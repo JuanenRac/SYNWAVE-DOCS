@@ -5,13 +5,18 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - SYNWAVE-IOS, the iPhone application, in the list of repositories, with its README words in eight languages, its workflows on macOS (tests, build for the simulator and a manual unsigned build) and its launchers.
+- The public key of the release signatures is given in the user manual (eight languages) and `docs/INSTALLATION.md`, with a link to the steps to check a download.
+- `docs/OVERVIEW.md` says that FM/MPX runs in software in the equipment and that the chain in SYNWAVE-FPGA is only a reference bench.
 - User and installation manual in eight languages (`docs/manual`), written by `tools/make_manual.py` from `tools/manual_src`: server, Studio, Android and watch apps, wall screen, installation on a compute module, updates, backup and safety limits. Nothing in it has been validated on hardware.
 - `docs/INSTALLATION.md` links the manual and no longer says that no signed release exists.
+- README sources, in eight languages: how to check a download (SYNWAVE-SERVER, SYNWAVE-STUDIO) and that the FM/MPX chain of SYNWAVE-FPGA is only a reference bench, FM/MPX running in software in the equipment.
 
 - README sources: the FM multiplex chain and the DAB mode I OFDM modulator of SYNWAVE-FPGA, both in simulation only.
 
 ### Changed
 
+- README sources, in eight languages, brought up to date with what is in the main branches: the programme timetable, the protections and the time reference rules, the simulated equipment, the screen pages, the watch and phone applications, the services of the signal chain, and the features row of the status table.
+- `docs/ARCHITECTURE.md` of each repository can carry further English sections from `tools/readme_src/architecture/`, so that regenerating does not remove them.
 - The shared workflow and launchers of SYNWAVE-FPGA also build and run the testbenches of the mute check and of the control register bank.
 - `sync_ci_tools.py`: the consumers of SYNWAVE-SERVER are tested in CI against its current `main` (Studio, SDK and TEST), no longer a fixed commit.
 - The SYNWAVE-SERVER commit that SYNWAVE-STUDIO is checked against is moved to the one with persistence and users.
