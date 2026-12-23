@@ -1,6 +1,6 @@
 ## External encoder and own encoder
 
-An external encoder that runs as a program of its own, and the first stages of an encoder of our own (which cannot code audio yet), are described in [CODEC_STAGES.md](CODEC_STAGES.md).
+An external encoder that runs as a program of its own, and the first stages of an encoder of our own (which cannot code audio yet), are described in `docs/CODEC_STAGES.md`.
 
 ## Service
 
