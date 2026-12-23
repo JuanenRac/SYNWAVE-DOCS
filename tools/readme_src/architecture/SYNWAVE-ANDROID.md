@@ -6,6 +6,14 @@
 - Updates do what the server has switched on (GitHub, signed package), and installing or going back asks for confirmation. A step back to an older package is not offered.
 - A backup is received encrypted and saved where the person chooses. Restoring is left to the console.
 
+## Station pages
+
+Status, programme, alarms, settings and system read `/api/v1` (and `/api/admin/system` for an administrator) again every three seconds while the page is open. What is offered comes from the permissions of `GET /api/v1/me`; the server decides again on every request. With a typed token instead of a session they only read. Orders are sent once, never queued, and need a reading no older than ten seconds, except the request to mute. No order starts or enables a transmission. User administration, passwords and the second factor, restoring a backup and the diagnostics file are left to SYNWAVE-STUDIO.
+
+The server has no DAB, RDS or audio readings yet: the application shows the programme information (labels, texts, audio source and announcements), which is not linked to an encoder.
+
+`http://` is accepted only for a private network IPv4 address or localhost, and is refused for a host that has answered over HTTPS before.
+
 ## Handing the session over to the watch
 
 When signed in, the account page can send the session to SYNWAVE-WATCH-ANDROID through the Data Layer of Wear OS: the address, the certificate fingerprint and the session token, never the password, and only after a confirmation that names the watch and the server. It needs the fingerprint: without one nothing is offered. The message is a request that is not stored on the way, and nothing of it is logged. When the session ends on the phone (signing out, the server ending it or choosing another server) a data item without any secret tells the watch to erase it, also when the watch is reached later. If the phone application is closed by the system its session is forgotten without that order; the watch then keeps it until the server ends it.
