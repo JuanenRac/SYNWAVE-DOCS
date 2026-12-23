@@ -1,0 +1,13 @@
+## Channel coding and OFDM model
+
+The OFDM of the air interface is to be generated in the FPGA. `include/synwave/channel_coding.hpp` and `include/synwave/ofdm.hpp` are a reference model of it on a host, to compare that design with (ETSI EN 300 401, transmission mode I): energy dispersal (clause 10), the punctured convolutional code with equal error protection of set A (clause 11), time interleaving (clause 12), the common interleaved frame with its padding (clause 13) and the transmission frame (clause 14): null symbol, phase reference symbol, three symbols of FIC and 72 of MSC, QPSK, frequency interleaving, differential modulation and guard interval. `Modulator::push` takes logical frames of the multiplexer and gives 196 608 complex samples (96 ms at 2.048 MS/s) for every four, with a mean power of one in each symbol.
+
+Limits: no unequal error protection nor set B, no transmitter identification (TII), no time stamps for single-frequency networks, no multiplex reconfiguration (a change of the sub-channels starts the interleaving again), no filtering or crest factor reduction. It is slow and it keeps one bit in a byte. The tests demodulate and decode its own output without noise, and check published values of the standard (the dispersal sequence, puncturing vectors, the size of every protection profile and the frequency interleaver); no receiver or other equipment has read it.
+
+## Multiplex configuration
+
+`include/synwave/multiplex_config.hpp` reads the ensemble, its sub-channels and services from a sectioned text (`docs/examples/multiplex.conf`) and refuses what the FIC cannot carry, naming the line.
+
+## Service
+
+`synwave-muxd` (`include/synwave/service.hpp`) runs the multiplexer continuously: inputs by file, TCP or UDP, outputs to files and the network, time stamps and service information. It is described in `docs/RUNNING.md`.
