@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-DOCS",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "role": "Public documentation, brand and README generators",
   "stack": "Markdown, Python",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": false,
   "family": "Platform",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.2",
+  "native_version": "0.0.3",
   "build": "python -m unittest discover -s tests",
   "notes": "Repository skeleton. Generators of the README files, banners, figures and shared repository files; architecture overview; tests. Nothing has run on SYNWAVE hardware."
 }
