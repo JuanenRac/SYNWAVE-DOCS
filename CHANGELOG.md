@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources: the FM multiplex chain and the DAB mode I OFDM modulator of SYNWAVE-FPGA, both in simulation only.
+
 ### Changed
 
 - The shared workflow and launchers of SYNWAVE-FPGA also build and run the testbenches of the mute check and of the control register bank.
