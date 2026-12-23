@@ -16,7 +16,7 @@ def L(*texts):
 
 
 # Repositories whose "Features" row in the status table is started rather than only planned.
-FEATURES_STARTED = {"SYNWAVE-ANDROID", "SYNWAVE-ENCODER", "SYNWAVE-HMI", "SYNWAVE-MEDIA", "SYNWAVE-MUX", "SYNWAVE-OS", "SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
+FEATURES_STARTED = {"SYNWAVE-ANDROID", "SYNWAVE-IOS", "SYNWAVE-ENCODER", "SYNWAVE-HMI", "SYNWAVE-MEDIA", "SYNWAVE-MUX", "SYNWAVE-OS", "SYNWAVE-SERVER", "SYNWAVE-STUDIO"}
 
 
 REPOS = {
@@ -213,6 +213,35 @@ REPOS = {
             "機器のネットワーク（イーサネット）と壁掛け画面の Wi-Fi 経由のサーバーアドレス設定と、最後の応答からの経過時間を含む接続状態を備えます。HTTPS のみを使い、命令は一切送りません。任意のアクセストークン（メモリ内にのみ保持）を設定すると、ミュート要求が確認されたかどうかも読み取ります。テーマは SYNWAVE-STUDIO と同じで、ロゴの白、銀、赤、黒が基本テーマです。8 言語と単体テストがあります。ビルドは GitHub Actions のみで行います。",
             "可设置经设备网络（以太网）和壁挂屏幕 Wi-Fi 的服务器地址，并显示连接状态及最近一次应答的时长；仅使用 HTTPS，不发送任何命令。若填写可选的访问令牌（只保存在内存中），还会读取静音请求是否已确认。主题与 SYNWAVE-STUDIO 相同，以徽标的白、银、红、黑为主主题。支持八种语言并附单元测试。仅在 GitHub Actions 中构建。",
             "Definições do endereço do servidor pela rede do equipamento (Ethernet) e pelo Wi-Fi do ecrã mural, e o estado da ligação com a idade da última resposta, apenas por HTTPS e sem enviar qualquer ordem. Com um token de acesso opcional, mantido só em memória, lê também se um pedido de silêncio foi confirmado. Os temas são os do SYNWAVE-STUDIO, com o branco, prata, vermelho e preto do logótipo como principal. Oito idiomas e testes unitários. Só é compilada no GitHub Actions."),
+    },
+    "SYNWAVE-IOS": {
+        "what": L(
+            'The iPhone application to supervise and control SYNWAVE, a port of the Android one.',
+            'La aplicación para iPhone para supervisar y controlar SYNWAVE, adaptación de la de Android.',
+            'Die iPhone-App, um SYNWAVE zu überwachen und zu steuern, eine Portierung der Android-App.',
+            "L'application iPhone pour superviser et piloter SYNWAVE, portage de l'application Android.",
+            "L'app per iPhone per supervisionare e controllare SYNWAVE, adattamento di quella Android.",
+            'SYNWAVE を監視・操作する iPhone アプリです。Android 版を移植したものです。',
+            '用于监控和控制 SYNWAVE 的 iPhone 应用，移植自 Android 版。',
+            'A aplicação para iPhone para supervisionar e controlar o SYNWAVE, uma adaptação da versão Android.'),
+        "fit": L(
+            'It is a client of SYNWAVE-SERVER with no access to hardware buses. It speaks only HTTPS, and critical orders are never queued while there is no connection.',
+            'Es un cliente de SYNWAVE-SERVER sin acceso a los buses del hardware. Solo usa HTTPS, y las órdenes críticas nunca se encolan cuando no hay conexión.',
+            'Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Sie verwendet nur HTTPS, und kritische Befehle werden ohne Verbindung nie zwischengespeichert.',
+            "C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Elle n'utilise que HTTPS et les ordres critiques ne sont jamais mis en file sans connexion.",
+            'È un client di SYNWAVE-SERVER senza accesso ai bus hardware. Usa solo HTTPS e i comandi critici non vengono mai messi in coda senza connessione.',
+            'SYNWAVE-SERVER のクライアントで、ハードウェアのバスには触れません。通信は HTTPS のみで、接続がない間に重要な命令を溜め込むことはありません。',
+            '它是 SYNWAVE-SERVER 的客户端，不访问硬件总线。仅使用 HTTPS，无连接时绝不缓存关键指令。',
+            'É um cliente do SYNWAVE-SERVER sem acesso aos barramentos do hardware. Usa apenas HTTPS e as ordens críticas nunca são postas em fila sem ligação.'),
+        "today": L(
+            'A SwiftUI application and the Swift package `SynwaveCore` with its rules: saved servers, the state of the link and of a request to mute RF, sign-in with the roles of the server, the themes of SYNWAVE and eight languages. It has the pages of status, programme, alarms, settings, system, updates and backup, with the same confirmations as the Android application, and phone notices of new alarms while it is open. Unit tests run on macOS and the application is built for the iPhone simulator in GitHub Actions; a manual workflow builds it unsigned. Nothing has been tried on an iPhone or on SYNWAVE hardware.',
+            'Una aplicación SwiftUI y el paquete Swift `SynwaveCore` con sus reglas: servidores guardados, el estado del enlace y de una petición de silencio de RF, inicio de sesión con los roles del servidor, los temas de SYNWAVE y ocho idiomas. Tiene las páginas de estado, programación, alarmas, ajustes, sistema, actualizaciones y copia de seguridad, con las mismas confirmaciones que la aplicación de Android, y avisos en el teléfono de alarmas nuevas mientras está abierta. Las pruebas unitarias se ejecutan en macOS y la aplicación se compila para el simulador de iPhone en GitHub Actions; un flujo manual la compila sin firmar. No se ha probado nada en un iPhone ni en hardware SYNWAVE.',
+            'Eine SwiftUI-App und das Swift-Paket `SynwaveCore` mit ihren Regeln: gespeicherte Server, der Zustand der Verbindung und einer Stummschaltanforderung, Anmeldung mit den Rollen des Servers, die Themes von SYNWAVE und acht Sprachen. Sie hat die Seiten Status, Programm, Alarme, Einstellungen, System, Aktualisierungen und Sicherung mit denselben Bestätigungen wie die Android-App und meldet neue Alarme auf dem Telefon, solange sie geöffnet ist. Die Unit-Tests laufen unter macOS und die App wird in GitHub Actions für den iPhone-Simulator gebaut; ein manueller Workflow baut sie unsigniert. Nichts wurde auf einem iPhone oder auf SYNWAVE-Hardware erprobt.',
+            "Une application SwiftUI et le paquet Swift `SynwaveCore` qui porte ses règles : serveurs enregistrés, état de la liaison et d'une demande de coupure RF, connexion avec les rôles du serveur, thèmes de SYNWAVE et huit langues. Elle a les pages d'état, de programme, d'alarmes, de réglages, de système, de mises à jour et de sauvegarde, avec les mêmes confirmations que l'application Android, et signale les nouvelles alarmes sur le téléphone tant qu'elle est ouverte. Les tests unitaires s'exécutent sous macOS et l'application est compilée pour le simulateur iPhone dans GitHub Actions ; un flux manuel la compile sans signature. Rien n'a été essayé sur un iPhone ni sur du matériel SYNWAVE.",
+            "Un'app SwiftUI e il pacchetto Swift `SynwaveCore` con le sue regole: server salvati, stato del collegamento e di una richiesta di silenziamento RF, accesso con i ruoli del server, i temi di SYNWAVE e otto lingue. Ha le pagine di stato, programmazione, allarmi, impostazioni, sistema, aggiornamenti e backup, con le stesse conferme dell'app Android, e avvisa sul telefono dei nuovi allarmi mentre è aperta. I test unitari girano su macOS e l'app viene compilata per il simulatore iPhone in GitHub Actions; un flusso manuale la compila senza firma. Nulla è stato provato su un iPhone o su hardware SYNWAVE.",
+            'SwiftUI アプリと、その規則をまとめた Swift パッケージ `SynwaveCore` です。保存したサーバー、接続状態と RF ミュート要求の状態、サーバーの役割に基づくサインイン、SYNWAVE のテーマ、8 言語を備えます。状態、番組、アラーム、設定、システム、更新、バックアップの各画面があり、確認操作は Android 版と同じです。アプリを開いている間は、新しいアラームを端末に通知します。単体テストは macOS で実行し、アプリは GitHub Actions で iPhone シミュレーター向けにビルドします。手動ワークフローで署名なしのビルドもできます。iPhone や SYNWAVE の実機では何も試していません。',
+            '一个 SwiftUI 应用以及包含其规则的 Swift 包 `SynwaveCore`：已保存的服务器、连接状态和射频静音请求状态、按服务器角色登录、SYNWAVE 主题和八种语言。包含状态、节目、告警、设置、系统、更新和备份页面，确认步骤与 Android 版相同；应用打开时会在手机上通知新告警。单元测试在 macOS 上运行，应用在 GitHub Actions 中为 iPhone 模拟器构建，另有手动工作流生成未签名版本。尚未在 iPhone 或 SYNWAVE 硬件上试用过任何功能。',
+            'Uma aplicação SwiftUI e o pacote Swift `SynwaveCore` com as suas regras: servidores guardados, o estado da ligação e de um pedido de silêncio de RF, início de sessão com as funções do servidor, os temas do SYNWAVE e oito idiomas. Tem as páginas de estado, programação, alarmes, definições, sistema, atualizações e cópia de segurança, com as mesmas confirmações que a aplicação Android, e avisa no telemóvel de novos alarmes enquanto está aberta. Os testes unitários correm em macOS e a aplicação é compilada para o simulador de iPhone no GitHub Actions; um fluxo manual compila-a sem assinatura. Nada foi experimentado num iPhone nem em hardware SYNWAVE.'),
     },
     "SYNWAVE-WATCH-ANDROID": {
         "what": L(

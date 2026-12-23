@@ -32,12 +32,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FILE_NAME = {"en": "README.md", "es": "README_spa.md", "de": "README_deu.md", "fr": "README_fra.md", "it": "README_ita.md",
              "ja": "README_jpn.md", "zh": "README_zho.md", "pt": "README_por.md"}
 LANGUAGE_NAMES = {"en": "English", "es": "Español", "de": "Deutsch", "fr": "Français", "it": "Italiano", "ja": "日本語", "zh": "简体中文", "pt": "Português"}
-IGNORED = {".git", "node_modules", "__pycache__", "build", "dist", "target", ".gradle", ".kotlin", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".venv"}
+IGNORED = {".git", "node_modules", "__pycache__", "build", "dist", "target", ".gradle", ".kotlin", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".venv", ".build", ".swiftpm"}
 GROUPED = {
     "community": {"CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md"},
     "git_files": {".gitattributes", ".gitignore"},
     "build_files": {"CMakeLists.txt", "Cargo.toml", "Cargo.lock", "pyproject.toml", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts",
-                    "build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradlew", "gradlew.bat", "sdkconfig.defaults", ".env.example"},
+                    "Package.swift", "project.yml", "build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradlew", "gradlew.bat", "sdkconfig.defaults", ".env.example"},
 }
 MONO = "'Cascadia Code',Consolas,'Liberation Mono',monospace"
 SANS = "'Segoe UI',Roboto,Arial,sans-serif"

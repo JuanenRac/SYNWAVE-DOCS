@@ -66,6 +66,7 @@ COMMANDS = {
               "vvp -N holdover_guard_tb.vvp"]),
     "android": (["./gradlew :app:assembleDebug"], ["./gradlew :app:testDebugUnitTest"]),
     "watch": (["./gradlew -PsynwaveWear :wear:assembleDebug"], ["./gradlew test"]),
+    "ios": (["swift build"], ["swift test"]),
 }
 RUN = {"SYNWAVE-SERVER": "npm start", "SYNWAVE-STUDIO": "npm run dev", "SYNWAVE-TOOLS": "python -m synwave_tools ..", "SYNWAVE-TEST": "python -m synwave_sim"}
 # repositories whose Python package lives under src/
@@ -170,7 +171,7 @@ jobs:
 
   build-test:
     name: Build and test
-    runs-on: ubuntu-24.04
+    runs-on: {"macos-latest" if kind == "ios" else "ubuntu-24.04"}
     timeout-minutes: 30
     steps:
 """ + "\n".join(steps)
@@ -210,6 +211,8 @@ jobs:
 """
     if entry["name"] in SERVER_TESTS:
         text += server_job(entry["name"])
+    if kind == "ios":
+        text += ios_app_job(entry["name"])
     if kind == "idf":
         text += f"""
   firmware:
@@ -229,6 +232,99 @@ jobs:
           idf.py set-target esp32p4
           idf.py build
 """
+    return text
+
+
+# ---- the iPhone app: its Xcode project is made on the runner; nothing is signed -------------------------------------------------------------------
+def ios_project(name: str) -> str:
+    return """      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+"""
+
+
+def ios_app_job(name: str) -> str:
+    return f"""
+  app:
+    name: Build the app for the iPhone simulator
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: {CHECKOUT}
+        with:
+          persist-credentials: false
+""" + ios_project(name) + f"""      - name: Build
+        run: |
+          xcodebuild -project {name}.xcodeproj -scheme SYNWAVE -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+"""
+
+
+def ios_unsigned_yaml(entry: dict) -> str:
+    name = entry["name"]
+    text = HEADER.format(title="the iPhone app without a signature: a build for the simulator and an unsigned IPA", license=entry["license"]) + """#
+# Run by hand only (Run workflow). Nothing here is signed, published or released and no secret is used. The IPA carries no signature, so it does
+# not install as it is: a person signs it with their own Apple ID (AltStore or Sideloadly).
+
+name: iOS unsigned build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+"""
+    for job, title, destination, folder, pack in (
+        ("simulator", "Simulator build (.app, unsigned)", "generic/platform=iOS Simulator", "Release-iphonesimulator",
+         f'''          file="{name}-$VERSION-simulator-unsigned.app.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/out/$file"
+'''),
+        ("ipa", "Unsigned IPA for a real iPhone", "generic/platform=iOS", "Release-iphoneos",
+         f'''          file="{name}-$VERSION-unsigned.ipa"
+          mkdir -p "$RUNNER_TEMP/pack/Payload"
+          cp -R "$app" "$RUNNER_TEMP/pack/Payload/"
+          ( cd "$RUNNER_TEMP/pack" && zip -qry "$RUNNER_TEMP/out/$file" Payload )
+'''),
+    ):
+        text += f"""  {job}:
+    name: {title}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: {CHECKOUT}
+        with:
+          persist-credentials: false
+""" + ios_project(name) + f"""      - name: Build without signing
+        run: |
+          xcodebuild -project {name}.xcodeproj -scheme SYNWAVE -configuration Release -destination '{destination}' \\
+            -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Pack and write the checksum
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c "import json; print(json.load(open('synwave.project.json', encoding='utf-8'))['version'])")"
+          app="$(find "$RUNNER_TEMP/derived/Build/Products/{folder}" -maxdepth 1 -name '*.app' -type d | head -n 1)"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/out"
+{pack}          ( cd "$RUNNER_TEMP/out" && shasum -a 256 "$file" | tee "SHA256SUMS-{job}.txt" )
+          cat "$RUNNER_TEMP/out/SHA256SUMS-{job}.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the build
+        uses: {UPLOAD}
+        with:
+          name: {name}-{job}-unsigned
+          path: ${{{{ runner.temp }}}}/out
+          retention-days: 14
+          if-no-files-found: error
+"""
+        if job == "simulator":
+            text += "\n"
     return text
 
 
@@ -771,6 +867,9 @@ def shared(entry: dict) -> dict[str, str]:
     out[".github/workflows/ci.yml"] = ci_yaml(entry)
     out[".github/workflows/codeql.yml"] = codeql_yaml(entry)
     out[".github/workflows/zizmor.yml"] = zizmor_yaml(entry)
+    if entry["ci"] == "ios":
+        out[".github/workflows/unsigned-build.yml"] = ios_unsigned_yaml(entry)
+        out[".gitignore"] += ".build/\n.swiftpm/\n*.xcodeproj/\nxcuserdata/\nDerivedData/\nGenerated/\n"
     if name in PACKAGES:
         out[".github/workflows/package-build.yml"] = package_yaml(entry)
     for script, lines in (("build", build), ("test", test), ("build-test", [validate, *build, *test])):
