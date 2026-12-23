@@ -48,7 +48,7 @@
 
 @@os_fetch@@
 
-**手順 2.** サーバーと Studio のリリースの 6 ファイルを `~/packages` フォルダーに置きます。`synwave-server-X.Y.Z.tgz` と `synwave-studio-X.Y.Z.tgz`、それぞれの `.sha256` と `.sig` です。署名のないパッケージは拒否されます。署名の公開鍵 (16 進 64 桁) が必要ですが、リポジトリには含まれません。署名した人から入手するか、SYNWAVE-SERVER の `tools/sign_package.mjs` を使って自分のコンピューターで署名してください。
+**手順 2.** サーバーと Studio のリリースの 6 ファイルを `~/packages` フォルダーに置きます。`synwave-server-X.Y.Z.tgz` と `synwave-studio-X.Y.Z.tgz`、それぞれの `.sha256` と `.sig` です。署名のないパッケージは拒否されます。公開されているリリースの署名の公開鍵は `9f82f117a95f161e0aed3801250b510f038ca524f43d83624fc1273050c54bf0` です。[ダウンロードの確認方法](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md)。自分のパッケージに署名する場合は、自分の鍵と SYNWAVE-SERVER の `tools/sign_package.mjs` を使ってください。
 
 **手順 3.** 検証し、計画を確認してから (2 番目のコマンドは何も変更しません) インストールします。`<host>` はブラウザーが使う名前またはアドレスです。Studio に本体からのみ接続させる場合は `--https-bind 0.0.0.0` を外します。
 

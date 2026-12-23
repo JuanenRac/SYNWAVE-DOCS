@@ -1040,3 +1040,38 @@ REPOS = {
             "Um cliente Python e um TypeScript com token: saúde, informação, quem és, leituras, alarmes e eventos, transações de configuração, um seguidor do WebSocket de eventos que se religa sem perder eventos, e as ordens para silenciar a RF, reconhecer um alarme e apagar uma falha. As recusas do servidor chegam como erros com o seu código. Nenhuma chamada arma ou transmite. Com testes. Os dois clientes leem ainda o estado de um pedido de silêncio: pedido, confirmado, não confirmado ou desconhecido. Abrangem também o início de sessão, os utilizadores, os códigos de uso único, as cópias de segurança, as atualizações (com os seus dois passos de confirmação) e o painel do servidor."),
     },
 }
+
+
+def _section(name: str, heading, body) -> None:
+    """One more section of the README files of a repository."""
+    REPOS[name]["sections"] = (*REPOS[name].get("sections", ()), (heading, body))
+
+
+_DOWNLOADS = L(
+    "Verifying downloads", "Comprobar las descargas", "Downloads prüfen", "Vérifier les téléchargements",
+    "Verificare i download", "ダウンロードの確認", "校验下载", "Verificar as transferências")
+_DOWNLOADS_BODY = L(
+    "The packages of a release are signed with Ed25519. The public key is [`synwave-update-key.pem`](docs/synwave-update-key.pem) and the steps to check a download are in [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md).",
+    "Los paquetes de cada versión publicada van firmados con Ed25519. La clave pública es [`synwave-update-key.pem`](docs/synwave-update-key.pem) y los pasos para comprobar una descarga están en [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md) (en inglés).",
+    "Die Pakete einer Version sind mit Ed25519 signiert. Der öffentliche Schlüssel ist [`synwave-update-key.pem`](docs/synwave-update-key.pem), die Schritte zum Prüfen eines Downloads stehen in [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md) (auf Englisch).",
+    "Les paquets d'une version sont signés avec Ed25519. La clé publique est [`synwave-update-key.pem`](docs/synwave-update-key.pem) et les étapes pour vérifier un téléchargement sont dans [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md) (en anglais).",
+    "I pacchetti di una versione sono firmati con Ed25519. La chiave pubblica è [`synwave-update-key.pem`](docs/synwave-update-key.pem) e i passi per verificare un download sono in [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md) (in inglese).",
+    "リリースのパッケージは Ed25519 で署名されています。公開鍵は [`synwave-update-key.pem`](docs/synwave-update-key.pem) で、ダウンロードの確認手順は [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md)（英語）にあります。",
+    "发布版本的软件包使用 Ed25519 签名。公钥为 [`synwave-update-key.pem`](docs/synwave-update-key.pem)，校验下载的步骤见 [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md)（英文）。",
+    "Os pacotes de cada versão publicada são assinados com Ed25519. A chave pública é [`synwave-update-key.pem`](docs/synwave-update-key.pem) e os passos para verificar uma transferência estão em [VERIFYING_DOWNLOADS.md](docs/VERIFYING_DOWNLOADS.md) (em inglês).")
+
+# full addresses: the pages of the README may be written before the files are in the branch
+for _name in ("SYNWAVE-SERVER", "SYNWAVE-STUDIO"):
+    _docs = f"](https://github.com/JuanenRac/{_name}/blob/main/docs/"
+    _section(_name, _DOWNLOADS, {language: body.replace("](docs/", _docs) for language, body in _DOWNLOADS_BODY.items()})
+_section("SYNWAVE-FPGA",
+    L("FM/MPX: reference bench only", "FM/MPX: solo banco de referencia", "FM/MPX: nur Referenzprüfstand", "FM/MPX : banc de référence uniquement",
+      "FM/MPX: solo banco di riferimento", "FM/MPX：参照用ベンチのみ", "FM/MPX：仅作参考测试台", "FM/MPX: apenas banco de referência"),
+    L("The FM/MPX chain in this FPGA design is only a reference bench, in simulation. In the equipment FM/MPX runs in software (SYNWAVE-ENCODER and SYNWAVE-MUX); this logic is not part of the signal path of the equipment.",
+      "La cadena FM/MPX de este diseño FPGA es solo un banco de referencia, en simulación. En el equipo, FM/MPX va en software (SYNWAVE-ENCODER y SYNWAVE-MUX); esta lógica no forma parte del camino de la señal del equipo.",
+      "Die FM/MPX-Kette dieses FPGA-Designs ist nur ein Referenzprüfstand in der Simulation. Im Gerät läuft FM/MPX in Software (SYNWAVE-ENCODER und SYNWAVE-MUX); diese Logik gehört nicht zum Signalweg des Geräts.",
+      "La chaîne FM/MPX de cette conception FPGA n'est qu'un banc de référence, en simulation. Dans l'équipement, la FM/MPX est réalisée en logiciel (SYNWAVE-ENCODER et SYNWAVE-MUX) ; cette logique ne fait pas partie du trajet du signal de l'équipement.",
+      "La catena FM/MPX di questo progetto FPGA è solo un banco di riferimento, in simulazione. Nell'apparato l'FM/MPX è in software (SYNWAVE-ENCODER e SYNWAVE-MUX); questa logica non fa parte del percorso del segnale dell'apparato.",
+      "この FPGA 設計の FM/MPX 系統は、シミュレーション上の参照用ベンチにすぎません。機器では FM/MPX をソフトウェア（SYNWAVE-ENCODER と SYNWAVE-MUX）で処理し、このロジックは機器の信号経路には含まれません。",
+      "本 FPGA 设计中的 FM/MPX 链路仅是仿真中的参考测试台。在设备中，FM/MPX 由软件实现（SYNWAVE-ENCODER 和 SYNWAVE-MUX）；该逻辑不属于设备的信号通路。",
+      "A cadeia FM/MPX deste desenho FPGA é apenas um banco de referência, em simulação. No equipamento, FM/MPX corre em software (SYNWAVE-ENCODER e SYNWAVE-MUX); esta lógica não faz parte do caminho do sinal do equipamento."))

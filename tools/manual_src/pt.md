@@ -48,7 +48,7 @@ O instalador foi ensaiado num contentor, **não numa máquina real**. A instala�
 
 @@os_fetch@@
 
-**Passo 2.** Coloque na pasta `~/packages` os seis ficheiros das versões do servidor e do Studio: `synwave-server-X.Y.Z.tgz` e `synwave-studio-X.Y.Z.tgz`, cada um com o seu `.sha256` e `.sig`. O instalador recusa pacotes sem assinatura. É precisa a chave pública da assinatura (64 dígitos hexadecimais); não está nos repositórios: peça-a a quem assinou, ou assine os seus próprios pacotes no seu computador com `tools/sign_package.mjs` do SYNWAVE-SERVER.
+**Passo 2.** Coloque na pasta `~/packages` os seis ficheiros das versões do servidor e do Studio: `synwave-server-X.Y.Z.tgz` e `synwave-studio-X.Y.Z.tgz`, cada um com o seu `.sha256` e `.sig`. O instalador recusa pacotes sem assinatura. A chave pública da assinatura das versões publicadas é `9f82f117a95f161e0aed3801250b510f038ca524f43d83624fc1273050c54bf0`; [como verificar uma transferência](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md). Para assinar pacotes próprios, use a sua própria chave e o `tools/sign_package.mjs` do SYNWAVE-SERVER.
 
 **Passo 3.** Verifique, leia o plano (segundo comando, não altera nada) e depois instale. `<host>` é o nome ou o endereço que o navegador vai usar. Retire `--https-bind 0.0.0.0` se o Studio só deve ser acedido a partir da própria máquina.
 

@@ -48,7 +48,7 @@
 
 @@os_fetch@@
 
-**第 2 步。** 把服务器和 Studio 发布版的六个文件放入文件夹 `~/packages`：`synwave-server-X.Y.Z.tgz` 和 `synwave-studio-X.Y.Z.tgz`，各带 `.sha256` 和 `.sig`。安装程序拒绝未签名的软件包。你需要签名的公钥（64 位十六进制），仓库中没有保存；请向签名者索取，或在自己的电脑上用 SYNWAVE-SERVER 的 `tools/sign_package.mjs` 给自己的软件包签名。
+**第 2 步。** 把服务器和 Studio 发布版的六个文件放入文件夹 `~/packages`：`synwave-server-X.Y.Z.tgz` 和 `synwave-studio-X.Y.Z.tgz`，各带 `.sha256` 和 `.sig`。安装程序拒绝未签名的软件包。已发布版本的签名公钥是 `9f82f117a95f161e0aed3801250b510f038ca524f43d83624fc1273050c54bf0`；[如何校验下载](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md)。如需给自己的软件包签名，请使用自己的密钥和 SYNWAVE-SERVER 的 `tools/sign_package.mjs`。
 
 **第 3 步。** 先校验，再查看计划（第二条命令，不做任何改动），然后安装。`<host>` 是浏览器使用的名称或地址。若 Studio 只应在本机访问，去掉 `--https-bind 0.0.0.0`。
 
