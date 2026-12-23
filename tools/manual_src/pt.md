@@ -1,0 +1,192 @@
+# Manual de utilização e instalação do SYNWAVE
+
+**Nada no SYNWAVE foi validado em hardware.** O servidor trabalha sobre um subsistema simulado, nada emite e nenhuma ação aqui descrita inicia uma emissão. Este manual descreve os ramos principais dos repositórios; algumas funções são posteriores à última versão publicada.
+
+## 1. As partes
+
+| Parte | Repositório | Para que serve |
+|---|---|---|
+| Servidor | SYNWAVE-SERVER | Estado, utilizadores, alarmes, programação, RDS, atualizações; HTTP, WebSocket e MQTT |
+| Studio | SYNWAVE-STUDIO | Operação e configuração num navegador web |
+| Aplicação Android | SYNWAVE-ANDROID | Supervisão e controlo a partir de um telemóvel ou tablet |
+| Aplicação para relógio | SYNWAVE-WATCH-ANDROID | Estado, alarmes e avisos num relógio Wear OS |
+| Ecrã de parede | SYNWAVE-HMI | Firmware do painel local para um ecrã tátil ESP32-P4 |
+| Instalador | SYNWAVE-OS | Instala o servidor e o Studio num módulo de computação |
+| Operação | SYNWAVE-INFRA | Assinatura de pacotes, verificação de estado, cópia de segurança |
+| Atualizador de código-fonte | SYNWAVE-UPDATER | Obtém e atualiza os repositórios num computador de trabalho |
+
+## 2. O que é preciso
+
+- Para experimentar num computador: Git e Node.js 22 ou posterior.
+- Para instalar: um Raspberry Pi CM5 com Debian trixie (arm64), rede durante a instalação, Python 3 e OpenSSL.
+- Aplicação Android: Android 8.0 ou posterior. Aplicação para relógio: Wear OS 3 (Android 11) ou posterior. Para as compilar são precisos o SDK do Android e um JDK.
+- Atualizador de código-fonte: Python 3.10 ou posterior.
+
+## 3. Experimentar num computador
+
+Crie um token e o respetivo resumo. Só o resumo é guardado; conserve o token.
+
+@@dev_token@@
+
+Escreva, fora do repositório, um ficheiro de segurança com esse resumo:
+
+@@dev_security@@
+
+Arranque o servidor (escuta em `http://127.0.0.1:8470`):
+
+@@dev_server@@
+
+Noutro terminal, arranque o Studio e abra `http://127.0.0.1:5179`:
+
+@@dev_studio@@
+
+## 4. Instalar num módulo de computação
+
+O instalador foi ensaiado num contentor, **não numa máquina real**. A instalação nunca ativa a RF.
+
+**Passo 1.** Na máquina, com o seu utilizador:
+
+@@os_fetch@@
+
+**Passo 2.** Coloque na pasta `~/packages` os seis ficheiros das versões do servidor e do Studio: `synwave-server-X.Y.Z.tgz` e `synwave-studio-X.Y.Z.tgz`, cada um com o seu `.sha256` e `.sig`. O instalador recusa pacotes sem assinatura. É precisa a chave pública da assinatura (64 dígitos hexadecimais); não está nos repositórios: peça-a a quem assinou, ou assine os seus próprios pacotes no seu computador com `tools/sign_package.mjs` do SYNWAVE-SERVER.
+
+**Passo 3.** Verifique, leia o plano (segundo comando, não altera nada) e depois instale. `<host>` é o nome ou o endereço que o navegador vai usar. Retire `--https-bind 0.0.0.0` se o Studio só deve ser acedido a partir da própria máquina.
+
+@@os_install@@
+
+Os programas ficam em `/opt/synwave`, as definições em `/etc/synwave` e os dados em `/var/lib/synwave/data`. O servidor mantém-se em `127.0.0.1:8470`; o Studio é servido por HTTPS na porta `8471` com um certificado autoassinado, pelo que o navegador avisa até o aceitar (ou forneça o seu com `--tls-cert` e `--tls-key`). A firewall não é alterada: se tiver uma, abra a porta 8471.
+
+**Passo 4.** Abra `https://<host>:8471`, entre com o token do primeiro administrador, crie os seus utilizadores e apague o ficheiro do token:
+
+@@os_token@@
+
+O telemóvel e o relógio podem verificar o certificado pela impressão digital:
+
+@@fingerprint@@
+
+## 5. Utilizadores e acesso
+
+Não existe nenhum utilizador nem palavra-passe de fábrica. Um administrador cria os utilizadores na área **Segurança** do Studio (o servidor precisa de uma pasta de dados, que o instalador configura).
+
+| Função | Ler | Reconhecer | Configurar | Silenciar RF | Limpar avarias | Alterar programação | Atualizar |
+|---|---|---|---|---|---|---|---|
+| viewer | sim | não | não | não | não | não | não |
+| operator | sim | sim | não | sim | não | sim | não |
+| engineer | sim | sim | sim | sim | não | sim | não |
+| service | sim | não | não | sim | sim | não | sim |
+| administrator | sim | não | não | sim | sim | não | sim |
+
+As palavras-passe têm pelo menos 10 caracteres. Cada utilizador pode ativar a verificação em dois passos (um código de uma aplicação de autenticação) na área Segurança e recebe dez códigos de recuperação de utilização única, mostrados uma só vez. Guarde-os longe do telemóvel que tem a aplicação. Um administrador pode repor a verificação em dois passos de outro utilizador.
+
+## 6. Utilizar o Studio
+
+- **Cabeçalho:** ligação, estado do emissor, condição de RF, utilizador, alarmes críticos e **Pedir silêncio de RF**.
+- **Painel:** estado do emissor, referência de tempo, saúde, alarmes ativos, telemetria.
+- **Perfis:** transação de configuração (criar, preparar a alteração, validar, preparar, aplicar). Só altera parâmetros e nunca arma. Os perfis propriamente ditos não estão implementados.
+- **Programação:** o que está em vigor, a grelha semanal e os eventos pontuais, anulação manual. Nunca inicia a emissão.
+- **RDS:** PI, PS, texto de rádio, avisos de trânsito e o texto de definições para o codificador. Ainda nada é enviado a um codificador.
+- **Alarmes:** reconhecer alarmes, limpar avarias retidas, ler eventos. Os alarmes fechados mostram quando terminaram e ainda podem ser reconhecidos. Os avisos do navegador para novos alarmes de erro e críticos são opcionais e só funcionam com a página aberta.
+- **Manutenção** (administrador): informação do servidor, registo, diagnóstico, cópia de segurança, reinício se ativado, atualização dos programas.
+- As restantes áreas estão ainda vazias. O tema e o idioma escolhem-se no cabeçalho.
+
+**Pedir silêncio de RF** apenas silencia. A RF só é mostrada como silenciada quando chega a confirmação; qualquer outra resposta significa que pode não estar silenciada. As leituras que deixam de chegar aparecem como antigas ou desconhecidas, nunca como boas.
+
+"Memorizar neste navegador" mantém a sessão até sair; não use num computador partilhado.
+
+## 7. Aplicação Android
+
+Não foi publicado nenhum pacote da aplicação. Compile uma versão de teste e instale-a com a depuração USB ativa:
+
+@@android_build@@
+
+1. Abra a aplicação e escreva o endereço do servidor com a porta, por exemplo `<host>:8471`. Há dois campos: rede do equipamento (Ethernet) e Wi-Fi do ecrã.
+2. Com um certificado autoassinado, escreva a sua impressão digital SHA-256.
+3. Entre com utilizador e palavra-passe (e o código de utilização única), ou introduza um token, que apenas lê.
+
+Páginas: **Estado** (com o pedido de silêncio de RF), **Programação**, **Alarmes**, **Definições** e **Sistema** (atualizações e cópia de segurança para as funções autorizadas). Cada ordem pede confirmação e nenhuma é guardada para envio posterior. "Lembrar-me" está desligado por omissão. O `http://` sem cifra só é aceite para um endereço de rede privada. A aplicação pode, se ativado, avisar de novos alarmes de erro e críticos, apenas enquanto está aberta.
+
+## 8. Aplicação para relógio
+
+@@watch_build@@
+
+O relógio entra com utilizador e palavra-passe, com um token, ou recebe a sessão do telemóvel: na aplicação do telemóvel, **Enviar esta sessão para o relógio**. O telemóvel tem de ter a impressão digital do certificado guardada, e as duas aplicações têm de estar assinadas com a mesma chave (duas compilações feitas no mesmo computador estão). Antes de entrar mostra a impressão digital: compare-a com a do servidor.
+
+Mostra o estado do emissor, o pedido de silêncio e os alarmes ativos, e pode reconhecer alarmes se a função o permitir. Não pode mexer na RF, na configuração nem nas avarias. Os avisos com a aplicação fechada são opcionais e verificam aproximadamente a cada 15 minutos. **Não é um alarme de segurança.**
+
+## 9. Ecrã de parede
+
+O firmware **não foi experimentado num ecrã**. Está compilado para o Guition JC1060P470C (ESP32-P4). Descarregue os ficheiros do fluxo "Firmware images" do SYNWAVE-HMI e grave a imagem completa (isto apaga o ecrã):
+
+@@hmi_flash@@
+
+No ecrã escolha o idioma nas definições e, na página de rede, a origem dos dados: ligação USB (por omissão, só estado e silêncio) ou o servidor pela rede, com o endereço e o token de um `operator`. Por HTTPS só aceita certificados de uma autoridade pública; não aceita um certificado autoassinado do servidor. Defina o código de técnico na página de atualização durante a instalação.
+
+## 10. Atualizações
+
+Todos os pacotes têm de ter uma assinatura válida. Todas as vias automáticas estão desligadas até as ativar, e nada é instalado sem que uma pessoa o ordene.
+
+### A partir do Studio ou da aplicação Android
+
+Ative uma vez as atualizações na máquina:
+
+@@update_env@@
+
+Depois, como `service` ou `administrator`, em **Manutenção**: obtenha a versão mais recente do GitHub, ou envie um pacote e a sua assinatura; confira o que é mostrado e instale já (no Studio também a uma hora marcada). Cada instalação é confirmada duas vezes, exige o emissor com o silêncio confirmado e desarmado, e deixa-o silenciado. Se a versão nova não responder, a anterior é reposta. Também pode voltar à versão anterior.
+
+### Pela linha de comandos
+
+Coloque os pacotes assinados mais recentes em `~/packages` e execute de novo o comando de instalação da secção 4 (`--node-archive` só é preciso para mudar de Node.js). Para voltar atrás:
+
+@@os_rollback@@
+
+### Ecrã de parede
+
+Na página de atualização: a partir do GitHub, ou "Receive a package" e envie com `tools/send_package.py` do SYNWAVE-HMI. É preciso o código de técnico. Uma imagem que não se mantenha em funcionamento é anulada no reinício seguinte.
+
+### Android e relógio
+
+As aplicações não se atualizam sozinhas: compile e instale a versão nova sobre a antiga.
+
+### Código-fonte num computador de trabalho
+
+O SYNWAVE-UPDATER clona, compila e atualiza um repositório de cada vez. Nenhum repositório é atualizado sem que o escolha.
+
+@@updater@@
+
+## 11. Cópia de segurança, verificação e desinstalação
+
+A cópia de segurança da máquina **não é cifrada** e contém chaves: guarde-a com o mesmo cuidado que a máquina.
+
+@@backup@@
+
+Repor:
+
+@@restore@@
+
+O servidor oferece ainda a sua própria cópia cifrada em **Manutenção** (frase-passe de 12 caracteres ou mais). A reposição exige o emissor silenciado e desarmado e termina todas as sessões.
+
+Verificação de estado (não altera nada):
+
+@@doctor@@
+
+Remover os programas; as definições e os dados ficam, salvo com `--purge`:
+
+@@uninstall@@
+
+## 12. Segurança
+
+- Um estado silenciado ou desarmado mostrado pelo software não é um dispositivo de segurança. A inibição independente por hardware tem a última palavra.
+- Um valor em falta ou antigo significa desconhecido.
+- Não ligue uma antena, um amplificador ou qualquer carga de RF confiando neste software: nada foi validado em hardware.
+- Operar um emissor exige uma licença no seu país.
+
+## 13. Se algo falhar
+
+| Sintoma | O que verificar |
+|---|---|
+| Não consigo entrar | O resumo do token ou o utilizador; após 10 tentativas erradas num minuto, espere um minuto |
+| O Studio não recebe eventos em direto | `SYNWAVE_ALLOWED_ORIGINS` tem de conter o endereço do Studio |
+| O servidor não arranca | Uma definição com um valor que não entende; leia `sudo journalctl -u synwave-server` |
+| O instalador recusa os pacotes | Falta o `.sha256` ou o `.sig`, ou a chave pública é outra |
+| A aplicação não se liga | Porta 8471 aberta, endereço com porta, impressão digital correta |
+| Atualização recusada | Leia o motivo: desligada, sem chave pública, assinatura errada ou emissor não silenciado e desarmado |

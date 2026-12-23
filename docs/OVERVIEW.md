@@ -35,3 +35,7 @@ python tools/sync_ci_tools.py
 python tools/make_brand.py
 python tools/make_readmes.py
 ```
+
+## User manual
+
+The user and installation manual, in eight languages: [manual/USER_MANUAL.md](manual/USER_MANUAL.md). Nothing in it has been validated on hardware.

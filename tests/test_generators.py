@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import make_brand  # noqa: E402
+import make_manual  # noqa: E402
 import make_readmes  # noqa: E402
 import sync_ci_tools  # noqa: E402
 from readme_src.repos import LANGUAGES, REPOS  # noqa: E402
@@ -39,6 +40,17 @@ class GeneratorsTest(unittest.TestCase):
             files = sync_ci_tools.shared(entry)
             for name in ("LICENSE", ".github/workflows/ci.yml", "tools/synwave_ci_validate.py", "build-test.sh"):
                 self.assertIn(name, files)
+
+
+class ManualTest(unittest.TestCase):
+    def test_the_eight_manuals_are_up_to_date_and_have_the_same_shape(self):
+        shapes = set()
+        for language, name in make_manual.FILE_NAME.items():
+            text = make_manual.manual(language)
+            self.assertEqual((make_manual.OUTPUT / name).read_text(encoding="utf-8"), text, name)
+            self.assertNotIn("@@", text)
+            shapes.add((text.count("\n## "), text.count("\n### "), text.count("\n|"), text.count("```")))
+        self.assertEqual(len(shapes), 1, shapes)
 
 
 class MakeReadmesRepoOptionTest(unittest.TestCase):
