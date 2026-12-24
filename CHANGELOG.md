@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README and architecture sources of SYNWAVE-ENCODER: its own AAC LC encoder for DAB+ (no HE-AAC yet, patent note) and its number of automated tests (32).
 - SYNWAVE-HMI README sources (eight languages): arming from the screen with a PIN, the idle lock, acknowledging and clearing, history, RF analyzer and programme notices, with their pictures.
 - README sources: SYNWAVE-STUDIO applies its DAB multiplex to the simulated DAB chain service; the numbers of automated tests of SYNWAVE-SERVER and SYNWAVE-STUDIO.
 - The CI workflow of SYNWAVE-RF-ANALYZER installs NumPy; README sources and test counts of RF-ANALYZER and BROADCAST (sender address filter).
