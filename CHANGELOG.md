@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Number of automated tests of SYNWAVE-SDK brought up to date (205).
+- README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
 
 ## [0.0.4] - Sources of the README files and user manual brought up to date
 

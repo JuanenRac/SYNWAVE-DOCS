@@ -12,7 +12,7 @@ TESTS = {
     "SYNWAVE-CONTROL": (22, "`ctest`"),
     "SYNWAVE-CORE": (236, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
-    "SYNWAVE-ENCODER": (30, "`ctest`"),
+    "SYNWAVE-ENCODER": (31, "`ctest`"),
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (29, "`ctest`"),
