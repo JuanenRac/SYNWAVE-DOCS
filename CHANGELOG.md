@@ -4,7 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- Number of automated tests of SYNWAVE-SDK brought up to date (205).
+- SYNWAVE-ANDROID and SYNWAVE-IOS architecture sources: where the stop button stays while the station is armed or on air, and the number of automated tests of SYNWAVE-IOS (57).
+- Number of automated tests of SYNWAVE-SDK brought up to date (209).
 - SYNWAVE-IOS README source (eight languages): the broadcast page with its two confirmed orders and its stop button, its architecture section and its number of automated tests.
 - README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
 
