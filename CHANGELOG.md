@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 - The CI workflow of SYNWAVE-RF-ANALYZER installs NumPy; README sources and test counts of RF-ANALYZER and BROADCAST (sender address filter).
 - SYNWAVE-ANDROID and SYNWAVE-IOS architecture sources: where the stop button stays while the station is armed or on air, and the number of automated tests of SYNWAVE-IOS (57).
 - Number of automated tests of SYNWAVE-SDK brought up to date (209).
+- README sources: number of tests of SYNWAVE-ANDROID, SYNWAVE-FPGA and SYNWAVE-WATCH-ANDROID added, and those of SYNWAVE-CONTROL, SYNWAVE-CORE and SYNWAVE-SERVER brought up to date.
+- README and architecture sources: SYNWAVE-WATCH-ANDROID can stop the transmission; the architecture page of SYNWAVE-FPGA matches its repository again.
 - SYNWAVE-IOS README source (eight languages): the broadcast page with its two confirmed orders and its stop button, its architecture section and its number of automated tests.
 - README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
 

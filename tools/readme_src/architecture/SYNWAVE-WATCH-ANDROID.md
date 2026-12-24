@@ -4,7 +4,7 @@ The watch can sign in by itself over the network it is on, or take the session o
 
 1. Type the address of the machine: `host` or `host:port`, HTTPS only. Without a port it is 8471, the one of an installation.
 2. The watch shows the SHA-256 fingerprint of the certificate and sends nothing else. Compare it with the one the installer printed (or `openssl x509 -noout -fingerprint -sha256 -in <certificate>`) and accept only if it is the same. From then on only that certificate is accepted; after a new certificate, choose the server again.
-3. Sign in with a user and password, plus the one-time code when the account has a second factor. With the user left empty, the second field takes an access token of the security file of the server (a role that only reads is enough).
+3. Sign in with a user and password, plus the one-time code when the account has a second factor. With the user left empty, the second field takes an access token of the security file of the server (a role that only reads is enough, but it cannot stop).
 
 A session lasts what the server says (12 hours unless changed) and ends when the server restarts.
 
@@ -32,9 +32,21 @@ The health of the system, the transmitter state, the RF condition, the time refe
 |---|---|
 | `GET /api/v1/system`, `/api/v1/alarms`, `/api/v1/me` | each reading |
 | `POST /api/v1/alarms/{id}/acknowledge` | the person presses the button, offered only when `/api/v1/me` lists `acknowledge` |
+| `POST /api/v1/transmitter/stop` | the person presses STOP and confirms; offered unless `/api/v1/me` lists no `inhibit` |
 | `POST /api/auth/login`, `/api/auth/logout` | signing in and out |
 
-There is no request that controls RF, the configuration or a fault. The time of the acknowledgement is taken from the clock of the server, as read last.
+There is no request that arms, goes on air, changes the configuration or clears a fault. The time of a command is taken from the clock of the server, as read last.
+
+## Stopping
+
+The button stays at hand while the server does not answer. The order is sent once and never again on its own. The screen says how it goes:
+
+| Shown | Meaning |
+|---|---|
+| requested | sent, waiting for the unit to confirm |
+| confirmed | a reading shows the request to mute confirmed and the RF muted |
+| not confirmed | no answer, or the reading does not say it: RF may not be off |
+| rejected | the server did not take the order (role, session) |
 
 ## Offline and ended session
 
