@@ -90,7 +90,7 @@ REPOSITORIES = [
     _r("SYNWAVE-POWER", "hardware", "POWER DISTRIBUTION", "python", CERN, ["KiCad", "DC distribution", "Protection"],
        "KiCad, Python", "Power supplies and rails", "Power distribution, protection and sequencing design", "Hardware",
        [("Supplies", "DC input"), ("SYNWAVE-POWER", "rails and protection"), ("Modules", "carrier and amplifier")]),
-    _r("SYNWAVE-FIRMWARE", "hardware", "MODULE FIRMWARE", "cpp", GPL, ["C++17", "CMake", "CAN", "Simulation"],
+    _r("SYNWAVE-FIRMWARE", "hardware", "MODULE FIRMWARE", "cpp", GPL, ["C++17", "CMake", "ESP-IDF", "Simulation"],
        "C++17", "Module microcontrollers", "Firmware of the module controllers", "Firmware",
        [("Module sensors", "simulated"), ("SYNWAVE-FIRMWARE", "freshness and protection"), ("Compute module", "CAN bus")]),
     _r("SYNWAVE-OS", "support", "OPERATING SYSTEM", "python", GPL, ["Linux", "systemd", "Python"],
