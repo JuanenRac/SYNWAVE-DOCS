@@ -1,0 +1,3 @@
+## On air
+
+The broadcast page alone arms and goes on air (`/api/v1/transmitter/arm-request`, then `activate-request` with the arming and the digest of the summary that was read), each confirmed by a person, only when `GET /api/v1/capabilities` says `arm`. The output is the dummy load unless the person chooses the antenna. An order is sent once, needs a reading no older than ten seconds and, without an answer, stays unconfirmed. `/api/v1/transmitter/stop` needs no confirmation; its button is fixed at the foot of the page, and of the other station pages while the transmitter is armed or on air. No other order starts or enables a transmission.
