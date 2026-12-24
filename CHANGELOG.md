@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 - README sources of SYNWAVE-TOOLS (eight languages): the stream converter and EDI finder, and its number of automated tests (112).
 - README sources of SYNWAVE-MUX (eight languages): packet components and service linking are signalled (the packets themselves are not made), and its number of automated tests (36).
+- README sources of SYNWAVE-ENCODER (eight languages): its own encoder, the sound card and AES67 inputs, drift compensation, EDI over TCP and UDP, labels and slideshow, and its number of automated tests (34).
 - SYNWAVE-TOOLS README sources (eight languages): the software receiver and its number of automated tests (95).
 - README sources of SYNWAVE-TOOLS: the DAB stream inspector and the number of automated tests (83).
 - SYNWAVE-ANDROID and SYNWAVE-IOS sources: the stop button inside the confirmation dialogs, and their number of automated tests (89 and 58).
