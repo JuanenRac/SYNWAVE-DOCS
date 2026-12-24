@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Readme sources: the DAB chain and converter blocks of SYNWAVE-FPGA, the label and slideshow of `synwave-dabframes`, and the test counts of ENCODER and FIRMWARE.
 - Numbers of automated tests of SYNWAVE-CONTROL and SYNWAVE-SERVER brought up to date.
 - SYNWAVE-HMI README (eight languages): the screen pictures and their captions, with the FM, DAB, amplifier and equipment settings pages in place of the former audio and RDS pages.
 - README sources brought up to date with main: the numbers of automated tests (and a row for SYNWAVE-SERVER), "What is here today" of the SDK, server, multiplexer, FPGA, encoder, RF analyzer and tools in the eight languages, and the architecture pages of the Android app, FPGA, multiplexer, system image and RF analyzer.
