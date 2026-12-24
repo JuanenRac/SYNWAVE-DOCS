@@ -17,7 +17,7 @@
 
 ## 2. 必要なもの
 
-- 1 台のコンピューターで試す場合: Git と Node.js 22 以降。
+- 1 台のコンピューターで試す場合: Git と Node.js 22.13 以降。
 - インストールする場合: Debian trixie (arm64) を入れた Raspberry Pi CM5、インストール中のネットワーク接続、Python 3 と OpenSSL。
 - Android アプリ: Android 8.0 以降。ウォッチアプリ: Wear OS 3 (Android 11) 以降。ビルドには Android SDK と JDK が必要です。
 - ソース更新ツール: Python 3.10 以降。

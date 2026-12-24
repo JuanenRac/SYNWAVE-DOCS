@@ -26,7 +26,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 ## 2. 准备条件
 
-- 在一台电脑上试用：Git 和 Node.js 22 或更高版本。
+- 在一台电脑上试用：Git 和 Node.js 22.13 或更高版本。
 - 安装：装有 Debian trixie (arm64) 的 Raspberry Pi CM5，安装期间可访问网络，Python 3 和 OpenSSL。
 - Android 应用：Android 8.0 或更高版本。手表应用：Wear OS 3 (Android 11) 或更高版本。编译需要 Android SDK 和 JDK。
 - 源码更新工具：Python 3.10 或更高版本。

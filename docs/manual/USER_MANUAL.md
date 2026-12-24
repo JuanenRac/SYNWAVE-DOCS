@@ -26,7 +26,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 ## 2. What you need
 
-- To try it on one computer: Git and Node.js 22 or newer.
+- To try it on one computer: Git and Node.js 22.13 or newer.
 - To install it: a Raspberry Pi CM5 with Debian trixie (arm64), network access during the installation, and Python 3 and OpenSSL.
 - Android app: Android 8.0 or newer. Watch app: Wear OS 3 (Android 11) or newer. Building them needs the Android SDK and a JDK.
 - Source updater: Python 3.10 or newer.

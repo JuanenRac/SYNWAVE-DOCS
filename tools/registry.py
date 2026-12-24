@@ -40,7 +40,7 @@ REPOSITORIES = [
        "Markdown, Python", "Repository documentation", "Public documentation, brand and README generators", "Platform",
        [("Sources", "tools/readme_src"), ("Generators", "README, banners"), ("Every repository", "eight languages")]),
     _r("SYNWAVE-SERVER", "platform", "SERVER", "node-server", GPL, ["TypeScript", "Node.js", "HTTP", "WebSocket", "MQTT"],
-       "Node.js 22+, TypeScript", "Linux on the compute module", "API, state and orchestration for every client", "Platform",
+       "Node.js 22.13+, TypeScript", "Linux on the compute module", "API, state and orchestration for every client", "Platform",
        [("Clients", "Studio, apps, SDK"), ("SYNWAVE-SERVER", "HTTP, WebSocket, MQTT"), ("Services", "control and signal chain")]),
     _r("SYNWAVE-STUDIO", "platform", "WEB STUDIO", "node-web", GPL, ["React", "TypeScript", "Vite", "Web"],
        "React 19, TypeScript, Vite", "Web browser", "Configuration and operation from a computer", "Clients",

@@ -17,7 +17,7 @@
 
 ## 2. O que é preciso
 
-- Para experimentar num computador: Git e Node.js 22 ou posterior.
+- Para experimentar num computador: Git e Node.js 22.13 ou posterior.
 - Para instalar: um Raspberry Pi CM5 com Debian trixie (arm64), rede durante a instalação, Python 3 e OpenSSL.
 - Aplicação Android: Android 8.0 ou posterior. Aplicação para relógio: Wear OS 3 (Android 11) ou posterior. Para as compilar são precisos o SDK do Android e um JDK.
 - Atualizador de código-fonte: Python 3.10 ou posterior.
