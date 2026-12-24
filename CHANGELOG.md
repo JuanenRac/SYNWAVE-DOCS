@@ -7,7 +7,7 @@ All notable changes to this project are documented here.
 - Numbers of automated tests of SYNWAVE-CONTROL (22) and SYNWAVE-TEST (326) brought up to date.
 - README sources (eight languages): the network inputs, RTP output and multiplex power meter of SYNWAVE-MEDIA, the multicast EDI sources of SYNWAVE-BROADCAST, the FPGA driver of SYNWAVE-OS (simulated device only) and the audio reader of SYNWAVE-TOOLS.
 - Node.js 22.13 or newer, which SYNWAVE-SERVER needs, in the README sources, the user manual (eight languages) and `docs/INSTALLATION.md`.
-- Numbers of automated tests of SYNWAVE-BROADCAST, CONTROL, MEDIA, POWER, SERVER and TOOLS brought up to date.
+- Numbers of automated tests of SYNWAVE-BROADCAST, CONTROL, MEDIA, MUX, POWER, SERVER and TOOLS brought up to date.
 - Number of automated tests of SYNWAVE-OS brought up to date (80).
 - SYNWAVE-STUDIO README source (eight languages): the RF analyzer and notice channels, the emission screen, the FM, DAB and Settings areas with their three pictures and the number of automated tests, so that regenerating keeps them; the Android architecture page names the stop order of the broadcast page.
 - Shared files: the `.gitignore` lines of SYNWAVE-STUDIO (`test-results/`) and SYNWAVE-HMI (`dependencies.lock`) are written by the master.
