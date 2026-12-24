@@ -8,7 +8,7 @@
 LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Test', 'ja': 'テスト', 'zh': '测试', 'pt': 'Testes'}
 
 TESTS = {
-    "SYNWAVE-ANDROID": (94, "`gradle test`"),
+    "SYNWAVE-ANDROID": (96, "`gradle test`"),
     "SYNWAVE-BROADCAST": (41, "`cargo test`"),
     "SYNWAVE-CONTROL": (25, "`ctest`"),
     "SYNWAVE-CORE": (250, "`unittest`"),
@@ -19,7 +19,7 @@ TESTS = {
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (29, "`ctest`"),
     "SYNWAVE-INFRA": (58, "`unittest`"),
-    "SYNWAVE-IOS": (62, "`swift test`"),
+    "SYNWAVE-IOS": (64, "`swift test`"),
     "SYNWAVE-MEDIA": (10, "`ctest`"),
     "SYNWAVE-MUX": (36, "`ctest`"),
     "SYNWAVE-OS": (80, "`unittest`"),
