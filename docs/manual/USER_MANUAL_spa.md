@@ -26,7 +26,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 ## 2. Qué necesitas
 
-- Para probarlo en un ordenador: Git y Node.js 22 o posterior.
+- Para probarlo en un ordenador: Git y Node.js 22.13 o posterior.
 - Para instalarlo: una Raspberry Pi CM5 con Debian trixie (arm64), red durante la instalación, y Python 3 y OpenSSL.
 - Aplicación Android: Android 8.0 o posterior. Aplicación de reloj: Wear OS 3 (Android 11) o posterior. Para compilarlas hacen falta el SDK de Android y un JDK.
 - Actualizador de fuentes: Python 3.10 o posterior.

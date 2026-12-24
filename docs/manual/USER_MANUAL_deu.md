@@ -26,7 +26,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 ## 2. Voraussetzungen
 
-- Zum Ausprobieren auf einem Rechner: Git und Node.js 22 oder neuer.
+- Zum Ausprobieren auf einem Rechner: Git und Node.js 22.13 oder neuer.
 - Zur Installation: ein Raspberry Pi CM5 mit Debian trixie (arm64), Netzwerkzugang während der Installation sowie Python 3 und OpenSSL.
 - Android-App: Android 8.0 oder neuer. Uhren-App: Wear OS 3 (Android 11) oder neuer. Zum Bauen braucht man das Android SDK und ein JDK.
 - Quellcode-Aktualisierer: Python 3.10 oder neuer.

@@ -26,7 +26,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 ## 2. Prérequis
 
-- Pour essayer sur un ordinateur : Git et Node.js 22 ou plus récent.
+- Pour essayer sur un ordinateur : Git et Node.js 22.13 ou plus récent.
 - Pour installer : un Raspberry Pi CM5 avec Debian trixie (arm64), un accès réseau pendant l'installation, Python 3 et OpenSSL.
 - Application Android : Android 8.0 ou plus récent. Application montre : Wear OS 3 (Android 11) ou plus récent. La compilation demande le SDK Android et un JDK.
 - Mise à jour des sources : Python 3.10 ou plus récent.
