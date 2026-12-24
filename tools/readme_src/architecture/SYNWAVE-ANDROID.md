@@ -21,3 +21,7 @@ When signed in, the account page can send the session to SYNWAVE-WATCH-ANDROID t
 Both applications have the identifier `es.electrohobby3d.synwave`, and the Data Layer also requires them to be signed with the same key. No release key is configured: a debug build is signed with the debug key of the computer that builds it, so the phone and watch packages must come from the same computer (or be signed afterwards with one key). The packages of two separate GitHub Actions runs have different keys and do not find each other. Both devices need Google Play services.
 
 Tried only with unit tests and a build: not with a real phone and watch.
+
+## Streaming stations
+
+The stations page reads `GET /api/stations` every second while it is open and plays one station with `GET /api/stations/{id}/listen` (16 bit PCM, 48 kHz, stereo), with the session or the typed token, the same certificate check, and only while the page is open. A level the service does not give is not drawn, a reading that stops arriving is shown as old, and a server without the route is told as such. The application adds, changes and removes no station: that stays in SYNWAVE-STUDIO.
