@@ -29,6 +29,8 @@ SETUP_NODE = "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2
 SETUP_JAVA = "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0"
 CODEQL_INIT = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 CODEQL_ANALYZE = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
+# repositories on hold: their CI files stay as they are until work starts on them again (no push filter, their own CodeQL pin)
+ON_HOLD = {"SYNWAVE-IOS": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"}
 ZIZMOR = "JuanenRac/JuanenRac/.github/workflows/zizmor.yml@4552158e2195748d66a5cc81d0ff6f12ad039935 # main"
 HEADER = """# =============================================================================
 # SYNWAVE - {title}
@@ -310,6 +312,9 @@ def codeql_yaml(entry: dict) -> str:
     languages = ["python", "actions"]
     languages += {"node-server": ["javascript-typescript"], "node-web": ["javascript-typescript"], "sdk": ["javascript-typescript"],
                   "cpp": ["c-cpp"], "cpp-python": ["c-cpp"], "idf": ["c-cpp"], "rust": ["rust"]}.get(entry["ci"], [])
+    pin = ON_HOLD.get(entry["name"])
+    init = f"github/codeql-action/init@{pin} # v4" if pin else CODEQL_INIT
+    analyze = f"github/codeql-action/analyze@{pin} # v4" if pin else CODEQL_ANALYZE
     listed = "".join(f'          - "{language}"\n' for language in languages)
     return HEADER.format(title="CodeQL", license=entry["license"]) + f"""
 name: CodeQL
@@ -343,11 +348,11 @@ jobs:
       - uses: {CHECKOUT}
         with:
           persist-credentials: false
-      - uses: {CODEQL_INIT}
+      - uses: {init}
         with:
           languages: ${{{{ matrix.language }}}}
           build-mode: none
-      - uses: {CODEQL_ANALYZE}
+      - uses: {analyze}
         with:
           category: "/language:${{{{ matrix.language }}}}"
 """
@@ -783,7 +788,7 @@ jobs:
 
 
 # lines of .gitignore that only one repository needs
-IGNORED_HERE = {"SYNWAVE-STUDIO": "test-results/\n", "SYNWAVE-HMI": "dependencies.lock\n"}
+IGNORED_HERE = {"SYNWAVE-STUDIO": "test-results/\nshots/\n", "SYNWAVE-HMI": "dependencies.lock\n"}
 
 
 def shared(entry: dict) -> dict[str, str]:
@@ -797,6 +802,8 @@ def shared(entry: dict) -> dict[str, str]:
     out["CODE_OF_CONDUCT.md"] = (TOOLS / "licenses" / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
     out[".github/dependabot.yml"] = dependabot(entry)
     out[".github/workflows/ci.yml"] = ci_yaml(entry)
+    if name in ON_HOLD:
+        out[".github/workflows/ci.yml"] = out[".github/workflows/ci.yml"].replace("  push:\n    branches: [main]\n", "  push:\n", 1)
     out[".github/workflows/codeql.yml"] = codeql_yaml(entry)
     out[".github/workflows/zizmor.yml"] = zizmor_yaml(entry)
     if entry["ci"] == "ios":
