@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- SYNWAVE-STUDIO README source (eight languages): the RF analyzer and notice channels, the emission screen, the FM, DAB and Settings areas with their three pictures and the number of automated tests, so that regenerating keeps them; the Android architecture page names the stop order of the broadcast page.
+- Shared files: the `.gitignore` lines of SYNWAVE-STUDIO (`test-results/`) and SYNWAVE-HMI (`dependencies.lock`) are written by the master.
 - SYNWAVE-ANDROID README source (eight languages): the broadcast page with its two confirmed orders and its stop button, in place of saying that no order starts a transmission.
 - Readme sources: the DAB chain and converter blocks of SYNWAVE-FPGA, the label and slideshow of `synwave-dabframes`, and the test counts of ENCODER and FIRMWARE.
 - Numbers of automated tests of SYNWAVE-CONTROL and SYNWAVE-SERVER brought up to date.
