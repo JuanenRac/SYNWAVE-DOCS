@@ -17,15 +17,20 @@ TESTS = {
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (29, "`ctest`"),
     "SYNWAVE-INFRA": (58, "`unittest`"),
-    "SYNWAVE-IOS": (53, "`swift test`"),
+    "SYNWAVE-IOS": (57, "`swift test`"),
     "SYNWAVE-MEDIA": (10, "`ctest`"),
     "SYNWAVE-MUX": (34, "`ctest`"),
     "SYNWAVE-OS": (80, "`unittest`"),
     "SYNWAVE-PA": (66, "`unittest`"),
     "SYNWAVE-POWER": (74, "`unittest`"),
     "SYNWAVE-RF": (5, "`ctest`"),
+<<<<<<< HEAD
     "SYNWAVE-RF-ANALYZER": (133, "`ctest`, `unittest`"),
     "SYNWAVE-SDK": (205, "`unittest`, `node --test`"),
+=======
+    "SYNWAVE-RF-ANALYZER": (120, "`ctest`, `unittest`"),
+    "SYNWAVE-SDK": (209, "`unittest`, `node --test`"),
+>>>>>>> origin/main
     "SYNWAVE-SERVER": (374, "`node --test`"),
     "SYNWAVE-STUDIO": (376, "`vitest`"),
     "SYNWAVE-TEST": (326, "`unittest`"),
