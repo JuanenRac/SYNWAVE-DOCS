@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- SYNWAVE-MUX README (eight languages): the FM signal engine against a simulated FPGA and the number of automated tests.
 - SYNWAVE-STUDIO README (eight languages): pictures of the multiplex editor and of the PA and power panels, what they do and the number of automated tests.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README generator: the quick facts of each repository give the number of automated tests, from `tools/readme_src/tests.py`.
