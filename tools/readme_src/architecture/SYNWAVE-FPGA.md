@@ -17,3 +17,7 @@ Three blocks, in simulation only: not synthesised or timed, without pins, a PCIe
 | `rtl/synwave_dma_reader.sv` | Reads one block of one channel in requests that do not cross 4 KiB, with a time limit and a tag per request |
 
 The control register bank is unchanged: its sticky fault bit is a copy that takes the latched summary as a level, so it comes back after a bus reset, and writing 1 to it does not clear the latch. The clear request of the latch has no register or message yet. What each cause bit means, the offsets, the limits and the times belong to a unit and are parameters; a time limit left at zero faults every read. Testbenches `tb/synwave_safety_latch_tb.sv`, `tb/synwave_mailbox_tb.sv` and `tb/synwave_dma_reader_tb.sv`.
+
+## DAB chain and output blocks
+
+In simulation only, not synthesised or timed and without pins: the DAB chain from the bytes of the sub-channels to I/Q (channel coding, time interleaving, frame assembly, OFDM), the sum of carriers with its ramp and mute, the parallel output of the smaller variant and the JESD204B transport and link layers. The sum and the two outputs are not joined to the chain or to the transmit guard. See [DSP.md](DSP.md).
