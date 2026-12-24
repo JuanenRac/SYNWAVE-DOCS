@@ -1,6 +1,6 @@
 ## External encoder and own encoder
 
-An external encoder that runs as a program of its own, and an AAC LC encoder of our own (no HE-AAC yet), are described in `docs/CODEC_STAGES.md`.
+An external encoder that runs as a program of its own, and an AAC LC encoder of our own (with HE-AAC as an option that is off by default), are described in `docs/CODEC_STAGES.md`.
 
 ## Service
 
