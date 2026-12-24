@@ -5,6 +5,11 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - SYNWAVE-IOS README source (eight languages): the broadcast page with its two confirmed orders and its stop button, its architecture section and its number of automated tests.
+- README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
+
+## [0.0.4] - Sources of the README files and user manual brought up to date
+
+- Numbers of automated tests of SYNWAVE-SERVER (374) and SYNWAVE-STUDIO (376) brought up to date.
 - Numbers of automated tests of SYNWAVE-CONTROL (22) and SYNWAVE-TEST (326) brought up to date.
 - README sources (eight languages): the network inputs, RTP output and multiplex power meter of SYNWAVE-MEDIA, the multicast EDI sources of SYNWAVE-BROADCAST, the FPGA driver of SYNWAVE-OS (simulated device only) and the audio reader of SYNWAVE-TOOLS.
 - Node.js 22.13 or newer, which SYNWAVE-SERVER needs, in the README sources, the user manual (eight languages) and `docs/INSTALLATION.md`.
