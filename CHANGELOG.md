@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-SDK: the RDS data sources and level timetable, the streaming stations, the licensed level limit and the number of tests (224).
 - README sources of SYNWAVE-MUX: ZeroMQ encoder inputs, further EDI destinations, live changes and the streaming stations.
 - README generator: a local folder that is not part of a repository no longer stops it.
 
