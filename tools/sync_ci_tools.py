@@ -135,7 +135,16 @@ def ci_yaml(entry: dict) -> str:
           sudo apt-get install --yes iverilog
 """)
     env = f"        env:\n          PYTHONPATH: {python_path(entry)}\n" if python_path(entry) else ""
+    if entry["name"] == "SYNWAVE-MEDIA":
+        # libsrt for the SRT input; ffmpeg and an Icecast server as the other side of the interoperability tests
+        steps.append("""      - name: Install libsrt, ffmpeg and Icecast
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes libsrt-openssl-dev ffmpeg icecast2
+""")
     for title, lines in (("Build", build), ("Test", test)):
+        if entry["name"] == "SYNWAVE-MEDIA" and title == "Test":
+            env = "        env:\n          SYNWAVE_INTEROP_REQUIRED: \"1\"\n"
         steps.append(f"      - name: {title}\n        run: |\n" + "".join(f"          {line}\n" for line in lines) + env)
     text = HEADER.format(title="CI baseline", license=entry["license"]) + f"""
 name: SYNWAVE CI
