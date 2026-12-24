@@ -12,7 +12,7 @@ SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level
 
 ## What is in place in software
 
-- DAB and DAB+: the FIC, the multiplex with ETI and EDI output and the PFT layer with FEC (SYNWAVE-MUX); the audio super frame and the dynamic label with DL Plus (SYNWAVE-ENCODER). No audio codec is included.
+- DAB and DAB+: the FIC, the multiplex with ETI and EDI output and the PFT layer with FEC (SYNWAVE-MUX); the audio super frame and the dynamic label with DL Plus (SYNWAVE-ENCODER). SYNWAVE-ENCODER has its own AAC LC encoder, with HE-AAC (SBR) as an option that is off by default, checked with software decoders only; no codec of anyone else is included.
 - FM: a multiband audio processor, as a library (SYNWAVE-ENCODER).
 - RF mute: a request to mute is told apart from a confirmed mute, which needs three simulated readings that agree (SYNWAVE-CORE, SYNWAVE-SERVER and the clients). Nothing sends the request to a transmitter yet.
 - Updates of the server and Studio from GitHub or from a signed package, off by default, and an installer for a compute module with Studio over HTTPS (SYNWAVE-SERVER, SYNWAVE-OS, SYNWAVE-INFRA).

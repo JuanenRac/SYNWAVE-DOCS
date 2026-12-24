@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-TOOLS (eight languages): the stream converter and EDI finder, and its number of automated tests (112).
 - README sources of SYNWAVE-MUX (eight languages): packet components and service linking are signalled (the packets themselves are not made), and its number of automated tests (36).
 - README sources of SYNWAVE-ENCODER (eight languages): its own encoder, the sound card and AES67 inputs, drift compensation, EDI over TCP and UDP, labels and slideshow, and its number of automated tests (34).
 - SYNWAVE-TOOLS README sources (eight languages): the software receiver and its number of automated tests (95).
@@ -19,6 +20,7 @@ All notable changes to this project are documented here.
 - README and architecture sources: SYNWAVE-WATCH-ANDROID can stop the transmission; the architecture page of SYNWAVE-FPGA matches its repository again.
 - SYNWAVE-IOS README source (eight languages): the broadcast page with its two confirmed orders and its stop button, its architecture section and its number of automated tests.
 - README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
+- README sources (eight languages): the live spectrum of SYNWAVE-STUDIO with its picture, the DAB demodulator and new functions of SYNWAVE-RF-ANALYZER, and the current test counts.
 
 ## [0.0.4] - Sources of the README files and user manual brought up to date
 
