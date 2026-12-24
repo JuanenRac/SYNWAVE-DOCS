@@ -9,7 +9,7 @@ LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Te
 
 TESTS = {
     "SYNWAVE-BROADCAST": (38, "`cargo test`"),
-    "SYNWAVE-CONTROL": (17, "`ctest`"),
+    "SYNWAVE-CONTROL": (20, "`ctest`"),
     "SYNWAVE-CORE": (236, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
     "SYNWAVE-ENCODER": (26, "`ctest`"),
@@ -26,7 +26,7 @@ TESTS = {
     "SYNWAVE-RF": (5, "`ctest`"),
     "SYNWAVE-RF-ANALYZER": (120, "`ctest`, `unittest`"),
     "SYNWAVE-SDK": (200, "`unittest`, `node --test`"),
-    "SYNWAVE-SERVER": (331, "`node --test`"),
+    "SYNWAVE-SERVER": (338, "`node --test`"),
     "SYNWAVE-STUDIO": (347, "`vitest`"),
     "SYNWAVE-TEST": (280, "`unittest`"),
     "SYNWAVE-TOOLS": (54, "`unittest`"),
