@@ -8,7 +8,7 @@
 LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Test', 'ja': 'テスト', 'zh': '测试', 'pt': 'Testes'}
 
 TESTS = {
-    "SYNWAVE-BROADCAST": (38, "`cargo test`"),
+    "SYNWAVE-BROADCAST": (39, "`cargo test`"),
     "SYNWAVE-CONTROL": (22, "`ctest`"),
     "SYNWAVE-CORE": (236, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
@@ -18,17 +18,17 @@ TESTS = {
     "SYNWAVE-HMI": (29, "`ctest`"),
     "SYNWAVE-INFRA": (58, "`unittest`"),
     "SYNWAVE-IOS": (44, "`swift test`"),
-    "SYNWAVE-MEDIA": (7, "`ctest`"),
-    "SYNWAVE-MUX": (30, "`ctest`"),
+    "SYNWAVE-MEDIA": (10, "`ctest`"),
+    "SYNWAVE-MUX": (34, "`ctest`"),
     "SYNWAVE-OS": (80, "`unittest`"),
     "SYNWAVE-PA": (66, "`unittest`"),
-    "SYNWAVE-POWER": (65, "`unittest`"),
+    "SYNWAVE-POWER": (74, "`unittest`"),
     "SYNWAVE-RF": (5, "`ctest`"),
     "SYNWAVE-RF-ANALYZER": (120, "`ctest`, `unittest`"),
     "SYNWAVE-SDK": (200, "`unittest`, `node --test`"),
-    "SYNWAVE-SERVER": (338, "`node --test`"),
+    "SYNWAVE-SERVER": (367, "`node --test`"),
     "SYNWAVE-STUDIO": (374, "`vitest`"),
     "SYNWAVE-TEST": (326, "`unittest`"),
-    "SYNWAVE-TOOLS": (54, "`unittest`"),
+    "SYNWAVE-TOOLS": (64, "`unittest`"),
     "SYNWAVE-UPDATER": (1117, "`pytest`"),
 }

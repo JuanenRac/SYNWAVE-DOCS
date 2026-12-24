@@ -4,7 +4,7 @@ Everything here runs on a computer with simulated data. Nothing transmits and no
 
 | What | How | Guide |
 |---|---|---|
-| Server | Node.js 22 or newer, `npm ci && npm run build && npm start` | SYNWAVE-SERVER, `docs/INSTALL.md` |
+| Server | Node.js 22.13 or newer, `npm ci && npm run build && npm start` | SYNWAVE-SERVER, `docs/INSTALL.md` |
 | Studio | `npm ci && npm run dev` on the same computer as the server | SYNWAVE-STUDIO, `docs/USAGE.md` |
 | Both on a compute module | installer with signed packages, prints a plan first | SYNWAVE-OS |
 | Signing, health check, backup | tools of the delivery repository | SYNWAVE-INFRA |
