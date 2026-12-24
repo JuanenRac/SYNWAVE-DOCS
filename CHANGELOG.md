@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-MUX: ZeroMQ encoder inputs, further EDI destinations, live changes and the streaming stations.
+- README generator: a local folder that is not part of a repository no longer stops it.
+
 - CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice. The common workflows written for the family follow the same rule.
 - README sources of SYNWAVE-TOOLS (eight languages): the stream converter and EDI finder, and its number of automated tests (112).
 - README sources of SYNWAVE-MUX (eight languages): packet components and service linking are signalled (the packets themselves are not made), and its number of automated tests (36).

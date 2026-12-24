@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -45,9 +46,22 @@ MONO = "'Cascadia Code',Consolas,'Liberation Mono',monospace"
 SANS = "'Segoe UI',Roboto,Arial,sans-serif"
 
 
+def in_repository(folder: Path) -> set[str] | None:
+    """The first-level names that belong to the repository: tracked, or new and not ignored. A local folder that git leaves
+    out (dependencies checked out for a test, build output) has no place in the tree. None without git."""
+    try:
+        listed = subprocess.run(["git", "-C", str(folder), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                                capture_output=True, check=True).stdout.decode("utf-8")
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
+        return None
+    return {path.split("/", 1)[0] for path in listed.split("\0") if path}
+
+
 def first_level(name: str) -> list[tuple[list[str], str]]:
     """(names, key of ENTRIES) for every first-level entry, directories first, related files on one line."""
-    entries = sorted((p for p in (ROOT / name).iterdir() if p.name not in IGNORED and p.suffix != ".vvp"), key=lambda p: p.name.lower())
+    known = in_repository(ROOT / name)
+    entries = sorted((p for p in (ROOT / name).iterdir() if p.name not in IGNORED and p.suffix != ".vvp" and (known is None or p.name in known)),
+                     key=lambda p: p.name.lower())
     directories = [([p.name + "/"], p.name) for p in entries if p.is_dir()]
     files = [p.name for p in entries if p.is_file()]
     readmes = [f for f in files if f.startswith("README")]
