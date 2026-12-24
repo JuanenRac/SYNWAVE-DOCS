@@ -31,7 +31,7 @@ TESTS = {
     "SYNWAVE-SERVER": (398, "`node --test`"),
     "SYNWAVE-STUDIO": (395, "`vitest`"),
     "SYNWAVE-TEST": (326, "`unittest`"),
-    "SYNWAVE-TOOLS": (79, "`unittest`"),
+    "SYNWAVE-TOOLS": (95, "`unittest`"),
     "SYNWAVE-UPDATER": (1117, "`pytest`"),
     "SYNWAVE-WATCH-ANDROID": (32, "`gradle test`"),
 }

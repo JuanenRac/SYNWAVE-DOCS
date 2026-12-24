@@ -4,7 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- SYNWAVE-TOOLS README sources (eight languages): the software receiver and its number of automated tests (79).
+- SYNWAVE-TOOLS README sources (eight languages): the software receiver and its number of automated tests (95).
+- README sources of SYNWAVE-TOOLS: the DAB stream inspector and the number of automated tests (83).
 - SYNWAVE-ANDROID and SYNWAVE-IOS sources: the stop button inside the confirmation dialogs, and their number of automated tests (89 and 58).
 - README and architecture sources of SYNWAVE-ENCODER: its own AAC LC encoder for DAB+ (no HE-AAC yet, patent note) and its number of automated tests (32).
 - SYNWAVE-HMI README sources (eight languages): arming from the screen with a PIN, the idle lock, acknowledging and clearing, history, RF analyzer and programme notices, with their pictures.
