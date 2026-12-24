@@ -19,7 +19,7 @@ TESTS = {
     "SYNWAVE-INFRA": (55, "`unittest`"),
     "SYNWAVE-IOS": (44, "`swift test`"),
     "SYNWAVE-MEDIA": (7, "`ctest`"),
-    "SYNWAVE-MUX": (22, "`ctest`"),
+    "SYNWAVE-MUX": (29, "`ctest`"),
     "SYNWAVE-OS": (57, "`unittest`"),
     "SYNWAVE-PA": (66, "`unittest`"),
     "SYNWAVE-POWER": (65, "`unittest`"),
