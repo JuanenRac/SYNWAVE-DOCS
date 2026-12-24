@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources (eight languages): the audio inputs and stream titles of SYNWAVE-ENCODER, and its number of automated tests (31).
+
 ## [0.0.4] - Sources of the README files and user manual brought up to date
 
 - Numbers of automated tests of SYNWAVE-SERVER (374) and SYNWAVE-STUDIO (376) brought up to date.
