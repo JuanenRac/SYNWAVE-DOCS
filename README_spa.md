@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Estado real:** Este repositorio es un esqueleto. No hay nada implementado más allá de lo que se indica abajo y nada se ha probado en hardware real de SYNWAVE.
+**Estado real:** Este repositorio está en una fase inicial. Solo está implementado lo que se indica abajo y nada se ha probado en hardware real de SYNWAVE.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Versión | `0.0.3` |
-| Madurez | Esqueleto |
+| Madurez | Fase inicial |
 | Tecnología | Markdown, Python |
 | Destino | Documentación de los repositorios |
 | Licencia | GPL-3.0-or-later |
@@ -69,7 +69,7 @@ Los generadores de README, banners, figuras y ficheros comunes, el banner del ec
 
 | Elemento | Estado |
 |---|---|
-| Esqueleto, pruebas y CI | 🟡 |
+| Estructura, pruebas y CI | 🟡 |
 | Funciones | 💡 |
 | Validación en hardware real | 🔴 |
 
