@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Numbers of automated tests of SYNWAVE-CONTROL (22) and SYNWAVE-TEST (326) brought up to date.
 - Number of automated tests of SYNWAVE-OS brought up to date (80).
 - SYNWAVE-STUDIO README source (eight languages): the RF analyzer and notice channels, the emission screen, the FM, DAB and Settings areas with their three pictures and the number of automated tests, so that regenerating keeps them; the Android architecture page names the stop order of the broadcast page.
 - Shared files: the `.gitignore` lines of SYNWAVE-STUDIO (`test-results/`) and SYNWAVE-HMI (`dependencies.lock`) are written by the master.
