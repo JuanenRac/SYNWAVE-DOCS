@@ -854,6 +854,10 @@ jobs:
 """
 
 
+# lines of .gitignore that only one repository needs
+IGNORED_HERE = {"SYNWAVE-STUDIO": "test-results/\n", "SYNWAVE-HMI": "dependencies.lock\n"}
+
+
 def shared(entry: dict) -> dict[str, str]:
     name = entry["name"]
     build, test = commands(entry)
@@ -870,6 +874,7 @@ def shared(entry: dict) -> dict[str, str]:
     if entry["ci"] == "ios":
         out[".github/workflows/unsigned-build.yml"] = ios_unsigned_yaml(entry)
         out[".gitignore"] += ".build/\n.swiftpm/\n*.xcodeproj/\nxcuserdata/\nDerivedData/\nGenerated/\n"
+    out[".gitignore"] += IGNORED_HERE.get(name, "")
     if name in PACKAGES:
         out[".github/workflows/package-build.yml"] = package_yaml(entry)
     for script, lines in (("build", build), ("test", test), ("build-test", [validate, *build, *test])):
