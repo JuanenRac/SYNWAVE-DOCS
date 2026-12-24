@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-MUX (eight languages): packet components and service linking are signalled (the packets themselves are not made), and its number of automated tests (36).
 - SYNWAVE-TOOLS README sources (eight languages): the software receiver and its number of automated tests (95).
 - README sources of SYNWAVE-TOOLS: the DAB stream inspector and the number of automated tests (83).
 - SYNWAVE-ANDROID and SYNWAVE-IOS sources: the stop button inside the confirmation dialogs, and their number of automated tests (89 and 58).
