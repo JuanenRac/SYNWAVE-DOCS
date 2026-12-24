@@ -25,7 +25,7 @@ TESTS = {
     "SYNWAVE-POWER": (74, "`unittest`"),
     "SYNWAVE-RF": (5, "`ctest`"),
     "SYNWAVE-RF-ANALYZER": (120, "`ctest`, `unittest`"),
-    "SYNWAVE-SDK": (204, "`unittest`, `node --test`"),
+    "SYNWAVE-SDK": (205, "`unittest`, `node --test`"),
     "SYNWAVE-SERVER": (374, "`node --test`"),
     "SYNWAVE-STUDIO": (376, "`vitest`"),
     "SYNWAVE-TEST": (326, "`unittest`"),
