@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources (eight languages) and architecture pages brought up to date with what is merged: the RDS editor, the output level timetable, the multiplex editor, changes from the screen and the latest functions of the other repositories, with the current numbers of tests; text written by hand in the README files and pages of RF, MEDIA, FPGA and the screenshot notes is now in the sources. SYNWAVE-IOS, on hold, keeps its CI files.
 - README sources of SYNWAVE-SDK: the RDS data sources and level timetable, the streaming stations, the licensed level limit and the number of tests (224).
 - README sources of SYNWAVE-MUX: ZeroMQ encoder inputs, further EDI destinations, live changes and the streaming stations.
 - README generator: a local folder that is not part of a repository no longer stops it.
