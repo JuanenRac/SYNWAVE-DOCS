@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- Number of automated tests of SYNWAVE-SDK brought up to date (204).
+- Number of automated tests of SYNWAVE-SDK brought up to date (205).
 
 ## [0.0.4] - Sources of the README files and user manual brought up to date
 
