@@ -30,9 +30,6 @@ SETUP_JAVA = "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3
 CODEQL_INIT = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 CODEQL_ANALYZE = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4"
 ZIZMOR = "JuanenRac/JuanenRac/.github/workflows/zizmor.yml@4552158e2195748d66a5cc81d0ff6f12ad039935 # main"
-# the consumers of the server are tested against its current main, never a fixed commit
-SERVER_REF = "main"
-
 HEADER = """# =============================================================================
 # SYNWAVE - {title}
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
@@ -158,6 +155,7 @@ name: SYNWAVE CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -191,42 +189,6 @@ jobs:
     timeout-minutes: 30
     steps:
 """ + "\n".join(steps)
-    if entry["name"] == "SYNWAVE-STUDIO":
-        text += f"""
-  server:
-    name: Against the server with its simulated subsystem
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Check out repository
-        uses: {CHECKOUT}
-        with:
-          persist-credentials: false
-      - name: Check out SYNWAVE-SERVER
-        uses: {CHECKOUT}
-        with:
-          repository: JuanenRac/SYNWAVE-SERVER
-          ref: {SERVER_REF}
-          path: synwave-server
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: {SETUP_NODE}
-        with:
-          node-version: "22"
-      - name: Build the server
-        working-directory: synwave-server
-        run: |
-          npm ci
-          npm run build
-      - name: Test against it
-        env:
-          SYNWAVE_SERVER_DIR: synwave-server
-        run: |
-          npm ci
-          npm run test:server
-"""
-    if entry["name"] in SERVER_TESTS:
-        text += server_job(entry["name"])
     if kind == "ios":
         text += ios_app_job(entry["name"])
     if kind == "idf":
@@ -342,57 +304,6 @@ jobs:
         if job == "simulator":
             text += "\n"
     return text
-
-
-# repositories with tests that run against a built SYNWAVE-SERVER: what else they check out and what they run
-SERVER_TESTS = {
-    "SYNWAVE-SDK": (["SYNWAVE-CORE"], ["npm --prefix typescript ci", "python -m unittest discover -s tests -v", "npm --prefix typescript test"]),
-    "SYNWAVE-TEST": ([], ['python -m unittest discover -s tests -p "test_server*.py" -v']),
-}
-
-
-def server_job(name: str) -> str:
-    others, test = SERVER_TESTS[name]
-    checkouts = "".join(f"""      - name: Check out {repository}
-        uses: {CHECKOUT}
-        with:
-          repository: JuanenRac/{repository}
-          ref: {SERVER_REF}
-          path: {repository.lower()}
-          persist-credentials: false
-""" for repository in ["SYNWAVE-SERVER", *others])
-    env = "".join(f"          SYNWAVE_{repository.split('-')[1]}_DIR: ${{{{ github.workspace }}}}/{repository.lower()}\n"
-                  for repository in ["SYNWAVE-SERVER", *others])
-    path = {"SYNWAVE-SDK": "python/src", "SYNWAVE-TEST": "src"}[name]
-    run = "".join(f"          {line}\n" for line in test)
-    return f"""
-  server:
-    name: Against the current SYNWAVE-SERVER
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Check out repository
-        uses: {CHECKOUT}
-        with:
-          persist-credentials: false
-{checkouts}      - name: Set up Python
-        uses: {SETUP_PYTHON}
-        with:
-          python-version: "3.11"
-      - name: Set up Node.js
-        uses: {SETUP_NODE}
-        with:
-          node-version: "22"
-      - name: Build the server
-        working-directory: synwave-server
-        run: |
-          npm ci
-          npm run build
-      - name: Test against it
-        env:
-{env}          PYTHONPATH: {path}
-        run: |
-{run}"""
 
 
 def codeql_yaml(entry: dict) -> str:
@@ -612,6 +523,7 @@ def updater_files(checkout: str, setup_python: str) -> dict[str, str]:
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

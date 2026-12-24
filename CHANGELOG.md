@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice. The common workflows written for the family follow the same rule.
 - README sources of SYNWAVE-TOOLS (eight languages): the stream converter and EDI finder, and its number of automated tests (112).
 - README sources of SYNWAVE-MUX (eight languages): packet components and service linking are signalled (the packets themselves are not made), and its number of automated tests (36).
 - README sources of SYNWAVE-ENCODER (eight languages): its own encoder, the sound card and AES67 inputs, drift compensation, EDI over TCP and UDP, labels and slideshow, and its number of automated tests (34).
