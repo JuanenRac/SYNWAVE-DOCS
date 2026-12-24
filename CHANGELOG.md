@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- SYNWAVE-ANDROID README source (eight languages): the broadcast page with its two confirmed orders and its stop button, in place of saying that no order starts a transmission.
 - Readme sources: the DAB chain and converter blocks of SYNWAVE-FPGA, the label and slideshow of `synwave-dabframes`, and the test counts of ENCODER and FIRMWARE.
 - Numbers of automated tests of SYNWAVE-CONTROL and SYNWAVE-SERVER brought up to date.
 - SYNWAVE-HMI README (eight languages): the screen pictures and their captions, with the FM, DAB, amplifier and equipment settings pages in place of the former audio and RDS pages.
