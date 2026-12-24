@@ -69,6 +69,8 @@ COMMANDS = {
     "ios": (["swift build"], ["swift test"]),
 }
 RUN = {"SYNWAVE-SERVER": "npm start", "SYNWAVE-STUDIO": "npm run dev", "SYNWAVE-TOOLS": "python -m synwave_tools ..", "SYNWAVE-TEST": "python -m synwave_sim"}
+# repositories whose tests need packages that do not come with Python (the same as in their pyproject.toml)
+PIP = {"SYNWAVE-RF-ANALYZER": ["numpy>=1.26"]}
 # repositories whose Python package lives under src/
 SRC_PATH = {"SYNWAVE-CORE", "SYNWAVE-TOOLS", "SYNWAVE-TEST", "SYNWAVE-SDK"}
 PYTHON_PATH = {"SYNWAVE-SDK": "python/src"}
@@ -133,6 +135,11 @@ def ci_yaml(entry: dict) -> str:
         run: |
           sudo apt-get update
           sudo apt-get install --yes iverilog
+""")
+    if entry["name"] in PIP:
+        wanted = " ".join(f'"{package}"' for package in PIP[entry["name"]])
+        steps.append(f"""      - name: Install the Python packages
+        run: python -m pip install {wanted}
 """)
     env = f"        env:\n          PYTHONPATH: {python_path(entry)}\n" if python_path(entry) else ""
     if entry["name"] == "SYNWAVE-MEDIA":
