@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.4] - Sources of the README files and user manual brought up to date
+
 - Numbers of automated tests of SYNWAVE-SERVER (374) and SYNWAVE-STUDIO (376) brought up to date.
 - Numbers of automated tests of SYNWAVE-CONTROL (22) and SYNWAVE-TEST (326) brought up to date.
 - README sources (eight languages): the network inputs, RTP output and multiplex power meter of SYNWAVE-MEDIA, the multicast EDI sources of SYNWAVE-BROADCAST, the FPGA driver of SYNWAVE-OS (simulated device only) and the audio reader of SYNWAVE-TOOLS.
