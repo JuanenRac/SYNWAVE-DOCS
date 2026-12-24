@@ -8,11 +8,13 @@
 LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Test', 'ja': 'テスト', 'zh': '测试', 'pt': 'Testes'}
 
 TESTS = {
+    "SYNWAVE-ANDROID": (88, "`gradle test`"),
     "SYNWAVE-BROADCAST": (41, "`cargo test`"),
-    "SYNWAVE-CONTROL": (22, "`ctest`"),
-    "SYNWAVE-CORE": (236, "`unittest`"),
+    "SYNWAVE-CONTROL": (25, "`ctest`"),
+    "SYNWAVE-CORE": (250, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
     "SYNWAVE-ENCODER": (31, "`ctest`"),
+    "SYNWAVE-FPGA": (25, "`iverilog`, `unittest`"),
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (29, "`ctest`"),
@@ -31,4 +33,5 @@ TESTS = {
     "SYNWAVE-TEST": (326, "`unittest`"),
     "SYNWAVE-TOOLS": (64, "`unittest`"),
     "SYNWAVE-UPDATER": (1117, "`pytest`"),
+    "SYNWAVE-WATCH-ANDROID": (32, "`gradle test`"),
 }
