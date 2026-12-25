@@ -590,7 +590,11 @@ DOWNLOAD = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #
 UPLOAD = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
 ATTEST = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2"
 PACKAGES = {"SYNWAVE-CORE": "wheel", "SYNWAVE-TEST": "wheel", "SYNWAVE-RF-ANALYZER": "wheel", "SYNWAVE-UPDATER": "wheel", "SYNWAVE-SDK": "sdk",
-            "SYNWAVE-SERVER": "server", "SYNWAVE-STUDIO": "web", "SYNWAVE-HMI": "idf"}
+            "SYNWAVE-SERVER": "server", "SYNWAVE-STUDIO": "web", "SYNWAVE-HMI": "idf",
+            # parts of the compute module that the update agent installs (docs/API.md of SYNWAVE-SERVER names what each package holds)
+            "SYNWAVE-MUX": "mux", "SYNWAVE-ENCODER": "encoder", "SYNWAVE-TOOLS": "tools", "SYNWAVE-OS": "os"}
+# built for the processor of the compute module
+ARM = ("mux", "encoder")
 
 PACK_TAR = """          python3 - "out/__NAME__-$VERSION.tgz" <<'PY'
           import gzip, os, sys, tarfile
@@ -647,6 +651,62 @@ def setup_node() -> str:
 """
 
 
+# A package of a part: the files flat at the top, each with its name, and a VERSION file that states the same version as the name.
+PACK_PART = """          python3 - "out/synwave-__PART__-$VERSION.tgz" <<'PY'
+          import gzip, io, os, sys, tarfile
+          from pathlib import Path
+
+          entries = [("VERSION", (os.environ["VERSION"] + "\\n").encode())]
+          for source, name in __FILES__:
+              path = Path(source)
+              if path.is_dir():
+                  entries += [((Path(name) / item.relative_to(path)).as_posix(), item.read_bytes())
+                              for item in sorted(path.rglob("*")) if item.is_file() and "__pycache__" not in item.parts]
+              elif path.is_file():
+                  entries.append((name, path.read_bytes()))
+              else:
+                  raise SystemExit("::error::missing " + source)
+          with open(sys.argv[1], "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as zipped:
+              with tarfile.open(fileobj=zipped, mode="w", format=tarfile.GNU_FORMAT) as tar:
+                  for name, data in entries:
+                      info = tarfile.TarInfo(name)
+                      info.size = len(data)
+                      info.mode = 0o644
+                      info.mtime = int(os.environ["SOURCE_DATE_EPOCH"])
+                      tar.addfile(info, io.BytesIO(data))
+          print(len(entries), "files packed")
+          PY
+"""
+
+
+def pack_part(part: str, files: list[tuple[str, str]]) -> str:
+    return PACK_PART.replace("__PART__", part).replace("__FILES__", repr(files))
+
+
+def build_programs(*targets: str) -> str:
+    return run_step("Build the programs", lines_of(
+        "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release", f"cmake --build build --target {' '.join(targets)} -j 4",
+        'test "$(uname -m)" = aarch64'))
+
+
+MUX_PYTHON = ("chain_audio.py", "chain_cpu.py", "chain_network.py", "synwave_stations.py", "station_audio.py", "station_languages.py",
+              "station_leveller.py", "station_model.py", "station_net.py", "station_text.py", "synwave_chain.py")
+
+
+def part_steps(kind: str) -> str:
+    pack = lines_of("mkdir -p out")
+    if kind == "mux":
+        files = [("build/synwave-muxd", "synwave-muxd"), ("build/libsynwave-leveller.so", "libsynwave-leveller.so"),
+                 ("docs/examples/stations.example.json", "stations.example.json")] + [(f"tools/{name}", name) for name in MUX_PYTHON]
+        return build_programs("synwave-muxd", "synwave-leveller") + run_step("Pack the programs", pack + pack_part("mux", files))
+    if kind == "encoder":
+        names = ("synwave-encoderd", "synwave-aacenc")
+        return build_programs(*names) + run_step("Pack the programs", pack + pack_part("encoder", [(f"build/{n}", n) for n in names]))
+    if kind == "tools":
+        return run_step("Pack the programs", pack + pack_part("tools", [("src/synwave_tools", "synwave_tools")]))
+    return run_step("Pack the files", pack + pack_part("os", [("systemd", "systemd"), ("tools", "tools"), ("config", "config")]))
+
+
 def package_steps(entry: dict) -> str:
     kind = PACKAGES[entry["name"]]
     slug = entry["name"].lower()
@@ -665,10 +725,13 @@ def package_steps(entry: dict) -> str:
     if kind == "sdk":
         return setup_python() + setup_node() + wheel + check_wheel + run_step("Check and pack the TypeScript client", lines_of(
             "npm --prefix typescript ci --ignore-scripts", "npm --prefix typescript run typecheck", '(cd typescript && npm pack --pack-destination ../out)', "ls -l out"))
+    if kind in ("mux", "encoder", "tools", "os"):
+        return part_steps(kind)
     if kind == "server":
         return setup_node() + run_step("Install the locked dependencies and build", lines_of(
             "npm ci --ignore-scripts", "npm run typecheck", "npm run build", "node --check dist/server.mjs")) + run_step(
-            "Pack the program", lines_of("mkdir -p out") + pack_tar(slug, ["dist", "package.json", "package-lock.json", ".env.example", "LICENSE", "README.md"]))
+            "Pack the program", lines_of("mkdir -p out") + pack_tar(slug, ["dist", "package.json", "package-lock.json", ".env.example", "LICENSE", "README.md"])) + run_step(
+            "Pack the update agent", pack_part("agent", [("dist/update-agent.mjs", "update-agent.mjs")]))
     if kind == "web":
         return setup_node() + run_step("Install the locked dependencies and build", lines_of(
             "npm ci --ignore-scripts", "npm run typecheck", "npm run build", "test -f dist/index.html")) + run_step(
@@ -703,7 +766,7 @@ concurrency:
 jobs:
   build:
     name: Build and attest
-    runs-on: ubuntu-24.04
+    runs-on: {"ubuntu-24.04-arm" if PACKAGES[name] in ARM else "ubuntu-24.04"}
 {container}    timeout-minutes: 30
     permissions:
       contents: read
