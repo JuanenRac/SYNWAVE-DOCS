@@ -86,7 +86,7 @@ Para ouvir a gravação, ou o multiplex em direto (Ctrl+C para), na saída de á
 
 @@mux_listen@@
 
-4. **Num navegador web:** o SYNWAVE-TOOLS tem também um leitor. É posterior à versão 0.0.4, por isso, enquanto nenhuma versão publicada o incluir, execute-o a partir de uma cópia do repositório. Nada o arranca sozinho. Lista os serviços e reproduz um, com o texto, a imagem e o nível; abra `http://127.0.0.1:8081/` na máquina e pare-o com Ctrl+C. Só escuta na própria máquina: para o usar a partir de outro computador junte `--web <endereço>:8081` com `--password-file <ficheiro>` (a palavra-passe não é cifra, por isso apenas numa rede de confiança).
+4. **Num navegador web:** o SYNWAVE-TOOLS 0.0.5 ou posterior tem também um leitor, no mesmo comando `synwave-tools`. Nada o arranca sozinho. Lista os serviços e reproduz um, com o texto, a imagem e o nível; abra `http://127.0.0.1:8081/` na máquina e pare-o com Ctrl+C. Só escuta na própria máquina: para o usar a partir de outro computador junte `--web <endereço>:8081` com `--password-file <ficheiro>` (a palavra-passe não é cifra, por isso apenas numa rede de confiança).
 
 @@mux_player@@
 

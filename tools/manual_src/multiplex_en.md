@@ -86,7 +86,7 @@ To hear the recording, or the multiplex live (Ctrl+C stops it), on the audio out
 
 @@mux_listen@@
 
-4. **In a web browser:** SYNWAVE-TOOLS also has a player. It is newer than release 0.0.4, so until a release has it, run it from a copy of the repository. Nothing starts it by itself. It lists the services and plays one, with its label, picture and level; open `http://127.0.0.1:8081/` on the machine and stop it with Ctrl+C. It listens on the machine only: to use it from another computer add `--web <address>:8081` with `--password-file <file>` (the password is not encryption, so only on a network you trust).
+4. **In a web browser:** SYNWAVE-TOOLS 0.0.5 or newer also has a player, in the same `synwave-tools` command. Nothing starts it by itself. It lists the services and plays one, with its label, picture and level; open `http://127.0.0.1:8081/` on the machine and stop it with Ctrl+C. It listens on the machine only: to use it from another computer add `--web <address>:8081` with `--password-file <file>` (the password is not encryption, so only on a network you trust).
 
 @@mux_player@@
 

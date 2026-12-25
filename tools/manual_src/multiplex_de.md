@@ -86,7 +86,7 @@ Um die Aufnahme oder den Multiplex live (Strg+C beendet) über den Tonausgang de
 
 @@mux_listen@@
 
-4. **Im Webbrowser:** SYNWAVE-TOOLS hat auch einen Player. Er ist neuer als Version 0.0.4; solange keine Veröffentlichung ihn enthält, starte ihn aus einer Kopie des Repositorys. Nichts startet ihn von selbst. Er listet die Dienste und spielt einen ab, mit Text, Bild und Pegel; öffne `http://127.0.0.1:8081/` auf dem Rechner und beende ihn mit Strg+C. Er hört nur auf dem Rechner selbst: für einen anderen Computer ergänze `--web <Adresse>:8081` mit `--password-file <Datei>` (das Passwort ist keine Verschlüsselung, also nur in einem vertrauenswürdigen Netz).
+4. **Im Webbrowser:** SYNWAVE-TOOLS 0.0.5 oder neuer hat auch einen Player, im selben Befehl `synwave-tools`. Nichts startet ihn von selbst. Er listet die Dienste und spielt einen ab, mit Text, Bild und Pegel; öffne `http://127.0.0.1:8081/` auf dem Rechner und beende ihn mit Strg+C. Er hört nur auf dem Rechner selbst: für einen anderen Computer ergänze `--web <Adresse>:8081` mit `--password-file <Datei>` (das Passwort ist keine Verschlüsselung, also nur in einem vertrauenswürdigen Netz).
 
 @@mux_player@@
 

@@ -114,12 +114,10 @@ aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
 ```
 
-4. **在网页浏览器中：** SYNWAVE-TOOLS 还带有一个播放器。它比 0.0.4 版本新，在有发布版本包含它之前，请从仓库副本运行。它不会自行启动。它列出业务并播放其中一个，显示文字、图片和电平；在本机打开 `http://127.0.0.1:8081/`，按 Ctrl+C 停止。它只在本机监听：要从另一台电脑使用，请加上 `--web <地址>:8081` 和 `--password-file <文件>`（密码并不是加密，只能在可信网络中使用）。
+4. **在网页浏览器中：** SYNWAVE-TOOLS 0.0.5 或更新版本还带有一个播放器，使用同一个 `synwave-tools` 命令。它不会自行启动。它列出业务并播放其中一个，显示文字、图片和电平；在本机打开 `http://127.0.0.1:8081/`，按 Ctrl+C 停止。它只在本机监听：要从另一台电脑使用，请加上 `--web <地址>:8081` 和 `--password-file <文件>`（密码并不是加密，只能在可信网络中使用）。
 
 ```bash
-git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
-sudo apt install libfaad2            # once, for DAB+ sound
-PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
+synwave-tools player tcp://127.0.0.1:9100
 ```
 
 这只说明复用格式正确且带有声音，并不能说明调制器、发射机、覆盖范围或真实 DAB 接收机的表现。

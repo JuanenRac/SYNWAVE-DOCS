@@ -114,12 +114,10 @@ aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
 ```
 
-4. **En un navegador web:** SYNWAVE-TOOLS tiene además un reproductor. Es posterior a la versión 0.0.4, así que mientras ninguna versión publicada lo lleve, ejecútalo desde una copia del repositorio. Nada lo arranca solo. Lista los servicios y reproduce uno, con su texto, su imagen y su nivel; abre `http://127.0.0.1:8081/` en la máquina y páralo con Ctrl+C. Escucha solo en la propia máquina: para usarlo desde otro ordenador añade `--web <dirección>:8081` con `--password-file <fichero>` (la contraseña no es cifrado, así que solo en una red de confianza).
+4. **En un navegador web:** SYNWAVE-TOOLS 0.0.5 o posterior tiene además un reproductor, en la misma orden `synwave-tools`. Nada lo arranca solo. Lista los servicios y reproduce uno, con su texto, su imagen y su nivel; abre `http://127.0.0.1:8081/` en la máquina y páralo con Ctrl+C. Escucha solo en la propia máquina: para usarlo desde otro ordenador añade `--web <dirección>:8081` con `--password-file <fichero>` (la contraseña no es cifrado, así que solo en una red de confianza).
 
 ```bash
-git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
-sudo apt install libfaad2            # once, for DAB+ sound
-PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
+synwave-tools player tcp://127.0.0.1:9100
 ```
 
 Esto demuestra que el múltiplex está bien formado y lleva sonido. No dice nada del modulador, de un transmisor, de la cobertura ni de cómo se comporta un receptor DAB real.
