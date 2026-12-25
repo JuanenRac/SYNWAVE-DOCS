@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.6] - Guide to create your multiplex and manual brought up to date
+
 - CI: the CodeQL actions are updated to their current revision.
 - New guide "Create your multiplex" in eight languages (`docs/manual/CREATE_MULTIPLEX*.md`): a DAB+ multiplex of internet radio stations step by step, from SYNWAVE-STUDIO and from the SYNWAVE-HMI screen, with the published versions and with what is simulated or untried said. `tools/make_manual.py` writes it and a test checks it.
 - User manual (eight languages) brought up to date with the published releases: one command install, what each role may do, the areas of Studio and the 8 FM and 4 DAB outputs, the released Android and watch packages, the stop button of the watch, the certificate pairing of the screen and its firmware download.
