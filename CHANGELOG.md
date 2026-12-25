@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- CI: the CodeQL actions are updated to their current revision.
+
 ## [0.0.5] - README sources brought up to date with the whole ecosystem
 
 - README sources (eight languages): single frequency network timing and the other new parts of the DAB modulator, real audio in the chain service, transmitter identification and the limits of the RF analyzer, DAB network settings from the screen and the phone, and the test counts.
