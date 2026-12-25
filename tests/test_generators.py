@@ -68,7 +68,7 @@ class MakeReadmesRepoOptionTest(unittest.TestCase):
     def test_the_architecture_text_of_every_repository_is_in_english(self):
         for entry in REPOSITORIES:
             text = make_readmes.architecture_md(entry)
-            self.assertIn(REPOS[entry["name"]]["today"]["en"], text)
+            self.assertIn(REPOS[entry["name"]]["today"]["en"].replace("](docs/", "]("), text)
 
 
 if __name__ == "__main__":
