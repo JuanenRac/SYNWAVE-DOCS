@@ -61,6 +61,12 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 
 生成器为八种语言、横幅和插图维护单一来源。文档随设计一起演进，并从这些来源重新生成。
 
+### 与社区程序对照
+
+SYNWAVE 的 DAB 链路在同一批仿真数据上与 ODR-DabMux、ODR-DabMod、etisnoop、dablin、welle.io、dab2eti 和 eti-cmdline 逐项对照运行：[COMMUNITY.md](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/docs/COMMUNITY.md)。版本已固定，因此可以复现：SYNWAVE 的提交见 [pins.json](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/pins.json)，etisnoop 和 ODR-AudioEnc 的提交见 [setup.sh](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/setup.sh)，dab2eti 和 eti-cmdline 的提交见 [build_others.sh](https://github.com/JuanenRac/SYNWAVE-RF-ANALYZER/blob/main/tests/chain/build_others.sh)；其他社区程序使用 Ubuntu 24.04 的软件包，列在页面末尾。
+
+该页面测量的是处理器时间，不是内存。内存数据来自在 Raspberry Pi CM5 上的另一项测试：十个电台时，电台服务约占用 1.5 GB 内存和四个内核中的两个。
+
 ## 🔧 当前内容
 
 包含 README、横幅、插图和公共文件的生成器，生态系统横幅和家族图，架构概览以及生成器测试。还生成用户手册和指南《[创建你的复用](docs/manual/CREATE_MULTIPLEX_zho.md)》。

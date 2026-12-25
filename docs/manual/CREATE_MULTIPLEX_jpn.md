@@ -85,6 +85,8 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
+**ソースと符号化。** 各局は `http` または `https` のストリーム（MP3、AAC、Ogg、`.pls` や `.m3u` のプレイリスト、HLS）、次に予備アドレス、次に予備ファイルの順に使います。どれも音が出なければ無音になりアラームが出ます。符号化は Opendigitalradio のプログラム ODR-AudioEnc と ODR-PadEnc（Debian のアーカイブからインストール）で DAB+（または DAB、MPEG Layer II）にするか、独自のコマンド（`/etc/synwave/stations.conf` の `encoder = custom`）を使います。ラウドネスは -23 LUFS に向けて揃え、局ごとに切り替えられます。ストリームの曲名はダイナミックラベル、ロゴはスライドとして送ります。
+
 ## 5. 受信機なしで確認する
 
 1. **Studio または画面で：** 各局のレベル、ストリームの曲名、再生中のソースが表示され、アラームがないことを確認します。これは符号化器に入る音声の測定で、多重から出るものではありません。
@@ -110,6 +112,14 @@ synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --me
 ```bash
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **Web ブラウザーで：** SYNWAVE-TOOLS にはプレーヤーもあります。リリース 0.0.4 より新しい機能なので、公開リリースに含まれるまではリポジトリのコピーから実行します。自動では起動しません。サービスを一覧表示して 1 つを再生し、テキスト、画像、レベルを示します。本体で `http://127.0.0.1:8081/` を開き、Ctrl+C で停止します。本体からの接続だけを受け付けます。別のコンピューターから使うには `--web <アドレス>:8081` と `--password-file <ファイル>` を付けます（パスワードは暗号化ではないので、信頼できるネットワークでのみ使ってください）。
+
+```bash
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
 ```
 
 これで分かるのは、多重の形式が正しく音声を含むことです。変調器、送信機、受信エリア、実際の DAB 受信機の動作については何も分かりません。

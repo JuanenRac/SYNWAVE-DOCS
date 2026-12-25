@@ -85,6 +85,8 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
+**来源与编码。** 每个电台先取 `http` 或 `https` 网络流（MP3、AAC 或 Ogg，`.pls` 或 `.m3u` 播放列表，或 HLS），其次是备用地址，再次是备用文件；都没有声音时输出静音并告警。编码使用 Opendigitalradio 的程序 ODR-AudioEnc 和 ODR-PadEnc（从 Debian 软件源安装）生成 DAB+（或 DAB，MPEG Layer II），也可以使用自定义命令（`/etc/synwave/stations.conf` 中的 `encoder = custom`）。响度向 -23 LUFS 拉齐，每个电台可单独开关。网络流的标题作为动态标签发送，台标作为幻灯片发送。
+
 ## 5. 不用接收机进行检查
 
 1. **在 Studio 或屏幕上：** 每个电台都显示电平、网络流的标题和正在播放的来源，且没有告警。这测量的是进入编码器的音频，而不是复用输出的内容。
@@ -110,6 +112,14 @@ synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --me
 ```bash
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **在网页浏览器中：** SYNWAVE-TOOLS 还带有一个播放器。它比 0.0.4 版本新，在有发布版本包含它之前，请从仓库副本运行。它不会自行启动。它列出业务并播放其中一个，显示文字、图片和电平；在本机打开 `http://127.0.0.1:8081/`，按 Ctrl+C 停止。它只在本机监听：要从另一台电脑使用，请加上 `--web <地址>:8081` 和 `--password-file <文件>`（密码并不是加密，只能在可信网络中使用）。
+
+```bash
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
 ```
 
 这只说明复用格式正确且带有声音，并不能说明调制器、发射机、覆盖范围或真实 DAB 接收机的表现。

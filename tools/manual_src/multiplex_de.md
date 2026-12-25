@@ -68,6 +68,8 @@ Ein Stream aus deinem eigenen Netz wird abgelehnt, bis du ihn erlaubst:
 
 @@mux_private@@
 
+**Quellen und Codierung.** Jeder Sender nimmt einen `http`- oder `https`-Stream (MP3, AAC oder Ogg, eine `.pls`- oder `.m3u`-Liste oder HLS), danach die Ersatzadresse, danach die Ersatzdatei; klingt nichts, gibt es Stille und einen Alarm. Codiert wird als DAB+ (oder DAB, MPEG Layer II) mit ODR-AudioEnc und ODR-PadEnc, Programmen von Opendigitalradio aus dem Debian-Archiv, oder mit einem eigenen Befehl (`encoder = custom` in `/etc/synwave/stations.conf`). Die Lautheit wird auf etwa -23 LUFS angeglichen, je Sender abschaltbar. Der Titel des Streams geht als Dynamic Label hinaus und das Logo als Slide.
+
 ## 5. Ohne Empfänger prüfen
 
 1. **In Studio oder am Bildschirm:** Jeder Sender zeigt seine Pegel, den Titel seines Streams und die laufende Quelle, ohne Alarm. Gemessen wird der Ton, der in den Codierer geht, nicht was aus dem Multiplex kommt.
@@ -83,6 +85,10 @@ Ein Stream aus deinem eigenen Netz wird abgelehnt, bis du ihn erlaubst:
 Um die Aufnahme oder den Multiplex live (Strg+C beendet) über den Tonausgang des Rechners zu hören:
 
 @@mux_listen@@
+
+4. **Im Webbrowser:** SYNWAVE-TOOLS hat auch einen Player. Er ist neuer als Version 0.0.4; solange keine Veröffentlichung ihn enthält, starte ihn aus einer Kopie des Repositorys. Nichts startet ihn von selbst. Er listet die Dienste und spielt einen ab, mit Text, Bild und Pegel; öffne `http://127.0.0.1:8081/` auf dem Rechner und beende ihn mit Strg+C. Er hört nur auf dem Rechner selbst: für einen anderen Computer ergänze `--web <Adresse>:8081` mit `--password-file <Datei>` (das Passwort ist keine Verschlüsselung, also nur in einem vertrauenswürdigen Netz).
+
+@@mux_player@@
 
 Das zeigt, dass der Multiplex wohlgeformt ist und Ton trägt. Über den Modulator, einen Sender, die Versorgung oder das Verhalten eines echten DAB-Empfängers sagt es nichts.
 

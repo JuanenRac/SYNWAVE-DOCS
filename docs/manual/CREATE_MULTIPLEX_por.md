@@ -85,6 +85,8 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
+**Fontes e codificação.** Cada estação recebe um stream `http` ou `https` (MP3, AAC ou Ogg, uma lista `.pls` ou `.m3u`, ou HLS), depois o endereço de reserva e depois o ficheiro de reserva; se nada soar há silêncio e um alarme. É codificada em DAB+ (ou DAB, MPEG Layer II) com o ODR-AudioEnc e o ODR-PadEnc, programas da Opendigitalradio instalados a partir do arquivo Debian, ou com um comando próprio (`encoder = custom` em `/etc/synwave/stations.conf`). A sonoridade é igualada para -23 LUFS, com um interruptor em cada estação. O título do stream sai como etiqueta dinâmica e o logótipo como diapositivo.
+
 ## 5. Verificar sem recetor
 
 1. **No Studio ou no ecrã:** cada estação mostra os seus níveis, o título do stream e a fonte em reprodução, sem alarmes. Isto mede o áudio que entra no codificador, não o que sai do multiplex.
@@ -110,6 +112,14 @@ Para ouvir a gravação, ou o multiplex em direto (Ctrl+C para), na saída de á
 ```bash
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **Num navegador web:** o SYNWAVE-TOOLS tem também um leitor. É posterior à versão 0.0.4, por isso, enquanto nenhuma versão publicada o incluir, execute-o a partir de uma cópia do repositório. Nada o arranca sozinho. Lista os serviços e reproduz um, com o texto, a imagem e o nível; abra `http://127.0.0.1:8081/` na máquina e pare-o com Ctrl+C. Só escuta na própria máquina: para o usar a partir de outro computador junte `--web <endereço>:8081` com `--password-file <ficheiro>` (a palavra-passe não é cifra, por isso apenas numa rede de confiança).
+
+```bash
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
 ```
 
 Isto mostra que o multiplex está bem formado e leva som. Não diz nada sobre o modulador, um transmissor, a cobertura nem o comportamento de um recetor DAB real.

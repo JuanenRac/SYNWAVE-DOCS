@@ -134,6 +134,11 @@ synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --me
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
 """),
+    "mux_player": ("bash", r"""
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
+"""),
     "mux_screen_token": ("bash", r"""
 python3 -c 'import secrets,hashlib; t=secrets.token_urlsafe(32); print(t, hashlib.sha256(t.encode()).hexdigest())'
 sudoedit /etc/synwave/security.json      # "tokens": {"actor": "screen", "role": "engineer", "token_sha256": "<SHA-256>"}

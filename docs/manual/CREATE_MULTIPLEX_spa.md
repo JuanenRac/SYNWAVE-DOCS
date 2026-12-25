@@ -85,6 +85,8 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
+**Fuentes y codificación.** Cada emisora toma un stream `http` o `https` (MP3, AAC u Ogg, una lista `.pls` o `.m3u`, o HLS), después la dirección de reserva y después el fichero de reserva; si ninguno suena hay silencio y una alarma. Se codifica en DAB+ (o DAB, MPEG Layer II) con ODR-AudioEnc y ODR-PadEnc, programas de Opendigitalradio instalados desde el archivo de Debian, o con una orden propia (`encoder = custom` en `/etc/synwave/stations.conf`). La sonoridad se iguala hacia -23 LUFS, con un interruptor en cada emisora. El título del stream sale como etiqueta dinámica y el logotipo como diapositiva.
+
 ## 5. Comprobarlo sin receptor
 
 1. **En Studio o en la pantalla:** cada emisora muestra sus niveles, el título de su stream y la fuente que suena, sin alarmas. Esto mide el audio que entra al codificador, no lo que sale del múltiplex.
@@ -110,6 +112,14 @@ Para oír la grabación, o el múltiplex en directo (Ctrl+C lo para), por la sal
 ```bash
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **En un navegador web:** SYNWAVE-TOOLS tiene además un reproductor. Es posterior a la versión 0.0.4, así que mientras ninguna versión publicada lo lleve, ejecútalo desde una copia del repositorio. Nada lo arranca solo. Lista los servicios y reproduce uno, con su texto, su imagen y su nivel; abre `http://127.0.0.1:8081/` en la máquina y páralo con Ctrl+C. Escucha solo en la propia máquina: para usarlo desde otro ordenador añade `--web <dirección>:8081` con `--password-file <fichero>` (la contraseña no es cifrado, así que solo en una red de confianza).
+
+```bash
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
 ```
 
 Esto demuestra que el múltiplex está bien formado y lleva sonido. No dice nada del modulador, de un transmisor, de la cobertura ni de cómo se comporta un receptor DAB real.

@@ -61,6 +61,12 @@ SYNWAVE は、外部増幅器向けの小信号 RF 出力を持つデジタル F
 
 生成ツールは 8 言語、バナー、図の元データを 1 か所にまとめます。ドキュメントは設計とともに増え、この元データから再生成されます。
 
+### コミュニティのプログラムとの比較
+
+SYNWAVE の DAB 系統は、同じシミュレーションデータを使って ODR-DabMux、ODR-DabMod、etisnoop、dablin、welle.io、dab2eti、eti-cmdline と並べて機能ごとに実行しています：[COMMUNITY.md](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/docs/COMMUNITY.md)。バージョンを固定しているため再現できます。SYNWAVE のコミットは [pins.json](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/pins.json)、etisnoop と ODR-AudioEnc のコミットは [setup.sh](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/setup.sh)、dab2eti と eti-cmdline のコミットは [build_others.sh](https://github.com/JuanenRac/SYNWAVE-RF-ANALYZER/blob/main/tests/chain/build_others.sh) にあります。その他のコミュニティのプログラムは Ubuntu 24.04 のパッケージで、ページ末尾に一覧があります。
+
+このページが測っているのはプロセッサー時間で、メモリーではありません。メモリーの数値は Raspberry Pi CM5 での別の試験によるもので、10 局のとき放送局サービスは約 1.5 GB のメモリーと 4 コアのうち 2 コアを使いました。
+
 ## 🔧 現時点の内容
 
 README、バナー、図、共通ファイルの生成ツール、エコシステムのバナーと一覧図、アーキテクチャ概要、生成ツールのテストがあります。利用者マニュアルとガイド「[自分の多重を作る](docs/manual/CREATE_MULTIPLEX_jpn.md)」も生成します。

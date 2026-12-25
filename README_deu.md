@@ -61,6 +61,12 @@ SYNWAVE ist ein Projekt für einen digitalen FM- (87-108 MHz) und DAB-Sender und
 
 Die Generatoren halten eine Quelle für die acht Sprachen, die Banner und die Grafiken. Die Dokumentation wächst mit dem Entwurf und wird daraus neu erzeugt.
 
+### Neben den Programmen der Community
+
+Die DAB-Kette von SYNWAVE läuft neben ODR-DabMux, ODR-DabMod, etisnoop, dablin, welle.io, dab2eti und eti-cmdline auf denselben simulierten Daten, Funktion für Funktion: [COMMUNITY.md](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/docs/COMMUNITY.md). Der Lauf ist wiederholbar, weil die Versionen festgelegt sind: die SYNWAVE-Commits in [pins.json](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/pins.json), die Commits von etisnoop und ODR-AudioEnc in [setup.sh](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/setup.sh), die von dab2eti und eti-cmdline in [build_others.sh](https://github.com/JuanenRac/SYNWAVE-RF-ANALYZER/blob/main/tests/chain/build_others.sh); die übrigen Community-Programme sind die Pakete von Ubuntu 24.04, am Ende der Seite aufgeführt.
+
+Die Seite misst Prozessorzeit, nicht Arbeitsspeicher. Die Speicherangabe stammt aus einem eigenen Versuch auf einem Raspberry Pi CM5: Mit zehn Sendern belegte der Senderdienst etwa 1,5 GB Arbeitsspeicher und zwei der vier Kerne.
+
 ## 🔧 Was heute vorhanden ist
 
 Die Generatoren für README, Banner, Grafiken und gemeinsame Dateien, das Banner des Ökosystems und die Familienübersicht, ein Architekturüberblick und Tests der Generatoren. Außerdem schreiben sie das Benutzerhandbuch und die Anleitung [Erstelle deinen Multiplex](docs/manual/CREATE_MULTIPLEX_deu.md).

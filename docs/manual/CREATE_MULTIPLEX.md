@@ -85,6 +85,8 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
+**Sources and coding.** Each station takes an `http` or `https` stream (MP3, AAC or Ogg, a `.pls` or `.m3u` playlist, or HLS), then the backup address, then the fallback file; when none sounds there is silence and an alarm. It is encoded as DAB+ (or DAB, MPEG Layer II) with ODR-AudioEnc and ODR-PadEnc, programs of Opendigitalradio installed from the Debian archive, or with a command of your own (`encoder = custom` in `/etc/synwave/stations.conf`). The loudness is evened towards -23 LUFS, with a switch for each station. The title of the stream goes out as dynamic label and the logo as a slide.
+
 ## 5. Check it without a receiver
 
 1. **In Studio or on the screen:** every station shows its levels, the title of its stream and the source that is playing, with no alarm. This measures the audio that goes into the encoder, not what comes out of the multiplex.
@@ -110,6 +112,14 @@ To hear the recording, or the multiplex live (Ctrl+C stops it), on the audio out
 ```bash
 aplay ~/synwave.wav
 nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **In a web browser:** SYNWAVE-TOOLS also has a player. It is newer than release 0.0.4, so until a release has it, run it from a copy of the repository. Nothing starts it by itself. It lists the services and plays one, with its label, picture and level; open `http://127.0.0.1:8081/` on the machine and stop it with Ctrl+C. It listens on the machine only: to use it from another computer add `--web <address>:8081` with `--password-file <file>` (the password is not encryption, so only on a network you trust).
+
+```bash
+git clone --depth 1 https://github.com/JuanenRac/SYNWAVE-TOOLS.git
+sudo apt install libfaad2            # once, for DAB+ sound
+PYTHONPATH=SYNWAVE-TOOLS/src python3 -m synwave_tools.player tcp://127.0.0.1:9100
 ```
 
 This shows that the multiplex is well formed and carries sound. It says nothing about the modulator, a transmitter, coverage or how a real DAB receiver behaves.

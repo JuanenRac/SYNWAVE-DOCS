@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Guide "Create your multiplex" (eight languages): sources and coding of each station, and the player of SYNWAVE-TOOLS in a web browser.
+- README sources of SYNWAVE-DOCS and SYNWAVE-TEST (eight languages): the comparison with the community programs, their pinned versions and the memory seen with ten stations.
+- README sources of SYNWAVE-FPGA, SYNWAVE-SERVER, SYNWAVE-TOOLS and SYNWAVE-RF-ANALYZER (eight languages): emission gate in simulation, discovery on the local network on from the factory, the player, the calibration through the server, and the test counts.
 - Guide "Create your multiplex" (eight languages): how to check the multiplex without a receiver, with the stream inspector and the software receiver, what was seen on a Raspberry Pi CM5 with ten stations and what it used, up to 32 stations, and the certificate alarm.
 - README sources of SYNWAVE-RF-ANALYZER (eight languages): the calibration of levels and frequency against a reference of the user, off as it comes.
 

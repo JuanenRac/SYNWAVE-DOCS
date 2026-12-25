@@ -68,6 +68,8 @@ Un flusso della tua rete viene rifiutato finché non lo permetti:
 
 @@mux_private@@
 
+**Sorgenti e codifica.** Ogni stazione prende un flusso `http` o `https` (MP3, AAC o Ogg, una lista `.pls` o `.m3u`, oppure HLS), poi l'indirizzo di riserva, poi il file di riserva; se nulla suona c'è silenzio e un allarme. È codificata in DAB+ (o DAB, MPEG Layer II) con ODR-AudioEnc e ODR-PadEnc, programmi di Opendigitalradio installati dall'archivio Debian, oppure con un comando proprio (`encoder = custom` in `/etc/synwave/stations.conf`). La sonorità è uniformata verso -23 LUFS, con un interruttore per ogni stazione. Il titolo del flusso esce come etichetta dinamica e il logo come diapositiva.
+
 ## 5. Verificare senza ricevitore
 
 1. **In Studio o sullo schermo:** ogni stazione mostra i suoi livelli, il titolo del flusso e la sorgente in riproduzione, senza allarmi. Questo misura l'audio che entra nel codificatore, non ciò che esce dal multiplex.
@@ -83,6 +85,10 @@ Un flusso della tua rete viene rifiutato finché non lo permetti:
 Per ascoltare la registrazione, o il multiplex in diretta (Ctrl+C lo ferma), sull'uscita audio della macchina:
 
 @@mux_listen@@
+
+4. **In un browser web:** SYNWAVE-TOOLS ha anche un riproduttore. È successivo alla versione 0.0.4: finché nessuna versione pubblicata lo include, eseguilo da una copia del repository. Nulla lo avvia da solo. Elenca i servizi e ne riproduce uno, con testo, immagine e livello; apri `http://127.0.0.1:8081/` sulla macchina e fermalo con Ctrl+C. Ascolta solo sulla macchina stessa: per usarlo da un altro computer aggiungi `--web <indirizzo>:8081` con `--password-file <file>` (la password non è cifratura, quindi solo in una rete fidata).
+
+@@mux_player@@
 
 Questo dimostra che il multiplex è ben formato e porta audio. Non dice nulla del modulatore, di un trasmettitore, della copertura né del comportamento di un vero ricevitore DAB.
 
