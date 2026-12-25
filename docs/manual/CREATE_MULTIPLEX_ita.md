@@ -11,7 +11,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 Questa guida crea passo per passo un multiplex DAB+ di radio via internet, con SYNWAVE-STUDIO (un browser web) o con lo schermo SYNWAVE-HMI.
 
-**È software con audio reale. Non c'è uscita radio: non si trasmette nulla.** Il risultato è un file ETI e un flusso EDI. Non è stato provato con un ricevitore, con un trasmettitore né su un vero modulo di calcolo (l'installazione è stata provata in un contenitore), e lo schermo solo nel suo simulatore.
+**È software con audio reale. Non c'è uscita radio: non si trasmette nulla.** Il risultato è un file ETI e un flusso EDI. È stato provato su un Raspberry Pi CM5 con dieci stazioni: il file ETI è cresciuto ed è ricominciato a 100 MB, e tre stazioni decodificate con il ricevitore software avevano audio. Non è stato provato con un ricevitore DAB né con un trasmettitore, e la modifica dallo schermo solo nel suo simulatore.
 
 È un solo multiplex, separato dalle quattro uscite DAB del server (pagina **Tutte le uscite**), che sono simulate.
 
@@ -21,10 +21,12 @@ Questa guida crea passo per passo un multiplex DAB+ di radio via internet, con S
 |---|---|---|
 | SYNWAVE-SERVER | 0.0.8 o successiva | Utenti e comandi di Studio e dello schermo |
 | SYNWAVE-STUDIO | 0.0.7 o successiva | L'editor nel browser |
-| SYNWAVE-MUX | 0.0.6 o successiva | Il servizio delle stazioni: riceve i flussi, li codifica e li multiplexa |
+| SYNWAVE-MUX | 0.0.7 o successiva | Il servizio delle stazioni: riceve i flussi, li codifica e li multiplexa |
 | SYNWAVE-HMI (facoltativo) | 0.0.6 o successiva | L'editor su uno schermo tattile |
+| SYNWAVE-TOOLS | 0.0.4 o successiva | L'ispettore del flusso e il ricevitore software (comando `synwave-tools`), installati dallo stesso comando |
 
 - Un Raspberry Pi CM5 con Debian trixie (arm64) e accesso a Internet, con `git`, `python3` e `openssl`.
+- In quella prova con dieci stazioni il servizio delle stazioni ha usato circa due dei quattro core della CM5 e 1,5 GB di memoria. Più stazioni richiedono di più.
 - Gli indirizzi dei flussi (`http` o `https`) che hai il permesso di usare.
 
 ## 2. Installare
@@ -48,12 +50,13 @@ Il servizio delle stazioni parte con **dieci stazioni di esempio solo per prove 
 
 ## 3. Capacità
 
-Un multiplex ha 864 unità di capacità (CU) e il servizio accetta al massimo 16 stazioni. Con DAB+ e protezione 3-A (di fabbrica):
+Un multiplex ha 864 unità di capacità (CU) e il servizio accetta al massimo 32 stazioni. Con DAB+ e protezione 3-A (di fabbrica):
 
 | Bit rate (kbit/s) | CU per stazione | Stazioni di quel bit rate che ci stanno |
 |---|---|---|
-| 48 | 36 | 16 |
-| 64 | 48 | 16 |
+| 32 | 24 | 32 |
+| 48 | 36 | 24 |
+| 64 | 48 | 18 |
 | 80 | 60 | 14 |
 | 96 (di fabbrica) | 72 | 12 |
 | 128 | 96 | 9 |
@@ -82,14 +85,34 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
-## 5. Controllare il risultato
+## 5. Verificare senza ricevitore
 
-Il multiplexer scrive `out.eti` e `out.edi` in `/var/lib/synwave-stations/chain` e offre ETI dal vivo su `127.0.0.1:9101` ed EDI su `127.0.0.1:9100` (solo da questa macchina). L'ispettore di SYNWAVE-TOOLS ne legge il contenuto:
+1. **In Studio o sullo schermo:** ogni stazione mostra i suoi livelli, il titolo del flusso e la sorgente in riproduzione, senza allarmi. Questo misura l'audio che entra nel codificatore, non ciò che esce dal multiplex.
+
+2. **Il flusso:** il multiplexer scrive `out.eti` e `out.edi` in `/var/lib/synwave-stations/chain` (ciascuno ricomincia a 100 MB; per leggerli serve `sudo`) e fornisce ETI in diretta su `127.0.0.1:9101` ed EDI su `127.0.0.1:9100` (solo dalla macchina stessa). L'ispettore elenca l'ensemble, i suoi servizi, i sottocanali e gli errori:
 
 ```bash
 systemctl status synwave-stations
 sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
 ```
+
+3. **L'audio:** il ricevitore software prende il flusso del multiplex, non un segnale via radio, elenca i servizi e ne decodifica uno. Registra 20 secondi di EDI, elenca i servizi e scrivine uno in un file WAV. `<name>` è quello mostrato da `--list` (il nome sul ricevitore, fino a 16 caratteri). Il taglio all'inizio e alla fine della registrazione può risultare come errore EDI.
+
+```bash
+sudo apt install netcat-openbsd      # once
+timeout 20 nc 127.0.0.1 9100 > ~/synwave.edi
+synwave-tools receiver ~/synwave.edi --list
+synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --meter
+```
+
+Per ascoltare la registrazione, o il multiplex in diretta (Ctrl+C lo ferma), sull'uscita audio della macchina:
+
+```bash
+aplay ~/synwave.wav
+nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+Questo dimostra che il multiplex è ben formato e porta audio. Non dice nulla del modulatore, di un trasmettitore, della copertura né del comportamento di un vero ricevitore DAB.
 
 ## 6. Con lo schermo HMI
 
@@ -137,6 +160,7 @@ Ogni comando chiede conferma e il codice tecnico.
 | Manca il pulsante per aggiungere o modificare | Il ruolo deve essere Ingegnere o Amministratore |
 | Lo schermo mostra soltanto il multiplex | Token con ruolo engineer, accesso con PIN spento, codice tecnico impostato |
 | Multiplex pieno o troppe unità | Abbassa un bit rate o togli una stazione |
+| Allarme `CERTIFICATE` | Il certificato dell'indirizzo `https` non è valido: correggi l'indirizzo, oppure disattiva `tls_verify` solo per quella stazione se te ne fidi |
 
 ## 8. Prima di usarlo
 

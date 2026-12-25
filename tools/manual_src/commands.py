@@ -124,6 +124,16 @@ sudo systemctl restart synwave-stations
 systemctl status synwave-stations
 sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
 """),
+    "mux_receive": ("bash", r"""
+sudo apt install netcat-openbsd      # once
+timeout 20 nc 127.0.0.1 9100 > ~/synwave.edi
+synwave-tools receiver ~/synwave.edi --list
+synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --meter
+"""),
+    "mux_listen": ("bash", r"""
+aplay ~/synwave.wav
+nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+"""),
     "mux_screen_token": ("bash", r"""
 python3 -c 'import secrets,hashlib; t=secrets.token_urlsafe(32); print(t, hashlib.sha256(t.encode()).hexdigest())'
 sudoedit /etc/synwave/security.json      # "tokens": {"actor": "screen", "role": "engineer", "token_sha256": "<SHA-256>"}

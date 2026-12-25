@@ -11,7 +11,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 このガイドでは、インターネットラジオ局を集めた DAB+ の多重を、SYNWAVE-STUDIO（Web ブラウザ）または SYNWAVE-HMI の画面で順を追って作ります。
 
-**実際の音声を扱うソフトウェアです。電波の出力はなく、何も送信されません。** できるのは ETI ファイルと EDI ストリームです。受信機、送信機、実物の計算モジュールでは試していません（インストールはコンテナ内で確認しました）。画面はシミュレーターでのみ確認しています。
+**実際の音声を扱うソフトウェアです。電波の出力はなく、何も送信されません。** できるのは ETI ファイルと EDI ストリームです。Raspberry Pi CM5 上で 10 局を使って試しました。ETI ファイルは増え続けて 100 MB で最初から書き直され、ソフトウェア受信機で復号した 3 局には音がありました。DAB 受信機や送信機では試していません。画面からの編集はシミュレーターでのみ確認しています。
 
 これは 1 つだけの多重で、サーバーの 4 つの DAB 出力（**全出力** ページ、シミュレーション）とは別のものです。
 
@@ -21,10 +21,12 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 |---|---|---|
 | SYNWAVE-SERVER | 0.0.8 以降 | ユーザー管理と、Studio・画面からの命令 |
 | SYNWAVE-STUDIO | 0.0.7 以降 | ブラウザの編集画面 |
-| SYNWAVE-MUX | 0.0.6 以降 | 放送局サービス：ストリームを受けて符号化し多重化する |
+| SYNWAVE-MUX | 0.0.7 以降 | 放送局サービス：ストリームを受けて符号化し多重化する |
 | SYNWAVE-HMI（任意） | 0.0.6 以降 | タッチ画面の編集画面 |
+| SYNWAVE-TOOLS | 0.0.4 以降 | ストリーム検査とソフトウェア受信機（コマンド `synwave-tools`）。同じコマンドでインストールされます |
 
 - Debian trixie（arm64）を入れインターネットに接続した Raspberry Pi CM5 と、`git`、`python3`、`openssl`。
+- この 10 局の試験では、放送局サービスは CM5 の 4 コアのうち約 2 コアと 1.5 GB のメモリを使いました。局を増やせばさらに必要です。
 - 利用を許可されているストリームのアドレス（`http` または `https`）。
 
 ## 2. インストール
@@ -48,12 +50,13 @@ sudo rm /etc/synwave/first-admin-token
 
 ## 3. 容量
 
-多重の容量は 864 ユニット（CU）で、放送局サービスは最大 16 局です。DAB+、誤り保護 3-A（初期値）の場合：
+多重の容量は 864 ユニット（CU）で、放送局サービスは最大 32 局です。DAB+、誤り保護 3-A（初期値）の場合：
 
 | ビットレート（kbit/s） | 1 局あたりの CU | このレートで入る局数 |
 |---|---|---|
-| 48 | 36 | 16 |
-| 64 | 48 | 16 |
+| 32 | 24 | 32 |
+| 48 | 36 | 24 |
+| 64 | 48 | 18 |
 | 80 | 60 | 14 |
 | 96（初期値） | 72 | 12 |
 | 128 | 96 | 9 |
@@ -82,14 +85,34 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
-## 5. 結果を確認する
+## 5. 受信機なしで確認する
 
-多重化器は `/var/lib/synwave-stations/chain` に `out.eti` と `out.edi` を書き、ライブの ETI を `127.0.0.1:9101`、EDI を `127.0.0.1:9100`（この機器内のみ）で提供します。SYNWAVE-TOOLS のインスペクターで中身を読めます。
+1. **Studio または画面で：** 各局のレベル、ストリームの曲名、再生中のソースが表示され、アラームがないことを確認します。これは符号化器に入る音声の測定で、多重から出るものではありません。
+
+2. **ストリーム：** 多重化器は `/var/lib/synwave-stations/chain` に `out.eti` と `out.edi` を書き出し（どちらも 100 MB で最初から書き直し、読むには `sudo` が必要）、ライブの ETI を `127.0.0.1:9101`、EDI を `127.0.0.1:9100` で提供します（本体からのみ）。検査ツールはアンサンブル、サービス、サブチャンネル、エラーを一覧表示します：
 
 ```bash
 systemctl status synwave-stations
 sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
 ```
+
+3. **音：** ソフトウェア受信機は電波ではなく多重のストリームを受け取り、サービスを一覧表示して 1 つを復号します。EDI を 20 秒録り、サービスを一覧表示して 1 つを WAV ファイルに書き出します。`<name>` は `--list` に表示される名前（受信機に表示される名前、最大 16 文字）です。録音の先頭と末尾の切れ目が EDI エラーとして報告されることがあります。
+
+```bash
+sudo apt install netcat-openbsd      # once
+timeout 20 nc 127.0.0.1 9100 > ~/synwave.edi
+synwave-tools receiver ~/synwave.edi --list
+synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --meter
+```
+
+録音、またはライブの多重（Ctrl+C で停止）を本体の音声出力で聞くには：
+
+```bash
+aplay ~/synwave.wav
+nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+これで分かるのは、多重の形式が正しく音声を含むことです。変調器、送信機、受信エリア、実際の DAB 受信機の動作については何も分かりません。
 
 ## 6. HMI 画面で作る
 
@@ -137,6 +160,7 @@ openssl x509 -in /etc/synwave/tls/server.crt -noout -fingerprint -sha256
 | 追加や変更のボタンがない | 役割がエンジニアか管理者であること |
 | 画面で多重を見ることしかできない | engineer 役割のトークン、PIN サインインがオフ、技術者コードの設定 |
 | 多重が満杯、ユニット超過 | ビットレートを下げるか局を減らす |
+| アラーム `CERTIFICATE` | `https` アドレスの証明書が正しくありません。アドレスを直すか、信頼できる場合に限りその局だけ `tls_verify` を無効にします |
 
 ## 8. 使う前に
 

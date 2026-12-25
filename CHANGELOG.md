@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Guide "Create your multiplex" (eight languages): how to check the multiplex without a receiver, with the stream inspector and the software receiver, what was seen on a Raspberry Pi CM5 with ten stations and what it used, up to 32 stations, and the certificate alarm.
+- README sources of SYNWAVE-RF-ANALYZER (eight languages): the calibration of levels and frequency against a reference of the user, off as it comes.
+
 ## [0.0.6] - Guide to create your multiplex and manual brought up to date
 
 - CI: the CodeQL actions are updated to their current revision.

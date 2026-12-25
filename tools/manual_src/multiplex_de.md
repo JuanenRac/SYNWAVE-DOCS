@@ -2,7 +2,7 @@
 
 Diese Anleitung erstellt Schritt für Schritt einen DAB+-Multiplex aus Internetradiosendern, mit SYNWAVE-STUDIO (im Webbrowser) oder mit dem Bildschirm SYNWAVE-HMI.
 
-**Es ist Software mit echtem Ton. Es gibt keinen Funkausgang: es wird nichts gesendet.** Das Ergebnis sind eine ETI-Datei und ein EDI-Strom. Es wurde weder mit einem Empfänger noch mit einem Sender noch auf einem echten Rechenmodul erprobt (die Installation wurde in einem Container geprobt), und der Bildschirm nur in seinem Simulator.
+**Es ist Software mit echtem Ton. Es gibt keinen Funkausgang: es wird nichts gesendet.** Das Ergebnis sind eine ETI-Datei und ein EDI-Strom. Erprobt wurde es auf einem Raspberry Pi CM5 mit zehn Sendern: Die ETI-Datei wuchs und begann bei 100 MB von vorn, und drei mit dem Software-Empfänger decodierte Sender hatten Ton. Mit einem DAB-Empfänger oder einem Sender wurde es nicht erprobt, und das Bearbeiten am Bildschirm nur in seinem Simulator.
 
 Es ist ein einziger Multiplex, getrennt von den vier DAB-Ausgängen des Servers (Seite **Alle Ausgänge**), die simuliert sind.
 
@@ -12,10 +12,12 @@ Es ist ein einziger Multiplex, getrennt von den vier DAB-Ausgängen des Servers 
 |---|---|---|
 | SYNWAVE-SERVER | 0.0.8 oder neuer | Benutzer und die Befehle von Studio und Bildschirm |
 | SYNWAVE-STUDIO | 0.0.7 oder neuer | Der Editor im Browser |
-| SYNWAVE-MUX | 0.0.6 oder neuer | Der Senderdienst: holt die Streams, codiert und multiplext sie |
+| SYNWAVE-MUX | 0.0.7 oder neuer | Der Senderdienst: holt die Streams, codiert und multiplext sie |
 | SYNWAVE-HMI (optional) | 0.0.6 oder neuer | Der Editor auf einem Touchbildschirm |
+| SYNWAVE-TOOLS | 0.0.4 oder neuer | Der Stream-Inspektor und der Software-Empfänger (Befehl `synwave-tools`), vom selben Befehl installiert |
 
 - Ein Raspberry Pi CM5 mit Debian trixie (arm64) und Internetzugang, mit `git`, `python3` und `openssl`.
+- In diesem Versuch mit zehn Sendern belegte der Senderdienst etwa zwei der vier Kerne des CM5 und 1,5 GB Arbeitsspeicher. Mehr Sender brauchen mehr.
 - Die Adressen der Streams (`http` oder `https`), die du verwenden darfst.
 
 ## 2. Installieren
@@ -34,12 +36,13 @@ Der Senderdienst startet mit **zehn Beispielsendern nur für Labortests**. Ton u
 
 ## 3. Kapazität
 
-Ein Multiplex hat 864 Kapazitätseinheiten (CU), und der Senderdienst nimmt höchstens 16 Sender an. Mit DAB+ und Fehlerschutz 3-A (Werkseinstellung):
+Ein Multiplex hat 864 Kapazitätseinheiten (CU), und der Senderdienst nimmt höchstens 32 Sender an. Mit DAB+ und Fehlerschutz 3-A (Werkseinstellung):
 
 | Bitrate (kbit/s) | CU je Sender | Sender dieser Rate, die passen |
 |---|---|---|
-| 48 | 36 | 16 |
-| 64 | 48 | 16 |
+| 32 | 24 | 32 |
+| 48 | 36 | 24 |
+| 64 | 48 | 18 |
 | 80 | 60 | 14 |
 | 96 (Werkseinstellung) | 72 | 12 |
 | 128 | 96 | 9 |
@@ -65,11 +68,23 @@ Ein Stream aus deinem eigenen Netz wird abgelehnt, bis du ihn erlaubst:
 
 @@mux_private@@
 
-## 5. Ergebnis prüfen
+## 5. Ohne Empfänger prüfen
 
-Der Multiplexer schreibt `out.eti` und `out.edi` nach `/var/lib/synwave-stations/chain` und liefert live ETI auf `127.0.0.1:9101` und EDI auf `127.0.0.1:9100` (nur auf dieser Maschine). Der Inspektor von SYNWAVE-TOOLS liest den Inhalt:
+1. **In Studio oder am Bildschirm:** Jeder Sender zeigt seine Pegel, den Titel seines Streams und die laufende Quelle, ohne Alarm. Gemessen wird der Ton, der in den Codierer geht, nicht was aus dem Multiplex kommt.
+
+2. **Der Strom:** Der Multiplexer schreibt `out.eti` und `out.edi` nach `/var/lib/synwave-stations/chain` (jede Datei beginnt bei 100 MB von vorn; zum Lesen braucht es `sudo`) und liefert ETI live auf `127.0.0.1:9101` und EDI auf `127.0.0.1:9100` (nur vom Rechner selbst). Der Inspektor listet das Ensemble, seine Dienste, die Unterkanäle und die Fehler:
 
 @@mux_check@@
+
+3. **Der Ton:** Der Software-Empfänger nimmt den Multiplexstrom, kein Signal aus der Luft, listet seine Dienste und decodiert einen davon. Zeichne 20 Sekunden EDI auf, liste die Dienste und schreibe einen in eine WAV-Datei. `<name>` ist der Name, den `--list` zeigt (der Name im Empfänger, bis zu 16 Zeichen). Der Schnitt am Anfang und Ende der Aufnahme kann als EDI-Fehler gemeldet werden.
+
+@@mux_receive@@
+
+Um die Aufnahme oder den Multiplex live (Strg+C beendet) über den Tonausgang des Rechners zu hören:
+
+@@mux_listen@@
+
+Das zeigt, dass der Multiplex wohlgeformt ist und Ton trägt. Über den Modulator, einen Sender, die Versorgung oder das Verhalten eines echten DAB-Empfängers sagt es nichts.
 
 ## 6. Mit dem HMI-Bildschirm
 
@@ -109,6 +124,7 @@ Jeder Befehl verlangt eine Bestätigung und den Technikercode.
 | Keine Schaltfläche zum Hinzufügen oder Ändern | Die Rolle muss Ingenieur oder Administrator sein |
 | Der Bildschirm zeigt den Multiplex nur an | Token mit der Rolle engineer, PIN-Anmeldung aus, Technikercode gesetzt |
 | Multiplex voll oder zu viele Einheiten | Eine Bitrate senken oder einen Sender entfernen |
+| Alarm `CERTIFICATE` | Das Zertifikat der `https`-Adresse ist nicht gültig: Adresse berichtigen oder `tls_verify` nur für diesen Sender ausschalten, wenn du ihm vertraust |
 
 ## 8. Vor der Nutzung
 
