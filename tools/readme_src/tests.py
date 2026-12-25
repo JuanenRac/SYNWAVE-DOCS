@@ -8,7 +8,7 @@
 LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Test', 'ja': 'テスト', 'zh': '测试', 'pt': 'Testes'}
 
 TESTS = {
-    "SYNWAVE-ANDROID": (121, "`gradle test`"),
+    "SYNWAVE-ANDROID": (129, "`gradle test`"),
     "SYNWAVE-BROADCAST": (41, "`cargo test`"),
     "SYNWAVE-CONTROL": (26, "`ctest`"),
     "SYNWAVE-CORE": (250, "`unittest`"),
@@ -17,7 +17,7 @@ TESTS = {
     "SYNWAVE-FPGA": (27, "`iverilog`, `unittest`"),
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
-    "SYNWAVE-HMI": (31, "`ctest`"),
+    "SYNWAVE-HMI": (32, "`ctest`"),
     "SYNWAVE-INFRA": (58, "`unittest`"),
     "SYNWAVE-IOS": (64, "`swift test`"),
     "SYNWAVE-MEDIA": (14, "`ctest`"),
@@ -25,13 +25,13 @@ TESTS = {
     "SYNWAVE-OS": (98, "`unittest`"),
     "SYNWAVE-PA": (66, "`unittest`"),
     "SYNWAVE-POWER": (74, "`unittest`"),
-    "SYNWAVE-RF": (8, "`ctest`"),
-    "SYNWAVE-RF-ANALYZER": (182, "`ctest`, `unittest`"),
-    "SYNWAVE-SDK": (224, "`unittest`, `node --test`"),
-    "SYNWAVE-SERVER": (442, "`node --test`"),
-    "SYNWAVE-STUDIO": (464, "`vitest`"),
-    "SYNWAVE-TEST": (327, "`unittest`"),
-    "SYNWAVE-TOOLS": (138, "`unittest`"),
+    "SYNWAVE-RF": (10, "`ctest`"),
+    "SYNWAVE-RF-ANALYZER": (196, "`ctest`, `unittest`"),
+    "SYNWAVE-SDK": (180, "`unittest`, `node --test`"),
+    "SYNWAVE-SERVER": (450, "`node --test`"),
+    "SYNWAVE-STUDIO": (471, "`vitest`"),
+    "SYNWAVE-TEST": (261, "`unittest`"),
+    "SYNWAVE-TOOLS": (137, "`unittest`"),
     "SYNWAVE-UPDATER": (1117, "`pytest`"),
     "SYNWAVE-WATCH-ANDROID": (32, "`gradle test`"),
 }

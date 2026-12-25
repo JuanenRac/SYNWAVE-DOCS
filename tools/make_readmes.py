@@ -299,8 +299,10 @@ def architecture_md(entry: dict) -> str:
     # further English sections of this page only, kept apart from the words of the READMEs
     extra = ARCHITECTURE_EXTRA / f"{entry['name']}.md"
     sections += extra.read_text(encoding="utf-8") + "\n" if extra.is_file() else ""
-    return (f"# {entry['name']} architecture\n\n{words['what']['en']}\n\n{words['fit']['en']}\n\nFlow: {flow}.\n\n{sections}## Today\n\n{words['today']['en']}\n\n"
+    page = (f"# {entry['name']} architecture\n\n{words['what']['en']}\n\n{words['fit']['en']}\n\nFlow: {flow}.\n\n{sections}## Today\n\n{words['today']['en']}\n\n"
             "![Architecture](../images/architecture.svg)\n")
+    # the words are shared with the README files, whose links start at the root; this page is already inside docs/
+    return page.replace("](docs/", "](")
 
 
 def assets() -> dict[Path, str]:
