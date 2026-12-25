@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources: captions of the new screenshots of SYNWAVE-STUDIO, SYNWAVE-HMI and SYNWAVE-ANDROID in eight languages.
+
 - Guide "Create your multiplex" (eight languages): sources and coding of each station, and the player of SYNWAVE-TOOLS in a web browser.
 - README sources of SYNWAVE-DOCS and SYNWAVE-TEST (eight languages): the comparison with the community programs, their pinned versions and the memory seen with ten stations.
 - README sources of SYNWAVE-FPGA, SYNWAVE-SERVER, SYNWAVE-TOOLS and SYNWAVE-RF-ANALYZER (eight languages): emission gate in simulation, discovery on the local network on from the factory, the player, the calibration through the server, and the test counts.
