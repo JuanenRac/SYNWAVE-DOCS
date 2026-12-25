@@ -1,5 +1,5 @@
 <!-- =============================================================================
-SYNWAVE - user and installation manual
+SYNWAVE - user documentation
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 GPL-3.0-or-later - see LICENSE
 Written by tools/make_manual.py - edit tools/manual_src, not this file.
@@ -9,7 +9,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 # Manual de utilização e instalação do SYNWAVE
 
-**Nada no SYNWAVE foi validado em hardware.** O servidor trabalha sobre um subsistema simulado, nada emite e nenhuma ação aqui descrita inicia uma emissão. Este manual descreve os ramos principais dos repositórios; algumas funções são posteriores à última versão publicada.
+**Nada do SYNWAVE foi validado em hardware.** O servidor trabalha sobre um subsistema simulado, nada emite e nenhuma ação descrita aqui inicia uma emissão. Este manual descreve as versões publicadas mais recentes. Para criar passo a passo um multiplex de rádios pela internet: [Crie o seu multiplex](CREATE_MULTIPLEX_por.md).
 
 ## 1. As partes
 
@@ -74,6 +74,14 @@ npm run dev
 
 O instalador foi ensaiado num contentor, **não numa máquina real**. A instalação nunca ativa a RF.
 
+Um único comando instala as versões publicadas mais recentes, incluindo o serviço de estações DAB+:
+
+```bash
+d=$(mktemp -d) && git clone -q --depth 1 https://github.com/JuanenRac/SYNWAVE-OS.git "$d" && sudo python3 "$d/tools/update_cm5.py" --lan --apply
+```
+
+À mão:
+
 **Passo 1.** Na máquina, com o seu utilizador:
 
 ```bash
@@ -123,21 +131,22 @@ Não existe nenhum utilizador nem palavra-passe de fábrica. Um administrador cr
 | viewer | sim | não | não | não | não | não | não |
 | operator | sim | sim | não | sim | não | sim | não |
 | engineer | sim | sim | sim | sim | não | sim | não |
-| service | sim | não | não | sim | sim | não | sim |
-| administrator | sim | não | não | sim | sim | não | sim |
+| service | sim | sim | não | sim | sim | não | sim |
+| administrator | sim | sim | não | sim | sim | não | sim |
+| auditor | não | não | não | não | não | não | não |
 
-As palavras-passe têm pelo menos 10 caracteres. Cada utilizador pode ativar a verificação em dois passos (um código de uma aplicação de autenticação) na área Segurança e recebe dez códigos de recuperação de utilização única, mostrados uma só vez. Guarde-os longe do telemóvel que tem a aplicação. Um administrador pode repor a verificação em dois passos de outro utilizador.
+A função `auditor` só lê a auditoria. As palavras-passe têm pelo menos 10 caracteres. Cada utilizador pode ativar a verificação em dois passos (um código de uma aplicação de autenticação) na área Segurança e recebe dez códigos de recuperação de utilização única, mostrados uma só vez. Guarde-os longe do telemóvel que tem a aplicação. Um administrador pode repor a verificação em dois passos de outro utilizador.
 
 ## 6. Utilizar o Studio
 
 - **Cabeçalho:** ligação, estado do emissor, condição de RF, utilizador, alarmes críticos e **Pedir silêncio de RF**.
 - **Painel:** estado do emissor, referência de tempo, saúde, alarmes ativos, telemetria.
-- **Perfis:** transação de configuração (criar, preparar a alteração, validar, preparar, aplicar). Só altera parâmetros e nunca arma. Os perfis propriamente ditos não estão implementados.
-- **Programação:** o que está em vigor, a grelha semanal e os eventos pontuais, anulação manual. Nunca inicia a emissão.
-- **RDS:** PI, PS, texto de rádio, avisos de trânsito e o texto de definições para o codificador. Ainda nada é enviado a um codificador.
-- **Alarmes:** reconhecer alarmes, limpar avarias retidas, ler eventos. Os alarmes fechados mostram quando terminaram e ainda podem ser reconhecidos. Os avisos do navegador para novos alarmes de erro e críticos são opcionais e só funcionam com a página aberta.
-- **Manutenção** (administrador): informação do servidor, registo, diagnóstico, cópia de segurança, reinício se ativado, atualização dos programas.
-- As restantes áreas estão ainda vazias. O tema e o idioma escolhem-se no cabeçalho.
+- **Todas as saídas:** até 8 estações FM e 4 multiplexes DAB ao mesmo tempo, cada um ligado ou desligado após confirmação. Tudo é simulado.
+- **Emissão:** o multiplex de rádios pela internet ([guia](CREATE_MULTIPLEX_por.md)) e o ficheiro de multiplex da cadeia DAB simulada.
+- **FM**, **DAB**, **Amplificador** e alimentação: as leituras, assinaladas quando são simuladas; o nível de saída conforme a hora (saída simulada).
+- **RF:** armar e emitir, apenas para um supervisor simulado e só se o servidor o ativar. **Analisador:** o que o analisador de RF recebeu, com níveis relativos.
+- **Programação**, **RDS**, **Definições**, nós, **Alarmes**, manutenção, **Segurança** e **Ajuda**. Ainda nada é enviado para um codificador RDS.
+- Os perfis não estão implementados; as áreas de validação, sincronismo e rede continuam vazias. O tema e o idioma escolhem-se no cabeçalho.
 
 **Pedir silêncio de RF** apenas silencia. A RF só é mostrada como silenciada quando chega a confirmação; qualquer outra resposta significa que pode não estar silenciada. As leituras que deixam de chegar aparecem como antigas ou desconhecidas, nunca como boas.
 
@@ -145,7 +154,7 @@ As palavras-passe têm pelo menos 10 caracteres. Cada utilizador pode ativar a v
 
 ## 7. Aplicação Android
 
-Não foi publicado nenhum pacote da aplicação. Compile uma versão de teste e instale-a com a depuração USB ativa:
+Descarregue `SYNWAVE-ANDROID-<version>.apk` e o seu `.sha256` das versões publicadas do SYNWAVE-ANDROID e instale-o, ou compile uma versão de ensaio e instale-a com a depuração USB ativada:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-ANDROID.git
@@ -158,9 +167,11 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 2. Com um certificado autoassinado, escreva a sua impressão digital SHA-256.
 3. Entre com utilizador e palavra-passe (e o código de utilização única), ou introduza um token, que apenas lê.
 
-Páginas: **Estado** (com o pedido de silêncio de RF), **Programação**, **Alarmes**, **Definições** e **Sistema** (atualizações e cópia de segurança para as funções autorizadas). Cada ordem pede confirmação e nenhuma é guardada para envio posterior. "Lembrar-me" está desligado por omissão. O `http://` sem cifra só é aceite para um endereço de rede privada. A aplicação pode, se ativado, avisar de novos alarmes de erro e críticos, apenas enquanto está aberta.
+Páginas: **Estado** (com o pedido de silêncio de RF), **Programação**, **Alarmes**, **Definições** e **Sistema** (atualizações e cópia de segurança para as funções autorizadas). Cada ordem pede confirmação e nenhuma é guardada para envio posterior. "Lembrar-me" está desligado por omissão. O `http://` sem cifra só é aceite para um endereço de rede privada. A aplicação pode, se ativado, avisar de novos alarmes de erro e críticos, apenas enquanto está aberta. Tem também **Todas as saídas** (8 FM e 4 DAB), o espetro, a página de estações DAB+, o histórico e a página para armar e emitir (simulado).
 
 ## 8. Aplicação para relógio
+
+Descarregue `SYNWAVE-WATCH-ANDROID-<version>.apk` das suas versões publicadas, ou compile-a:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID.git
@@ -169,19 +180,19 @@ cd SYNWAVE-WATCH-ANDROID
 adb install wear/build/outputs/apk/debug/wear-debug.apk
 ```
 
-O relógio entra com utilizador e palavra-passe, com um token, ou recebe a sessão do telemóvel: na aplicação do telemóvel, **Enviar esta sessão para o relógio**. O telemóvel tem de ter a impressão digital do certificado guardada, e as duas aplicações têm de estar assinadas com a mesma chave (duas compilações feitas no mesmo computador estão). Antes de entrar mostra a impressão digital: compare-a com a do servidor.
+O relógio entra com utilizador e palavra-passe, com um token, ou recebe a sessão do telemóvel: na aplicação do telemóvel, **Enviar esta sessão para o relógio**. O telemóvel tem de ter a impressão digital do certificado guardada, e as duas aplicações têm de estar assinadas com a mesma chave (as publicadas estão). Antes de entrar mostra a impressão digital: compare-a com a do servidor.
 
-Mostra o estado do emissor, o pedido de silêncio e os alarmes ativos, e pode reconhecer alarmes se a função o permitir. Não pode mexer na RF, na configuração nem nas avarias. Os avisos com a aplicação fechada são opcionais e verificam aproximadamente a cada 15 minutos. **Não é um alarme de segurança.**
+Mostra o estado do emissor, o pedido de silêncio e os alarmes ativos, pode reconhecer alarmes se a função o permitir e tem um botão **PARAR** que pede confirmação. Não pode armar, emitir nem tocar na configuração ou nas avarias. Os avisos com a aplicação fechada são opcionais e verificam mais ou menos de 15 em 15 minutos. **Não é um alarme de segurança.**
 
 ## 9. Ecrã de parede
 
-O firmware **não foi experimentado num ecrã**. Está compilado para o Guition JC1060P470C (ESP32-P4). Descarregue os ficheiros do fluxo "Firmware images" do SYNWAVE-HMI e grave a imagem completa (isto apaga o ecrã):
+O firmware **não foi experimentado num ecrã**. É compilado para a Guition JC1060P470C (ESP32-P4). Descarregue `synwave-hmi-<version>-esp32p4-complete.bin` das versões publicadas do SYNWAVE-HMI e grave-o (isto apaga o ecrã):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
 ```
 
-No ecrã escolha o idioma nas definições e, na página de rede, a origem dos dados: ligação USB (por omissão, só estado e silêncio) ou o servidor pela rede, com o endereço e o token de um `operator`. Por HTTPS só aceita certificados de uma autoridade pública; não aceita um certificado autoassinado do servidor. Defina o código de técnico na página de atualização durante a instalação.
+No ecrã escolha o idioma em **Definições** e, em **Rede**, a origem dos dados: ligação USB (por omissão, só estado e silêncio) ou o servidor de rede, com o seu endereço, o token de um `operator` (`engineer` para alterar definições técnicas e o multiplex) e o emparelhamento do certificado pela impressão digital. Defina o código de técnico na página **Atualizar** durante a instalação.
 
 ## 10. Atualizações
 
@@ -215,7 +226,7 @@ Na página de atualização: a partir do GitHub, ou "Receive a package" e envie 
 
 ### Android e relógio
 
-As aplicações não se atualizam sozinhas: compile e instale a versão nova sobre a antiga.
+As aplicações não se atualizam sozinhas: descarregue o APK novo e instale-o sobre o anterior.
 
 ### Código-fonte num computador de trabalho
 

@@ -63,7 +63,7 @@ Los generadores mantienen una única fuente para los ocho idiomas, los banners y
 
 ## 🔧 Qué hay hoy
 
-Los generadores de README, banners, figuras y ficheros comunes, el banner del ecosistema y el mapa de la familia, una vista de la arquitectura y pruebas de los generadores.
+Los generadores de README, banners, figuras y ficheros comunes, el banner del ecosistema y el mapa de la familia, una vista de la arquitectura y pruebas de los generadores. Escriben además el manual de usuario y la guía [Crea tu múltiplex](docs/manual/CREATE_MULTIPLEX_spa.md).
 
 ## 📊 Estado del proyecto
 

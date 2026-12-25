@@ -1,6 +1,6 @@
 # Manuel d'utilisation et d'installation de SYNWAVE
 
-**Rien dans SYNWAVE n'a été validé sur du matériel.** Le serveur fonctionne sur un sous-système simulé, rien n'émet et aucune action décrite ici ne lance une émission. Ce manuel décrit les branches principales des dépôts ; certaines fonctions sont plus récentes que la dernière version publiée.
+**Rien dans SYNWAVE n'a été validé sur du matériel.** Le serveur fonctionne sur un sous-système simulé, rien n'émet et aucune action décrite ici ne lance une émission. Ce manuel décrit les dernières versions publiées. Pour créer pas à pas un multiplex de radios par internet : [Créez votre multiplex]{guide}.
 
 ## 1. Les éléments
 
@@ -44,6 +44,12 @@ Dans un autre terminal, démarrez Studio et ouvrez `http://127.0.0.1:5179` :
 
 L'installateur a été répété dans un conteneur, **pas sur une machine réelle**. L'installation n'active jamais la RF.
 
+Une seule commande installe les dernières versions publiées, service des stations DAB+ compris :
+
+@@mux_install@@
+
+À la main :
+
 **Étape 1.** Sur la machine, avec votre utilisateur :
 
 @@os_fetch@@
@@ -73,21 +79,22 @@ Il n'existe aucun utilisateur ni mot de passe par défaut. Un administrateur cr�
 | viewer | oui | non | non | non | non | non | non |
 | operator | oui | oui | non | oui | non | oui | non |
 | engineer | oui | oui | oui | oui | non | oui | non |
-| service | oui | non | non | oui | oui | non | oui |
-| administrator | oui | non | non | oui | oui | non | oui |
+| service | oui | oui | non | oui | oui | non | oui |
+| administrator | oui | oui | non | oui | oui | non | oui |
+| auditor | non | non | non | non | non | non | non |
 
-Les mots de passe ont au moins 10 caractères. Chaque utilisateur peut activer la vérification en deux étapes (code d'une application d'authentification) dans la zone Sécurité et reçoit dix codes de récupération à usage unique, affichés une seule fois. Conservez-les à l'écart du téléphone portant l'application. Un administrateur peut réinitialiser la vérification d'un autre utilisateur.
+Le rôle `auditor` ne lit que l'audit. Les mots de passe ont au moins 10 caractères. Chaque utilisateur peut activer la vérification en deux étapes (code d'une application d'authentification) dans la zone Sécurité et reçoit dix codes de récupération à usage unique, affichés une seule fois. Conservez-les à l'écart du téléphone portant l'application. Un administrateur peut réinitialiser la vérification d'un autre utilisateur.
 
 ## 6. Utiliser Studio
 
 - **En-tête :** connexion, état de l'émetteur, condition RF, utilisateur, alarmes critiques et **Demander la coupure RF**.
 - **Tableau de bord :** état de l'émetteur, référence de temps, santé, alarmes actives, télémesure.
-- **Profils :** transaction de configuration (créer, préparer les réglages, valider, préparer, appliquer). Elle ne change que des paramètres et n'arme jamais. Les profils eux-mêmes ne sont pas implémentés.
-- **Programmation :** ce qui est en vigueur, la grille hebdomadaire et les événements ponctuels, la reprise manuelle. Elle ne lance jamais l'émission.
-- **RDS :** PI, PS, texte radio, annonces routières et texte de réglages pour l'encodeur. Rien n'est encore envoyé à un encodeur.
-- **Alarmes :** acquitter les alarmes, effacer les défauts verrouillés, lire les événements. Les alarmes closes indiquent quand elles se sont terminées et peuvent encore être acquittées. Les notifications du navigateur pour les nouvelles alarmes d'erreur et critiques sont facultatives et ne fonctionnent que page ouverte.
-- **Maintenance** (administrateur) : informations du serveur, journal, diagnostic, sauvegarde, redémarrage s'il est activé, mise à jour des programmes.
-- Les autres zones sont encore vides. Le thème et la langue se choisissent dans l'en-tête.
+- **Toutes les sorties :** jusqu'à 8 stations FM et 4 multiplex DAB à la fois, chacun activé ou coupé après confirmation. Tout est simulé.
+- **Diffusion :** le multiplex de radios par internet ([guide]{guide}) et le fichier de multiplex de la chaîne DAB simulée.
+- **FM**, **DAB**, **Amplificateur** et alimentation : les mesures, signalées quand elles sont simulées ; le niveau de sortie selon l'heure (sortie simulée).
+- **RF :** armement et mise à l'antenne, seulement vers un superviseur simulé et seulement si le serveur l'active. **Analyseur :** ce qu'a reçu l'analyseur RF, avec des niveaux relatifs.
+- **Programme**, **RDS**, **Réglages**, nœuds, **Alarmes**, maintenance, **Sécurité** et **Aide**. Rien n'est encore envoyé à un codeur RDS.
+- Les profils ne sont pas réalisés ; les zones de validation, de synchronisation et de réseau sont encore vides. Le thème et la langue se choisissent dans l'en-tête.
 
 **Demander la coupure RF** ne fait que couper. La RF n'est affichée coupée que lorsque la confirmation arrive ; toute autre réponse signifie qu'elle n'est peut-être pas coupée. Les mesures qui cessent d'arriver sont affichées comme anciennes ou inconnues, jamais comme bonnes.
 
@@ -95,7 +102,7 @@ Les mots de passe ont au moins 10 caractères. Chaque utilisateur peut activer l
 
 ## 7. Application Android
 
-Aucun paquet de l'application n'a été publié. Compilez une version d'essai et installez-la avec le débogage USB activé :
+Téléchargez `SYNWAVE-ANDROID-<version>.apk` et son `.sha256` dans les versions publiées de SYNWAVE-ANDROID et installez-le, ou compilez une version d'essai et installez-la avec le débogage USB activé :
 
 @@android_build@@
 
@@ -103,23 +110,25 @@ Aucun paquet de l'application n'a été publié. Compilez une version d'essai et
 2. Avec un certificat autosigné, saisissez son empreinte SHA-256.
 3. Connectez-vous avec un utilisateur et un mot de passe (et le code à usage unique), ou saisissez un jeton, qui ne permet que de lire.
 
-Pages : **État** (avec la demande de coupure RF), **Programme**, **Alarmes**, **Réglages** et **Système** (mises à jour et sauvegarde pour les rôles autorisés). Chaque ordre demande confirmation et aucun n'est gardé pour être envoyé plus tard. "Se souvenir de moi" est désactivé par défaut. Le `http://` non chiffré n'est accepté que vers une adresse de réseau privé. L'application peut, en option, signaler les nouvelles alarmes d'erreur et critiques, seulement tant qu'elle est ouverte.
+Pages : **État** (avec la demande de coupure RF), **Programme**, **Alarmes**, **Réglages** et **Système** (mises à jour et sauvegarde pour les rôles autorisés). Chaque ordre demande confirmation et aucun n'est gardé pour être envoyé plus tard. "Se souvenir de moi" est désactivé par défaut. Le `http://` non chiffré n'est accepté que vers une adresse de réseau privé. L'application peut, en option, signaler les nouvelles alarmes d'erreur et critiques, seulement tant qu'elle est ouverte. Elle a aussi **Toutes les sorties** (8 FM et 4 DAB), le spectre, la page des stations DAB+, l'historique et la page pour armer et émettre (simulé).
 
 ## 8. Application montre
 
+Téléchargez `SYNWAVE-WATCH-ANDROID-<version>.apk` dans ses versions publiées, ou compilez-la :
+
 @@watch_build@@
 
-La montre se connecte avec un utilisateur et un mot de passe, avec un jeton, ou reprend la session du téléphone : dans l'application du téléphone, **Envoyer cette session à la montre**. Le téléphone doit avoir enregistré l'empreinte du certificat, et les deux applications doivent être signées avec la même clé (deux compilations faites sur le même ordinateur le sont). Avant la connexion, elle affiche l'empreinte : comparez-la à celle du serveur.
+La montre se connecte avec un utilisateur et un mot de passe, avec un jeton, ou reprend la session du téléphone : dans l'application du téléphone, **Envoyer cette session à la montre**. Le téléphone doit avoir enregistré l'empreinte du certificat, et les deux applications doivent être signées avec la même clé (celles publiées le sont). Avant la connexion, elle affiche l'empreinte : comparez-la à celle du serveur.
 
-Elle montre l'état de l'émetteur, la demande de coupure et les alarmes actives, et peut acquitter des alarmes si le rôle le permet. Elle ne peut toucher ni à la RF, ni à la configuration, ni aux défauts. Les alertes application fermée sont facultatives et vérifient environ toutes les 15 minutes. **Ce n'est pas une alarme de sécurité.**
+Elle montre l'état de l'émetteur, la demande de coupure et les alarmes actives, peut acquitter des alarmes si le rôle le permet et a un bouton **ARRÊT** qui demande confirmation. Elle ne peut ni armer, ni émettre, ni toucher à la configuration ou aux défauts. Les alertes application fermée sont facultatives et vérifient environ toutes les 15 minutes. **Ce n'est pas une alarme de sécurité.**
 
 ## 9. Écran mural
 
-Le micrologiciel **n'a été essayé sur aucun écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez les fichiers du workflow "Firmware images" de SYNWAVE-HMI et écrivez l'image complète (cela efface l'écran) :
+Le micrologiciel **n'a été essayé sur aucun écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez `synwave-hmi-<version>-esp32p4-complete.bin` dans les versions publiées de SYNWAVE-HMI et écrivez-le (cela efface l'écran) :
 
 @@hmi_flash@@
 
-Sur l'écran, choisissez la langue dans les réglages et, sur la page réseau, la source des données : liaison USB (par défaut, état et coupure seulement) ou serveur par le réseau, avec son adresse et le jeton d'un `operator`. En HTTPS, seuls les certificats d'une autorité publique sont acceptés, pas un certificat autosigné du serveur. Définissez le code technicien sur la page de mise à jour lors de l'installation.
+Sur l'écran, choisissez la langue dans **Réglages** et, dans **Réseau**, la source des données : liaison USB (par défaut, état et coupure seulement) ou serveur réseau, avec son adresse, le jeton d'un `operator` (`engineer` pour changer les réglages techniques et le multiplex) et l'association de son certificat par empreinte. Définissez le code technicien sur la page **Mise à jour** lors de l'installation.
 
 ## 10. Mises à jour
 
@@ -145,7 +154,7 @@ Sur la page de mise à jour : depuis GitHub, ou "Receive a package" puis envoi a
 
 ### Android et montre
 
-Les applications ne se mettent pas à jour seules : compilez et installez la nouvelle version par-dessus l'ancienne.
+Les applications ne se mettent pas à jour seules : téléchargez le nouvel APK et installez-le par-dessus l'ancien.
 
 ### Sources sur un ordinateur de travail
 

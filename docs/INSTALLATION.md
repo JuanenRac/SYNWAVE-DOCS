@@ -12,6 +12,6 @@ Everything here runs on a computer with simulated data. Nothing transmits and no
 | Scripts and integrations | Python or TypeScript client | SYNWAVE-SDK |
 | Work computer with the sources | clone, update and launch | SYNWAVE-UPDATER |
 
-The step by step manual for users, in eight languages, is [manual/USER_MANUAL.md](manual/USER_MANUAL.md).
+The step by step manual for users, in eight languages, is [manual/USER_MANUAL.md](manual/USER_MANUAL.md). To make a DAB+ multiplex of internet radio stations: [manual/CREATE_MULTIPLEX.md](manual/CREATE_MULTIPLEX.md).
 
 The releases of SYNWAVE-SERVER and SYNWAVE-STUDIO carry a package, its `.sha256` and its `.sig`. The installer and the updates check the signature with a public key set on the machine. That key is published, with the steps to check a download, in SYNWAVE-SERVER [`docs/VERIFYING_DOWNLOADS.md`](https://github.com/JuanenRac/SYNWAVE-SERVER/blob/main/docs/VERIFYING_DOWNLOADS.md).

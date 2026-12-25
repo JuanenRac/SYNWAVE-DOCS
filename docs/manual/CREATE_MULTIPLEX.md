@@ -1,0 +1,145 @@
+<!-- =============================================================================
+SYNWAVE - user documentation
+Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+GPL-3.0-or-later - see LICENSE
+Written by tools/make_manual.py - edit tools/manual_src, not this file.
+============================================================================= -->
+
+**English** | [Español](CREATE_MULTIPLEX_spa.md) | [Deutsch](CREATE_MULTIPLEX_deu.md) | [Français](CREATE_MULTIPLEX_fra.md) | [Italiano](CREATE_MULTIPLEX_ita.md) | [日本語](CREATE_MULTIPLEX_jpn.md) | [简体中文](CREATE_MULTIPLEX_zho.md) | [Português](CREATE_MULTIPLEX_por.md)
+
+# Create your multiplex
+
+This guide makes a DAB+ multiplex of internet radio stations with SYNWAVE, step by step, from SYNWAVE-STUDIO (a web browser) or from the SYNWAVE-HMI screen.
+
+**It is software with real audio. There is no radio output: nothing is transmitted.** The result is an ETI file and an EDI stream. It has not been tried with a receiver, with a transmitter or on a real compute module (the installation was rehearsed in a container), and the screen has only been tried in its simulator.
+
+This is one multiplex, apart from the four DAB outputs of the server (**All outputs** page), which are simulated.
+
+## 1. What you need
+
+| Part | Version | What it does |
+|---|---|---|
+| SYNWAVE-SERVER | 0.0.8 or newer | Users and the orders of Studio and the screen |
+| SYNWAVE-STUDIO | 0.0.7 or newer | The editor in the browser |
+| SYNWAVE-MUX | 0.0.6 or newer | The station service: takes the streams, encodes and multiplexes them |
+| SYNWAVE-HMI (optional) | 0.0.6 or newer | The editor on a touch screen |
+
+- A Raspberry Pi CM5 with Debian trixie (arm64) and Internet access, plus `git`, `python3` and `openssl`.
+- The addresses of the streams (`http` or `https`) that you are allowed to use.
+
+## 2. Install
+
+On the machine, one command installs the latest published releases, with the server, Studio and the station service:
+
+```bash
+d=$(mktemp -d) && git clone -q --depth 1 https://github.com/JuanenRac/SYNWAVE-OS.git "$d" && sudo python3 "$d/tools/update_cm5.py" --lan --apply
+```
+
+It ends with `CHECK=PASS` or `CHECK=FAIL`. Then read the token of the first administrator, open `https://<host>:8471`, sign in with it, create your user with the **Engineer** role in **Security**, and delete the token file:
+
+```bash
+sudo cat /etc/synwave/first-admin-token
+sudo rm /etc/synwave/first-admin-token
+```
+
+The certificate is self-signed, so the browser warns until you trust it. `--lan` opens Studio to your network; never open it to the Internet.
+
+The station service starts with **ten example stations for laboratory tests only**. Their audio and logos belong to their broadcasters: do not pass them on and do not transmit them.
+
+## 3. Capacity
+
+A multiplex has 864 capacity units (CU) and the station service takes at most 16 stations. With DAB+ and protection 3-A (as shipped):
+
+| Bit rate (kbit/s) | CU per station | Stations of this rate that fit |
+|---|---|---|
+| 48 | 36 | 16 |
+| 64 | 48 | 16 |
+| 80 | 60 | 14 |
+| 96 (as shipped) | 72 | 12 |
+| 128 | 96 | 9 |
+
+A multiplex that does not fit is refused.
+
+## 4. With Studio
+
+Open **Broadcast** and, if the two tabs are shown, **Live stations**. You need the Engineer or Administrator role. Changes are applied at once.
+
+1. **Start empty:** press **New multiplex**, then **Start empty**, and confirm. To keep the examples first, write a name and press **Save as**.
+2. **Name it:** **Edit multiplex name**: name (up to 16 characters, no accents), short name (8), identifier EId (4 hexadecimal digits) and country code ECC (2). `E5F0` and `E2`, the values that come with it, are laboratory identifiers of Spain; a real multiplex uses the ones it has been given.
+3. **Try a stream:** **Test a stream before adding it** shows its level before it enters the multiplex.
+4. **Add it:** **+ Add station**. Only the name and the stream address are needed; label, short label and service identifier are made from the name. You can also set a backup address, a fallback file, the text shown when the stream sends no title, programme type, language, DAB+ or DAB (MPEG Layer II), channel mode, bit rate, protection and logo. Press **Save**. Repeat for each station.
+5. **Check it:** every card shows its level meters, the stream title, the source on air and its alarms. **Listen here** plays it in the browser.
+6. **Order and adjust:** the arrows change the order; **Sub-channels** shows what each service takes.
+7. **Keep it:** open **Saved multiplexes**, write a name and press **Save as**. A saved multiplex is a copy: it changes only when you save it again.
+8. **Outputs:** **ETI and EDI outputs** shows where they go and adds further EDI destinations over UDP or TCP (off until you add them). **Stop output** and **Start output** stop and start the multiplexer.
+
+Changes to names, order or bit rate restart the multiplexer and cut the output for a few seconds; Studio asks first. Every function of the editor can be switched off in **Functions**.
+
+A stream of your own network is refused until you allow it:
+
+```bash
+sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
+sudo systemctl restart synwave-stations
+```
+
+## 5. Check the result
+
+The multiplexer writes `out.eti` and `out.edi` in `/var/lib/synwave-stations/chain` and serves live ETI on `127.0.0.1:9101` and EDI on `127.0.0.1:9100` (this machine only). The inspector of SYNWAVE-TOOLS reads what is inside:
+
+```bash
+systemctl status synwave-stations
+sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
+```
+
+## 6. With the HMI screen
+
+The screen can do the same, except uploading a logo, setting a fallback file and listening. Nothing of it has been tried on a real display.
+
+**Before:**
+
+- Write the firmware of the latest release (file `synwave-hmi-<version>-esp32p4-complete.bin`); this erases the display:
+
+```bash
+python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
+```
+
+- The screen needs a token with the **engineer** role, and PIN sign-in must be off on the server (as shipped): a PIN session can only watch the multiplex. Make the token and add it to the list `tokens`:
+
+```bash
+python3 -c 'import secrets,hashlib; t=secrets.token_urlsafe(32); print(t, hashlib.sha256(t.encode()).hexdigest())'
+sudoedit /etc/synwave/security.json      # "tokens": {"actor": "screen", "role": "engineer", "token_sha256": "<SHA-256>"}
+sudo systemctl restart synwave-server
+```
+
+**On the screen:**
+
+1. **Update:** **Set technician code**.
+2. **Network:** choose the data source **Network server**, write the server address `https://<host>:8471` and the access token, and press **Save**.
+3. Press **Pair: read the certificate**, compare the fingerprint with the one of the machine and press **It matches: trust it**. To see it on the machine:
+
+```bash
+openssl x509 -in /etc/synwave/tls/server.crt -noout -fingerprint -sha256
+```
+
+4. **Stations**, tab **DAB+ streaming**.
+5. **Saved** → **Start empty**. **Name** renames the multiplex.
+6. **Add station:** name and address; **Check the stream**; then **Save**. Coding, bit rate, protection, language, labels and backup address are in the same window.
+7. The arrows change the order; **Saved** keeps the whole multiplex; **Stop output** and **Start output**.
+
+Every order asks for confirmation and for the technician code.
+
+## 7. If something fails
+
+| Symptom | What to check |
+|---|---|
+| Studio shows no streaming stations | The service `synwave-stations` must be running (`journalctl -u synwave-stations`) |
+| A station is silent | Its address, the backup address and the alarm on its card; a local address needs `private_networks` |
+| No button to add or change | The role must be Engineer or Administrator |
+| The screen only shows the multiplex | Token with the engineer role, PIN sign-in off, technician code set |
+| "Multiplex full" or too many units | Lower a bit rate or remove a station |
+
+## 8. Before using it
+
+- Use only streams you have permission to retransmit.
+- Operating a transmitter requires a licence, and real identifiers are assigned by your authority.
+- Nothing here has been validated on SYNWAVE hardware.

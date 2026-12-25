@@ -1,5 +1,5 @@
 <!-- =============================================================================
-SYNWAVE - user and installation manual
+SYNWAVE - user documentation
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 GPL-3.0-or-later - see LICENSE
 Written by tools/make_manual.py - edit tools/manual_src, not this file.
@@ -9,7 +9,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 # SYNWAVE Benutzer- und Installationshandbuch
 
-**Nichts von SYNWAVE ist auf Hardware validiert.** Der Server arbeitet mit einem simulierten Teilsystem, nichts sendet, und keine hier beschriebene Aktion startet eine Aussendung. Dieses Handbuch beschreibt die Hauptzweige der Repositorys; einige Funktionen sind neuer als die letzte veröffentlichte Version.
+**Nichts von SYNWAVE ist auf Hardware validiert.** Der Server arbeitet mit einem simulierten Teilsystem, nichts sendet, und keine hier beschriebene Aktion startet eine Aussendung. Dieses Handbuch beschreibt die neuesten veröffentlichten Versionen. Schritt für Schritt zu einem Multiplex aus Internetradios: [Erstelle deinen Multiplex](CREATE_MULTIPLEX_deu.md).
 
 ## 1. Die Teile
 
@@ -74,6 +74,14 @@ npm run dev
 
 Das Installationsprogramm wurde in einem Container erprobt, **nicht auf einem echten Gerät**. Eine Installation gibt niemals HF frei.
 
+Ein Befehl installiert die neuesten veröffentlichten Versionen samt DAB+-Senderdienst:
+
+```bash
+d=$(mktemp -d) && git clone -q --depth 1 https://github.com/JuanenRac/SYNWAVE-OS.git "$d" && sudo python3 "$d/tools/update_cm5.py" --lan --apply
+```
+
+Von Hand:
+
 **Schritt 1.** Auf dem Gerät, als dein Benutzer:
 
 ```bash
@@ -123,21 +131,22 @@ Es gibt keinen vorgegebenen Benutzer und kein vorgegebenes Passwort. Ein Adminis
 | viewer | ja | nein | nein | nein | nein | nein | nein |
 | operator | ja | ja | nein | ja | nein | ja | nein |
 | engineer | ja | ja | ja | ja | nein | ja | nein |
-| service | ja | nein | nein | ja | ja | nein | ja |
-| administrator | ja | nein | nein | ja | ja | nein | ja |
+| service | ja | ja | nein | ja | ja | nein | ja |
+| administrator | ja | ja | nein | ja | ja | nein | ja |
+| auditor | nein | nein | nein | nein | nein | nein | nein |
 
-Passwörter haben mindestens 10 Zeichen. Jeder Benutzer kann im Bereich Sicherheit die Zwei-Schritt-Überprüfung (Code einer Authenticator-App) einschalten und erhält zehn einmal verwendbare Wiederherstellungscodes, die nur einmal angezeigt werden. Bewahre sie getrennt vom Telefon mit der App auf. Ein Administrator kann die Zwei-Schritt-Überprüfung eines anderen Benutzers zurücksetzen.
+Die Rolle `auditor` liest nur das Audit. Passwörter haben mindestens 10 Zeichen. Jeder Benutzer kann im Bereich Sicherheit die Zwei-Schritt-Überprüfung (Code einer Authenticator-App) einschalten und erhält zehn einmal verwendbare Wiederherstellungscodes, die nur einmal angezeigt werden. Bewahre sie getrennt vom Telefon mit der App auf. Ein Administrator kann die Zwei-Schritt-Überprüfung eines anderen Benutzers zurücksetzen.
 
 ## 6. Studio verwenden
 
 - **Kopfzeile:** Verbindung, Senderzustand, HF-Zustand, Benutzer, kritische Alarme und **HF-Stummschaltung anfordern**.
 - **Übersicht:** Senderstatus, Zeitreferenz, Zustand der Teilsysteme, aktive Alarme, Telemetrie.
-- **Profile:** Konfigurationstransaktion (anlegen, vormerken, prüfen, vorbereiten, übernehmen). Sie ändert nur Parameter und schaltet nie scharf. Profile selbst sind nicht umgesetzt.
-- **Programmplan:** was gilt, Wochenraster und Einzelereignisse, manuelle Übersteuerung. Startet nie das Senden.
-- **RDS:** PI, PS, Radiotext, Verkehrsdurchsagen und der Einstellungstext für den Encoder. Noch wird nichts an einen Encoder gesendet.
-- **Alarme:** Alarme quittieren, gespeicherte Fehler löschen, Ereignisse lesen. Geschlossene Alarme zeigen, wann sie endeten, und können noch quittiert werden. Browser-Hinweise bei neuen Fehler- und kritischen Alarmen sind optional und nur bei geöffneter Seite aktiv.
-- **Wartung** (Administrator): Serverinformationen, Protokoll, Diagnose, Sicherung, Neustart falls aktiviert, Programm-Aktualisierungen.
-- Die übrigen Bereiche sind noch leer. Design und Sprache wählt man in der Kopfzeile.
+- **Alle Ausgänge:** bis zu 8 UKW-Sender und 4 DAB-Multiplexe gleichzeitig, jeder nach Bestätigung ein- oder ausschaltbar. Alles ist simuliert.
+- **Ausstrahlung:** der Multiplex aus Internetradios ([Anleitung](CREATE_MULTIPLEX_deu.md)) und die Multiplexdatei der simulierten DAB-Kette.
+- **UKW**, **DAB**, **Endstufe** und Stromversorgung: Messwerte, als simuliert gekennzeichnet; Ausgangspegel nach Tageszeit (simulierter Ausgang).
+- **HF:** Scharfschalten und Senden, nur an einen simulierten Supervisor und nur, wenn der Server es einschaltet. **Analysator:** was der HF-Analysator empfangen hat, mit relativen Pegeln.
+- **Programm**, **RDS**, **Einstellungen**, Knoten, **Alarme**, Wartung, **Sicherheit** und **Hilfe**. An einen RDS-Codierer wird noch nichts gesendet.
+- Profile sind nicht umgesetzt; die Bereiche für Validierung, Synchronisation und Netz sind noch leer. Design und Sprache wählt man in der Kopfzeile.
 
 **HF-Stummschaltung anfordern** schaltet nur stumm. Die HF gilt erst als stumm, wenn die Bestätigung eingetroffen ist; jede andere Antwort bedeutet, dass die HF möglicherweise nicht stumm ist. Ausbleibende Messwerte erscheinen als veraltet oder unbekannt, nie als gut.
 
@@ -145,7 +154,7 @@ Passwörter haben mindestens 10 Zeichen. Jeder Benutzer kann im Bereich Sicherhe
 
 ## 7. Android-App
 
-Es wurde noch kein App-Paket veröffentlicht. Baue eine Testversion und installiere sie mit eingeschaltetem USB-Debugging:
+Lade `SYNWAVE-ANDROID-<version>.apk` und die `.sha256` aus den Veröffentlichungen von SYNWAVE-ANDROID und installiere sie, oder baue eine Testversion und installiere sie mit eingeschaltetem USB-Debugging:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-ANDROID.git
@@ -158,9 +167,11 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 2. Bei selbstsigniertem Zertifikat gib dessen SHA-256-Fingerabdruck ein.
 3. Melde dich mit Benutzer und Passwort (und Einmalcode) an, oder gib ein Token ein, das nur liest.
 
-Seiten: **Status** (mit Anforderung der HF-Stummschaltung), **Programm**, **Alarme**, **Einstellungen** und **System** (Aktualisierungen und Sicherung für berechtigte Rollen). Jeder Befehl wird bestätigt, keiner wird für später aufbewahrt. "Angemeldet bleiben" ist standardmäßig aus. Unverschlüsseltes `http://` wird nur zu einer privaten Netzadresse akzeptiert. Die App kann auf Wunsch neue Fehler- und kritische Alarme melden, nur solange sie geöffnet ist.
+Seiten: **Status** (mit Anforderung der HF-Stummschaltung), **Programm**, **Alarme**, **Einstellungen** und **System** (Aktualisierungen und Sicherung für berechtigte Rollen). Jeder Befehl wird bestätigt, keiner wird für später aufbewahrt. "Angemeldet bleiben" ist standardmäßig aus. Unverschlüsseltes `http://` wird nur zu einer privaten Netzadresse akzeptiert. Die App kann auf Wunsch neue Fehler- und kritische Alarme melden, nur solange sie geöffnet ist. Außerdem gibt es **Alle Ausgänge** (8 UKW und 4 DAB), das Spektrum, die Seite der DAB+-Sender, den Verlauf und die Seite zum Scharfschalten und Senden (simuliert).
 
 ## 8. Uhren-App
+
+Lade `SYNWAVE-WATCH-ANDROID-<version>.apk` aus den Veröffentlichungen, oder baue sie:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID.git
@@ -169,19 +180,19 @@ cd SYNWAVE-WATCH-ANDROID
 adb install wear/build/outputs/apk/debug/wear-debug.apk
 ```
 
-Die Uhr meldet sich mit Benutzer und Passwort oder mit einem Token an, oder sie übernimmt die Sitzung des Telefons: in der Telefon-App **Diese Sitzung an die Uhr senden**. Dafür muss auf dem Telefon der Fingerabdruck gespeichert sein, und beide Apps müssen mit demselben Schlüssel signiert sein (zwei auf demselben Rechner gebaute sind es). Vor der Anmeldung zeigt sie den Fingerabdruck: Vergleiche ihn mit dem des Servers.
+Die Uhr meldet sich mit Benutzer und Passwort oder mit einem Token an, oder sie übernimmt die Sitzung des Telefons: in der Telefon-App **Diese Sitzung an die Uhr senden**. Dafür muss auf dem Telefon der Fingerabdruck gespeichert sein, und beide Apps müssen mit demselben Schlüssel signiert sein (die veröffentlichten sind es). Vor der Anmeldung zeigt sie den Fingerabdruck: Vergleiche ihn mit dem des Servers.
 
-Sie zeigt Senderzustand, Stummschaltungsanforderung und aktive Alarme und kann Alarme quittieren, wenn die Rolle es erlaubt. HF, Konfiguration und Fehler kann sie nicht verändern. Hinweise bei geschlossener App sind optional und prüfen etwa alle 15 Minuten. **Kein Sicherheitsalarm.**
+Sie zeigt Senderzustand, Stummschaltungsanforderung und aktive Alarme, kann Alarme quittieren, wenn die Rolle es erlaubt, und hat eine Taste **STOPP** mit Rückfrage. Sie kann nicht scharfschalten, nicht senden und weder Konfiguration noch Fehler ändern. Hinweise bei geschlossener App sind optional und prüfen etwa alle 15 Minuten. **Kein Sicherheitsalarm.**
 
 ## 9. Wandbildschirm
 
-Die Firmware wurde **noch auf keinem Display erprobt**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade die Dateien des Workflows "Firmware images" von SYNWAVE-HMI herunter und schreibe das vollständige Abbild (dabei wird das Display gelöscht):
+Die Firmware wurde **noch auf keinem Display erprobt**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade `synwave-hmi-<version>-esp32p4-complete.bin` aus den Veröffentlichungen von SYNWAVE-HMI und schreibe sie (dabei wird das Display gelöscht):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
 ```
 
-Wähle am Display die Sprache in den Einstellungen und auf der Netzwerkseite die Datenquelle: USB-Verbindung (Standard, nur Zustand und Stummschaltung) oder Server über das Netz mit Adresse und Token eines `operator`. Bei HTTPS werden nur Zertifikate öffentlicher Stellen akzeptiert, kein selbstsigniertes Serverzertifikat. Lege bei der Installation auf der Aktualisierungsseite den Technikercode fest.
+Wähle am Display die Sprache unter **Einstellungen** und unter **Netzwerk** die Datenquelle: USB-Verbindung (Standard, nur Zustand und Stummschaltung) oder Netzwerkserver mit Adresse, dem Token eines `operator` (`engineer`, um technische Einstellungen und den Multiplex zu ändern) und der Kopplung seines Zertifikats per Fingerabdruck. Lege bei der Installation auf der Seite **Update** den Technikercode fest.
 
 ## 10. Aktualisierungen
 
@@ -215,7 +226,7 @@ Auf der Aktualisierungsseite: von GitHub, oder "Receive a package" und mit `tool
 
 ### Android und Uhr
 
-Die Apps aktualisieren sich nicht selbst: neue Version bauen und über die alte installieren.
+Die Apps aktualisieren sich nicht selbst: neue APK laden und über die alte installieren.
 
 ### Quellcode auf einem Arbeitsrechner
 

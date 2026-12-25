@@ -1,6 +1,6 @@
 # Manuale d'uso e installazione di SYNWAVE
 
-**Nulla di SYNWAVE è stato validato su hardware.** Il server lavora su un sottosistema simulato, nulla trasmette e nessuna azione descritta qui avvia una trasmissione. Questo manuale descrive i rami principali dei repository; alcune funzioni sono più recenti dell'ultima versione pubblicata.
+**Nulla di SYNWAVE è stato validato su hardware.** Il server lavora su un sottosistema simulato, nulla trasmette e nessuna azione descritta qui avvia una trasmissione. Questo manuale descrive le ultime versioni pubblicate. Per creare passo per passo un multiplex di radio via internet: [Crea il tuo multiplex]{guide}.
 
 ## 1. Le parti
 
@@ -44,6 +44,12 @@ In un altro terminale avvia Studio e apri `http://127.0.0.1:5179`:
 
 L'installatore è stato provato in un contenitore, **non su una macchina reale**. L'installazione non abilita mai la RF.
 
+Un solo comando installa le ultime versioni pubblicate, compreso il servizio delle stazioni DAB+:
+
+@@mux_install@@
+
+A mano:
+
 **Passo 1.** Sulla macchina, con il tuo utente:
 
 @@os_fetch@@
@@ -73,21 +79,22 @@ Non esistono utenti né password predefiniti. Un amministratore crea gli utenti 
 | viewer | sì | no | no | no | no | no | no |
 | operator | sì | sì | no | sì | no | sì | no |
 | engineer | sì | sì | sì | sì | no | sì | no |
-| service | sì | no | no | sì | sì | no | sì |
-| administrator | sì | no | no | sì | sì | no | sì |
+| service | sì | sì | no | sì | sì | no | sì |
+| administrator | sì | sì | no | sì | sì | no | sì |
+| auditor | no | no | no | no | no | no | no |
 
-Le password hanno almeno 10 caratteri. Ogni utente può attivare la verifica in due passaggi (codice di un'app di autenticazione) nell'area Sicurezza e riceve dieci codici di recupero monouso, mostrati una sola volta. Conservali lontano dal telefono con l'app. Un amministratore può azzerare la verifica di un altro utente.
+Il ruolo `auditor` legge soltanto l'audit. Le password hanno almeno 10 caratteri. Ogni utente può attivare la verifica in due passaggi (codice di un'app di autenticazione) nell'area Sicurezza e riceve dieci codici di recupero monouso, mostrati una sola volta. Conservali lontano dal telefono con l'app. Un amministratore può azzerare la verifica di un altro utente.
 
 ## 6. Usare Studio
 
 - **Intestazione:** connessione, stato del trasmettitore, condizione RF, utente, allarmi critici e **Richiedi silenziamento RF**.
 - **Pannello:** stato del trasmettitore, riferimento di tempo, salute, allarmi attivi, telemetria.
-- **Profili:** transazione di configurazione (crea, predisponi, convalida, prepara, applica). Cambia solo parametri e non arma mai. I profili veri e propri non sono implementati.
-- **Palinsesto:** ciò che è in vigore, la griglia settimanale e gli eventi singoli, la forzatura manuale. Non avvia mai la trasmissione.
-- **RDS:** PI, PS, radiotesto, annunci sul traffico e testo delle impostazioni per il codificatore. Ancora non si invia nulla a un codificatore.
-- **Allarmi:** riconoscere allarmi, cancellare guasti memorizzati, leggere gli eventi. Gli allarmi chiusi mostrano quando sono terminati e si possono ancora riconoscere. Le notifiche del browser per nuovi allarmi di errore e critici sono facoltative e funzionano solo a pagina aperta.
-- **Manutenzione** (amministratore): informazioni del server, registro, diagnostica, copia di sicurezza, riavvio se abilitato, aggiornamento dei programmi.
-- Le altre aree sono ancora vuote. Tema e lingua si scelgono nell'intestazione.
+- **Tutte le uscite:** fino a 8 stazioni FM e 4 multiplex DAB insieme, ciascuno acceso o spento dopo conferma. Tutto è simulato.
+- **Trasmissione:** il multiplex delle radio via internet ([guida]{guide}) e il file del multiplex della catena DAB simulata.
+- **FM**, **DAB**, **Amplificatore** e alimentazione: le letture, segnalate quando sono simulate; il livello di uscita in base all'ora (uscita simulata).
+- **RF:** armare e andare in onda, solo verso un supervisore simulato e solo se il server lo attiva. **Analizzatore:** ciò che ha ricevuto l'analizzatore RF, con livelli relativi.
+- **Programmazione**, **RDS**, **Impostazioni**, nodi, **Allarmi**, manutenzione, **Sicurezza** e **Guida**. A un codificatore RDS non viene ancora inviato nulla.
+- I profili non sono realizzati; le aree di convalida, sincronizzazione e rete sono ancora vuote. Tema e lingua si scelgono nell'intestazione.
 
 **Richiedi silenziamento RF** silenzia soltanto. La RF risulta silenziata solo quando arriva la conferma; qualsiasi altra risposta significa che potrebbe non esserlo. Le letture che smettono di arrivare appaiono vecchie o sconosciute, mai buone.
 
@@ -95,7 +102,7 @@ Le password hanno almeno 10 caratteri. Ogni utente può attivare la verifica in 
 
 ## 7. App Android
 
-Non è stato pubblicato alcun pacchetto dell'app. Compila una versione di prova e installala con il debug USB attivo:
+Scarica `SYNWAVE-ANDROID-<version>.apk` e il suo `.sha256` dalle versioni pubblicate di SYNWAVE-ANDROID e installalo, oppure compila una versione di prova e installala con il debug USB attivo:
 
 @@android_build@@
 
@@ -103,23 +110,25 @@ Non è stato pubblicato alcun pacchetto dell'app. Compila una versione di prova 
 2. Con un certificato autofirmato, scrivi la sua impronta SHA-256.
 3. Entra con utente e password (e il codice monouso), oppure inserisci un token, che permette solo di leggere.
 
-Pagine: **Stato** (con la richiesta di silenziamento RF), **Programmazione**, **Allarmi**, **Impostazioni** e **Sistema** (aggiornamenti e copia per i ruoli autorizzati). Ogni ordine chiede conferma e nessuno viene conservato per inviarlo più tardi. "Ricordami" è disattivato di norma. Il semplice `http://` è accettato solo verso un indirizzo di rete privata e non è cifrato. L'app può, se attivato, segnalare nuovi allarmi di errore e critici, solo mentre è aperta.
+Pagine: **Stato** (con la richiesta di silenziamento RF), **Programmazione**, **Allarmi**, **Impostazioni** e **Sistema** (aggiornamenti e copia per i ruoli autorizzati). Ogni ordine chiede conferma e nessuno viene conservato per inviarlo più tardi. "Ricordami" è disattivato di norma. Il semplice `http://` è accettato solo verso un indirizzo di rete privata e non è cifrato. L'app può, se attivato, segnalare nuovi allarmi di errore e critici, solo mentre è aperta. Ha anche **Tutte le uscite** (8 FM e 4 DAB), lo spettro, la pagina delle stazioni DAB+, lo storico e la pagina per armare e trasmettere (simulato).
 
 ## 8. App per orologio
 
+Scarica `SYNWAVE-WATCH-ANDROID-<version>.apk` dalle sue versioni pubblicate, oppure compilala:
+
 @@watch_build@@
 
-L'orologio entra con utente e password, con un token, oppure prende la sessione del telefono: nell'app del telefono, **Invia questa sessione all'orologio**. Il telefono deve avere salvato l'impronta del certificato e le due app devono essere firmate con la stessa chiave (due compilazioni fatte sullo stesso computer lo sono). Prima dell'accesso mostra l'impronta: confrontala con quella del server.
+L'orologio entra con utente e password, con un token, oppure prende la sessione del telefono: nell'app del telefono, **Invia questa sessione all'orologio**. Il telefono deve avere salvato l'impronta del certificato e le due app devono essere firmate con la stessa chiave (quelle pubblicate lo sono). Prima dell'accesso mostra l'impronta: confrontala con quella del server.
 
-Mostra lo stato del trasmettitore, la richiesta di silenziamento e gli allarmi attivi, e può riconoscere allarmi se il ruolo lo consente. Non può toccare RF, configurazione o guasti. Gli avvisi ad app chiusa sono facoltativi e controllano circa ogni 15 minuti. **Non è un allarme di sicurezza.**
+Mostra lo stato del trasmettitore, la richiesta di silenziamento e gli allarmi attivi, può riconoscere allarmi se il ruolo lo permette e ha un pulsante **STOP** che chiede conferma. Non può armare, andare in onda né toccare configurazione o guasti. Gli avvisi ad app chiusa sono facoltativi e controllano circa ogni 15 minuti. **Non è un allarme di sicurezza.**
 
 ## 9. Schermo a parete
 
-Il firmware **non è stato provato su un display**. È compilato per il Guition JC1060P470C (ESP32-P4). Scarica i file del workflow "Firmware images" di SYNWAVE-HMI e scrivi l'immagine completa (cancella il display):
+Il firmware **non è stato provato su uno schermo**. È compilato per la Guition JC1060P470C (ESP32-P4). Scarica `synwave-hmi-<version>-esp32p4-complete.bin` dalle versioni pubblicate di SYNWAVE-HMI e scrivilo (questo cancella lo schermo):
 
 @@hmi_flash@@
 
-Sul display scegli la lingua nelle impostazioni e, nella pagina di rete, l'origine dei dati: collegamento USB (predefinito, solo stato e silenziamento) o server via rete, con indirizzo e token di un `operator`. In HTTPS accetta solo certificati di un'autorità pubblica, non un certificato autofirmato del server. Imposta il codice tecnico nella pagina di aggiornamento durante l'installazione.
+Sullo schermo scegli la lingua in **Impostazioni** e, in **Rete**, l'origine dei dati: collegamento USB (predefinito, solo stato e silenziamento) oppure il server di rete, con il suo indirizzo, il token di un `operator` (`engineer` per cambiare le impostazioni tecniche e il multiplex) e l'abbinamento del certificato tramite impronta. Imposta il codice tecnico nella pagina **Aggiorna** durante l'installazione.
 
 ## 10. Aggiornamenti
 
@@ -145,7 +154,7 @@ Nella pagina di aggiornamento: da GitHub, oppure "Receive a package" e invio con
 
 ### Android e orologio
 
-Le app non si aggiornano da sole: compila e installa la nuova versione sopra la vecchia.
+Le app non si aggiornano da sole: scarica il nuovo APK e installalo sopra il precedente.
 
 ### Sorgenti su un computer di lavoro
 
