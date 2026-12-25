@@ -11,7 +11,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 Ce guide crée pas à pas un multiplex DAB+ de stations de radio par internet, avec SYNWAVE-STUDIO (un navigateur web) ou avec l'écran SYNWAVE-HMI.
 
-**C'est un logiciel avec de l'audio réel. Il n'y a pas de sortie radio : rien n'est émis.** Le résultat est un fichier ETI et un flux EDI. Il n'a été essayé ni avec un récepteur, ni avec un émetteur, ni sur un module de calcul réel (l'installation a été répétée dans un conteneur), et l'écran seulement dans son simulateur.
+**C'est un logiciel avec de l'audio réel. Il n'y a pas de sortie radio : rien n'est émis.** Le résultat est un fichier ETI et un flux EDI. Il a été essayé sur un Raspberry Pi CM5 avec dix stations : le fichier ETI a grossi puis a recommencé à 100 MB, et trois stations décodées avec le récepteur logiciel avaient du son. Il n'a été essayé ni avec un récepteur DAB ni avec un émetteur, et l'édition depuis l'écran seulement dans son simulateur.
 
 Il s'agit d'un seul multiplex, distinct des quatre sorties DAB du serveur (page **Toutes les sorties**), qui sont simulées.
 
@@ -21,10 +21,12 @@ Il s'agit d'un seul multiplex, distinct des quatre sorties DAB du serveur (page 
 |---|---|---|
 | SYNWAVE-SERVER | 0.0.8 ou plus récente | Les utilisateurs et les ordres de Studio et de l'écran |
 | SYNWAVE-STUDIO | 0.0.7 ou plus récente | L'éditeur dans le navigateur |
-| SYNWAVE-MUX | 0.0.6 ou plus récente | Le service des stations : reçoit les flux, les code et les multiplexe |
+| SYNWAVE-MUX | 0.0.7 ou plus récente | Le service des stations : reçoit les flux, les code et les multiplexe |
 | SYNWAVE-HMI (facultatif) | 0.0.6 ou plus récente | L'éditeur sur un écran tactile |
+| SYNWAVE-TOOLS | 0.0.4 ou plus récente | L'inspecteur de flux et le récepteur logiciel (commande `synwave-tools`), installés par la même commande |
 
 - Un Raspberry Pi CM5 avec Debian trixie (arm64) et un accès à Internet, avec `git`, `python3` et `openssl`.
+- Lors de cet essai avec dix stations, le service des stations a utilisé environ deux des quatre cœurs du CM5 et 1,5 GB de mémoire. Plus de stations demandent davantage.
 - Les adresses des flux (`http` ou `https`) que vous avez le droit d'utiliser.
 
 ## 2. Installer
@@ -48,12 +50,13 @@ Le service des stations démarre avec **dix stations d'exemple réservées aux e
 
 ## 3. Capacité
 
-Un multiplex dispose de 864 unités de capacité (CU) et le service accepte au plus 16 stations. En DAB+ avec la protection 3-A (réglage d'origine) :
+Un multiplex dispose de 864 unités de capacité (CU) et le service accepte au plus 32 stations. En DAB+ avec la protection 3-A (réglage d'origine) :
 
 | Débit (kbit/s) | CU par station | Stations de ce débit qui tiennent |
 |---|---|---|
-| 48 | 36 | 16 |
-| 64 | 48 | 16 |
+| 32 | 24 | 32 |
+| 48 | 36 | 24 |
+| 64 | 48 | 18 |
 | 80 | 60 | 14 |
 | 96 (d'origine) | 72 | 12 |
 | 128 | 96 | 9 |
@@ -82,14 +85,42 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
-## 5. Vérifier le résultat
+**Sources et codage.** Chaque station prend un flux `http` ou `https` (MP3, AAC ou Ogg, une liste `.pls` ou `.m3u`, ou HLS), puis l'adresse de secours, puis le fichier de secours ; si rien ne sonne, il y a du silence et une alarme. Elle est codée en DAB+ (ou DAB, MPEG Layer II) avec ODR-AudioEnc et ODR-PadEnc, des programmes d'Opendigitalradio installés depuis l'archive Debian, ou avec une commande à vous (`encoder = custom` dans `/etc/synwave/stations.conf`). La sonie est égalisée vers -23 LUFS, avec un interrupteur par station. Le titre du flux sort comme texte dynamique et le logo comme diapositive.
 
-Le multiplexeur écrit `out.eti` et `out.edi` dans `/var/lib/synwave-stations/chain` et sert l'ETI en direct sur `127.0.0.1:9101` et l'EDI sur `127.0.0.1:9100` (cette machine seulement). L'inspecteur de SYNWAVE-TOOLS lit le contenu :
+## 5. Vérifier sans récepteur
+
+1. **Dans Studio ou sur l'écran :** chaque station affiche ses niveaux, le titre de son flux et la source en cours, sans alarme. Cela mesure l'audio qui entre dans le codeur, pas ce qui sort du multiplex.
+
+2. **Le flux :** le multiplexeur écrit `out.eti` et `out.edi` dans `/var/lib/synwave-stations/chain` (chacun recommence à 100 MB ; leur lecture demande `sudo`) et sert l'ETI en direct sur `127.0.0.1:9101` et l'EDI sur `127.0.0.1:9100` (depuis la machine seulement). L'inspecteur liste l'ensemble, ses services, les sous-canaux et les erreurs :
 
 ```bash
 systemctl status synwave-stations
 sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
 ```
+
+3. **Le son :** le récepteur logiciel prend le flux du multiplex, pas un signal reçu par radio, liste ses services et en décode un. Enregistrez 20 secondes d'EDI, listez les services et écrivez-en un dans un fichier WAV. `<name>` est celui qu'affiche `--list` (le nom sur le récepteur, 16 caractères au plus). La coupure au début et à la fin de l'enregistrement peut être signalée comme une erreur EDI.
+
+```bash
+sudo apt install netcat-openbsd      # once
+timeout 20 nc 127.0.0.1 9100 > ~/synwave.edi
+synwave-tools receiver ~/synwave.edi --list
+synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --meter
+```
+
+Pour écouter l'enregistrement, ou le multiplex en direct (Ctrl+C l'arrête), sur la sortie audio de la machine :
+
+```bash
+aplay ~/synwave.wav
+nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **Dans un navigateur web :** SYNWAVE-TOOLS 0.0.5 ou plus récent a aussi un lecteur, dans la même commande `synwave-tools`. Rien ne le lance tout seul. Il liste les services et en joue un, avec son texte, son image et son niveau ; ouvrez `http://127.0.0.1:8081/` sur la machine et arrêtez-le avec Ctrl+C. Il n'écoute que sur la machine : pour l'utiliser depuis un autre ordinateur, ajoutez `--web <adresse>:8081` avec `--password-file <fichier>` (le mot de passe n'est pas un chiffrement, donc seulement sur un réseau de confiance).
+
+```bash
+synwave-tools player tcp://127.0.0.1:9100
+```
+
+Cela montre que le multiplex est bien formé et porte du son. Cela ne dit rien du modulateur, d'un émetteur, de la couverture ni du comportement d'un vrai récepteur DAB.
 
 ## 6. Avec l'écran HMI
 
@@ -137,6 +168,7 @@ Chaque ordre demande une confirmation et le code technicien.
 | Aucun bouton pour ajouter ou modifier | Le rôle doit être Ingénieur ou Administrateur |
 | L'écran ne fait que montrer le multiplex | Jeton avec le rôle engineer, connexion PIN désactivée, code technicien défini |
 | Multiplex plein ou trop d'unités | Baissez un débit ou retirez une station |
+| Alarme `CERTIFICATE` | Le certificat de l'adresse `https` n'est pas valable : corrigez l'adresse, ou désactivez `tls_verify` pour cette seule station si vous lui faites confiance |
 
 ## 8. Avant de l'utiliser
 

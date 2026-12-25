@@ -61,6 +61,12 @@ SYNWAVE es un proyecto de transmisor y excitador digital FM (87-108 MHz) y DAB (
 
 Los generadores mantienen una única fuente para los ocho idiomas, los banners y las figuras. La documentación crece con el diseño y se regenera desde esas fuentes.
 
+### Junto a los programas de la comunidad
+
+La cadena DAB de SYNWAVE se ejecuta junto a ODR-DabMux, ODR-DabMod, etisnoop, dablin, welle.io, dab2eti y eti-cmdline sobre los mismos datos simulados, función por función: [COMMUNITY.md](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/docs/COMMUNITY.md). La medida se puede repetir porque las versiones están fijadas: los commits de SYNWAVE en [pins.json](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/pins.json), los de etisnoop y ODR-AudioEnc en [setup.sh](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/setup.sh), los de dab2eti y eti-cmdline en [build_others.sh](https://github.com/JuanenRac/SYNWAVE-RF-ANALYZER/blob/main/tests/chain/build_others.sh); el resto de programas de la comunidad son los paquetes de Ubuntu 24.04, listados al final de la página.
+
+La página mide tiempo de procesador, no memoria. La cifra de memoria es de otra prueba, en una Raspberry Pi CM5: con diez emisoras el servicio de emisoras usó cerca de 1,5 GB de memoria y dos de los cuatro núcleos.
+
 ## 🔧 Qué hay hoy
 
 Los generadores de README, banners, figuras y ficheros comunes, el banner del ecosistema y el mapa de la familia, una vista de la arquitectura y pruebas de los generadores. Escriben además el manual de usuario y la guía [Crea tu múltiplex](docs/manual/CREATE_MULTIPLEX_spa.md).

@@ -61,6 +61,12 @@ SYNWAVE est un projet d'émetteur-excitateur numérique FM (87-108 MHz) et DAB (
 
 Les générateurs gardent une seule source pour les huit langues, les bannières et les figures. La documentation évolue avec la conception et est régénérée à partir de ces sources.
 
+### Face aux programmes de la communauté
+
+La chaîne DAB de SYNWAVE est exécutée à côté d'ODR-DabMux, ODR-DabMod, etisnoop, dablin, welle.io, dab2eti et eti-cmdline sur les mêmes données simulées, fonction par fonction : [COMMUNITY.md](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/docs/COMMUNITY.md). L'exécution peut être répétée car les versions sont figées : les commits de SYNWAVE dans [pins.json](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/pins.json), ceux d'etisnoop et d'ODR-AudioEnc dans [setup.sh](https://github.com/JuanenRac/SYNWAVE-TEST/blob/main/tools/community/setup.sh), ceux de dab2eti et d'eti-cmdline dans [build_others.sh](https://github.com/JuanenRac/SYNWAVE-RF-ANALYZER/blob/main/tests/chain/build_others.sh) ; les autres programmes de la communauté sont les paquets d'Ubuntu 24.04, listés à la fin de la page.
+
+La page mesure le temps processeur, pas la mémoire. Le chiffre de mémoire vient d'un essai distinct sur un Raspberry Pi CM5 : avec dix stations, le service des stations a utilisé environ 1,5 GB de mémoire et deux des quatre cœurs.
+
 ## 🔧 Ce qui existe aujourd'hui
 
 Les générateurs de README, de bannières, de figures et de fichiers communs, la bannière de l'écosystème et la carte de la famille, un aperçu de l'architecture et des tests des générateurs. Ils écrivent aussi le manuel et le guide [Créez votre multiplex](docs/manual/CREATE_MULTIPLEX_fra.md).

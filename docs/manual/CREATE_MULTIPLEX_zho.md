@@ -11,7 +11,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 本指南一步步说明如何用 SYNWAVE-STUDIO（网页浏览器）或 SYNWAVE-HMI 屏幕，把网络电台组成一个 DAB+ 复用。
 
-**这是处理真实音频的软件。没有无线电输出，不会发射任何信号。** 结果是一个 ETI 文件和一路 EDI 流。尚未用接收机、发射机或真实计算模块验证（安装过程在容器中演练过），屏幕也只在其模拟器中试过。
+**这是处理真实音频的软件。没有无线电输出，不会发射任何信号。** 结果是一个 ETI 文件和一路 EDI 流。已在 Raspberry Pi CM5 上用十个电台试过：ETI 文件持续增长并在 100 MB 时从头写起，用软件接收机解码的三个电台有声音。尚未用 DAB 接收机或发射机验证，从屏幕编辑也只在模拟器中试过。
 
 这是单独的一个复用，与服务器的四路 DAB 输出（**全部输出** 页面，均为模拟）无关。
 
@@ -21,10 +21,12 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 |---|---|---|
 | SYNWAVE-SERVER | 0.0.8 或更新 | 用户以及来自 Studio 和屏幕的指令 |
 | SYNWAVE-STUDIO | 0.0.7 或更新 | 浏览器中的编辑器 |
-| SYNWAVE-MUX | 0.0.6 或更新 | 电台服务：接收网络流，编码并复用 |
+| SYNWAVE-MUX | 0.0.7 或更新 | 电台服务：接收网络流，编码并复用 |
 | SYNWAVE-HMI（可选） | 0.0.6 或更新 | 触摸屏上的编辑器 |
+| SYNWAVE-TOOLS | 0.0.4 或更新 | 码流检查器和软件接收机（命令 `synwave-tools`），由同一条命令安装 |
 
 - 一台装有 Debian trixie（arm64）并能上网的 Raspberry Pi CM5，以及 `git`、`python3` 和 `openssl`。
+- 在这次十个电台的测试中，电台服务约占用 CM5 四个内核中的两个和 1.5 GB 内存。电台越多占用越大。
 - 你有权使用的网络流地址（`http` 或 `https`）。
 
 ## 2. 安装
@@ -48,12 +50,13 @@ sudo rm /etc/synwave/first-admin-token
 
 ## 3. 容量
 
-一个复用有 864 个容量单元（CU），电台服务最多接受 16 个电台。DAB+ 且保护级别 3-A（出厂值）时：
+一个复用有 864 个容量单元（CU），电台服务最多接受 32 个电台。DAB+ 且保护级别 3-A（出厂值）时：
 
 | 比特率（kbit/s） | 每个电台的 CU | 该速率可容纳的电台数 |
 |---|---|---|
-| 48 | 36 | 16 |
-| 64 | 48 | 16 |
+| 32 | 24 | 32 |
+| 48 | 36 | 24 |
+| 64 | 48 | 18 |
 | 80 | 60 | 14 |
 | 96（出厂值） | 72 | 12 |
 | 128 | 96 | 9 |
@@ -82,14 +85,42 @@ sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
 sudo systemctl restart synwave-stations
 ```
 
-## 5. 检查结果
+**来源与编码。** 每个电台先取 `http` 或 `https` 网络流（MP3、AAC 或 Ogg，`.pls` 或 `.m3u` 播放列表，或 HLS），其次是备用地址，再次是备用文件；都没有声音时输出静音并告警。编码使用 Opendigitalradio 的程序 ODR-AudioEnc 和 ODR-PadEnc（从 Debian 软件源安装）生成 DAB+（或 DAB，MPEG Layer II），也可以使用自定义命令（`/etc/synwave/stations.conf` 中的 `encoder = custom`）。响度向 -23 LUFS 拉齐，每个电台可单独开关。网络流的标题作为动态标签发送，台标作为幻灯片发送。
 
-复用器在 `/var/lib/synwave-stations/chain` 写入 `out.eti` 和 `out.edi`，并在 `127.0.0.1:9101` 提供实时 ETI、在 `127.0.0.1:9100` 提供 EDI（仅限本机）。用 SYNWAVE-TOOLS 的检查器读取内容：
+## 5. 不用接收机进行检查
+
+1. **在 Studio 或屏幕上：** 每个电台都显示电平、网络流的标题和正在播放的来源，且没有告警。这测量的是进入编码器的音频，而不是复用输出的内容。
+
+2. **码流：** 复用器把 `out.eti` 和 `out.edi` 写入 `/var/lib/synwave-stations/chain`（每个文件到 100 MB 后从头写起；读取需要 `sudo`），并在 `127.0.0.1:9101` 提供实时 ETI、在 `127.0.0.1:9100` 提供 EDI（仅限本机）。检查器会列出 ensemble、各项业务、子信道和错误：
 
 ```bash
 systemctl status synwave-stations
 sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
 ```
+
+3. **声音：** 软件接收机接收的是复用码流，而不是无线信号，它列出业务并解码其中一个。录制 20 秒 EDI，列出业务，再把其中一个写成 WAV 文件。`<name>` 是 `--list` 显示的名称（接收机上的名称，最多 16 个字符）。录音开头和结尾的截断可能被报告为 EDI 错误。
+
+```bash
+sudo apt install netcat-openbsd      # once
+timeout 20 nc 127.0.0.1 9100 > ~/synwave.edi
+synwave-tools receiver ~/synwave.edi --list
+synwave-tools receiver ~/synwave.edi --service "<name>" --wav ~/synwave.wav --meter
+```
+
+在本机音频输出上收听录音或实时复用（按 Ctrl+C 停止）：
+
+```bash
+aplay ~/synwave.wav
+nc 127.0.0.1 9100 | synwave-tools receiver - --service "<name>" --pcm - | aplay -f S16_LE -r 48000 -c 2
+```
+
+4. **在网页浏览器中：** SYNWAVE-TOOLS 0.0.5 或更新版本还带有一个播放器，使用同一个 `synwave-tools` 命令。它不会自行启动。它列出业务并播放其中一个，显示文字、图片和电平；在本机打开 `http://127.0.0.1:8081/`，按 Ctrl+C 停止。它只在本机监听：要从另一台电脑使用，请加上 `--web <地址>:8081` 和 `--password-file <文件>`（密码并不是加密，只能在可信网络中使用）。
+
+```bash
+synwave-tools player tcp://127.0.0.1:9100
+```
+
+这只说明复用格式正确且带有声音，并不能说明调制器、发射机、覆盖范围或真实 DAB 接收机的表现。
 
 ## 6. 使用 HMI 屏幕
 
@@ -137,6 +168,7 @@ openssl x509 -in /etc/synwave/tls/server.crt -noout -fingerprint -sha256
 | 没有添加或修改按钮 | 角色须为工程师或管理员 |
 | 屏幕只能查看复用 | engineer 角色令牌、PIN 登录关闭、已设置技术员代码 |
 | 复用已满或单元超出 | 降低某个比特率或删除一个电台 |
+| 告警 `CERTIFICATE` | `https` 地址的证书无效：改正地址；只有在信任该电台时才单独为它关闭 `tls_verify` |
 
 ## 8. 使用之前
 
