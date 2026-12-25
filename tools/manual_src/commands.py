@@ -110,3 +110,23 @@ python3 SYNWAVE-OS/tools/manage_cm5.py uninstall
 sudo python3 SYNWAVE-OS/tools/manage_cm5.py uninstall --apply
 """),
 }
+
+# The blocks of the guide "create your multiplex".
+BLOCKS.update({
+    "mux_install": ("bash", r"""
+d=$(mktemp -d) && git clone -q --depth 1 https://github.com/JuanenRac/SYNWAVE-OS.git "$d" && sudo python3 "$d/tools/update_cm5.py" --lan --apply
+"""),
+    "mux_private": ("bash", r"""
+sudoedit /etc/synwave/stations.conf      # private_networks = 192.168.1.0/24
+sudo systemctl restart synwave-stations
+"""),
+    "mux_check": ("bash", r"""
+systemctl status synwave-stations
+sudo synwave-tools inspector /var/lib/synwave-stations/chain/out.eti
+"""),
+    "mux_screen_token": ("bash", r"""
+python3 -c 'import secrets,hashlib; t=secrets.token_urlsafe(32); print(t, hashlib.sha256(t.encode()).hexdigest())'
+sudoedit /etc/synwave/security.json      # "tokens": {"actor": "screen", "role": "engineer", "token_sha256": "<SHA-256>"}
+sudo systemctl restart synwave-server
+"""),
+})

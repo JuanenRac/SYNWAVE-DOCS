@@ -63,7 +63,7 @@ I generatori mantengono un'unica fonte per le otto lingue, i banner e le figure.
 
 ## 🔧 Cosa c'è oggi
 
-I generatori di README, banner, figure e file comuni, il banner dell'ecosistema e la mappa della famiglia, una panoramica dell'architettura e i test dei generatori.
+I generatori di README, banner, figure e file comuni, il banner dell'ecosistema e la mappa della famiglia, una panoramica dell'architettura e i test dei generatori. Scrivono inoltre il manuale e la guida [Crea il tuo multiplex](docs/manual/CREATE_MULTIPLEX_ita.md).
 
 ## 📊 Stato del progetto
 

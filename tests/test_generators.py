@@ -43,14 +43,16 @@ class GeneratorsTest(unittest.TestCase):
 
 
 class ManualTest(unittest.TestCase):
-    def test_the_eight_manuals_are_up_to_date_and_have_the_same_shape(self):
-        shapes = set()
-        for language, name in make_manual.FILE_NAME.items():
-            text = make_manual.manual(language)
-            self.assertEqual((make_manual.OUTPUT / name).read_text(encoding="utf-8"), text, name)
-            self.assertNotIn("@@", text)
-            shapes.add((text.count("\n## "), text.count("\n### "), text.count("\n|"), text.count("```")))
-        self.assertEqual(len(shapes), 1, shapes)
+    def test_the_eight_manuals_and_guides_are_up_to_date_and_have_the_same_shape(self):
+        for document, (names, _) in make_manual.DOCUMENTS.items():
+            shapes = set()
+            for language, name in names.items():
+                text = make_manual.manual(language, document)
+                self.assertEqual((make_manual.OUTPUT / name).read_text(encoding="utf-8"), text, name)
+                self.assertNotIn("@@", text)
+                self.assertNotIn("{guide}", text)
+                shapes.add((text.count("\n## "), text.count("\n### "), text.count("\n|"), text.count("```")))
+            self.assertEqual(len(shapes), 1, (document, shapes))
 
 
 class MakeReadmesRepoOptionTest(unittest.TestCase):

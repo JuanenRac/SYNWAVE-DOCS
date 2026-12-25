@@ -63,7 +63,7 @@ Les générateurs gardent une seule source pour les huit langues, les bannières
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Les générateurs de README, de bannières, de figures et de fichiers communs, la bannière de l'écosystème et la carte de la famille, un aperçu de l'architecture et des tests des générateurs.
+Les générateurs de README, de bannières, de figures et de fichiers communs, la bannière de l'écosystème et la carte de la famille, un aperçu de l'architecture et des tests des générateurs. Ils écrivent aussi le manuel et le guide [Créez votre multiplex](docs/manual/CREATE_MULTIPLEX_fra.md).
 
 ## 📊 État du projet
 

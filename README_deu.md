@@ -63,7 +63,7 @@ Die Generatoren halten eine Quelle für die acht Sprachen, die Banner und die Gr
 
 ## 🔧 Was heute vorhanden ist
 
-Die Generatoren für README, Banner, Grafiken und gemeinsame Dateien, das Banner des Ökosystems und die Familienübersicht, ein Architekturüberblick und Tests der Generatoren.
+Die Generatoren für README, Banner, Grafiken und gemeinsame Dateien, das Banner des Ökosystems und die Familienübersicht, ein Architekturüberblick und Tests der Generatoren. Außerdem schreiben sie das Benutzerhandbuch und die Anleitung [Erstelle deinen Multiplex](docs/manual/CREATE_MULTIPLEX_deu.md).
 
 ## 📊 Projektstatus
 

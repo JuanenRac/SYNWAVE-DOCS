@@ -8,6 +8,6 @@ Flow: Sources (tools/readme_src) -> Generators (README, banners) -> Every reposi
 
 ## Today
 
-The README, banner, figure and shared-file generators, the ecosystem banner and the family map, an architecture overview and tests of the generators.
+The README, banner, figure and shared-file generators, the ecosystem banner and the family map, an architecture overview and tests of the generators. They also write the user manual and the guide [Create your multiplex](manual/CREATE_MULTIPLEX.md).
 
 ![Architecture](../images/architecture.svg)

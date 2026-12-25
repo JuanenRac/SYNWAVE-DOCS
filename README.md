@@ -63,7 +63,7 @@ The generators keep one source for the eight languages, the banners and the figu
 
 ## 🔧 What is here today
 
-The README, banner, figure and shared-file generators, the ecosystem banner and the family map, an architecture overview and tests of the generators.
+The README, banner, figure and shared-file generators, the ecosystem banner and the family map, an architecture overview and tests of the generators. They also write the user manual and the guide [Create your multiplex](docs/manual/CREATE_MULTIPLEX.md).
 
 ## 📊 Project status
 

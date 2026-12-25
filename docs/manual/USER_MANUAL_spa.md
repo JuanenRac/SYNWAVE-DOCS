@@ -1,5 +1,5 @@
 <!-- =============================================================================
-SYNWAVE - user and installation manual
+SYNWAVE - user documentation
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 GPL-3.0-or-later - see LICENSE
 Written by tools/make_manual.py - edit tools/manual_src, not this file.
@@ -9,7 +9,7 @@ Written by tools/make_manual.py - edit tools/manual_src, not this file.
 
 # Manual de usuario e instalación de SYNWAVE
 
-**Nada de SYNWAVE se ha validado sobre hardware.** El servidor trabaja sobre un subsistema simulado, nada emite y ninguna acción descrita aquí inicia una emisión. Este manual describe las ramas principales de los repositorios; algunas funciones son posteriores a la última versión publicada.
+**Nada de SYNWAVE se ha validado sobre hardware.** El servidor trabaja sobre un subsistema simulado, nada emite y ninguna acción descrita aquí inicia una emisión. Este manual describe las últimas versiones publicadas. Para crear paso a paso un múltiplex de radios por internet: [Crea tu múltiplex](CREATE_MULTIPLEX_spa.md).
 
 ## 1. Las partes
 
@@ -74,6 +74,14 @@ npm run dev
 
 El instalador se ha ensayado en un contenedor, **no en una máquina real**. Instalar nunca habilita la RF.
 
+Una sola orden instala las últimas versiones publicadas, incluido el servicio de emisoras DAB+:
+
+```bash
+d=$(mktemp -d) && git clone -q --depth 1 https://github.com/JuanenRac/SYNWAVE-OS.git "$d" && sudo python3 "$d/tools/update_cm5.py" --lan --apply
+```
+
+A mano:
+
 **Paso 1.** En la máquina, con tu usuario:
 
 ```bash
@@ -123,21 +131,22 @@ No hay ningún usuario ni contraseña de fábrica. Un administrador crea los usu
 | viewer | sí | no | no | no | no | no | no |
 | operator | sí | sí | no | sí | no | sí | no |
 | engineer | sí | sí | sí | sí | no | sí | no |
-| service | sí | no | no | sí | sí | no | sí |
-| administrator | sí | no | no | sí | sí | no | sí |
+| service | sí | sí | no | sí | sí | no | sí |
+| administrator | sí | sí | no | sí | sí | no | sí |
+| auditor | no | no | no | no | no | no | no |
 
-Las contraseñas tienen al menos 10 caracteres. Cada usuario puede activar la verificación en dos pasos (un código de una aplicación autenticadora) en el área Seguridad y recibe diez códigos de recuperación de un solo uso, que se muestran una vez. Guárdalos lejos del teléfono que tiene el autenticador. Un administrador puede restablecer la verificación en dos pasos de otro usuario.
+El rol `auditor` solo lee la auditoría. Las contraseñas tienen al menos 10 caracteres. Cada usuario puede activar la verificación en dos pasos (un código de una aplicación autenticadora) en el área Seguridad y recibe diez códigos de recuperación de un solo uso, que se muestran una vez. Guárdalos lejos del teléfono que tiene el autenticador. Un administrador puede restablecer la verificación en dos pasos de otro usuario.
 
 ## 6. Uso de Studio
 
 - **Cabecera:** conexión, estado del transmisor, condición de RF, usuario, alarmas críticas y **Pedir silencio RF**.
 - **Panel:** estado del transmisor, referencia de tiempo, salud, alarmas activas, telemetría.
-- **Perfiles:** transacción de configuración (crear, preparar el cambio, validar, preparar, aplicar). Solo cambia parámetros y nunca arma. Los perfiles en sí no están implementados.
-- **Programación:** lo que está en vigor, la parrilla semanal y los eventos puntuales, anulación manual. Nunca inicia la emisión.
-- **RDS:** PI, PS, texto de radio, avisos de tráfico y el texto de ajustes para el codificador. Todavía no se envía nada a un codificador.
-- **Alarmas:** reconocer alarmas, borrar fallos enclavados, leer los eventos. Las alarmas cerradas muestran cuándo se cerraron y aún se pueden reconocer. Los avisos del navegador de nuevas alarmas de error y críticas son opcionales y solo funcionan con la página abierta.
-- **Mantenimiento** (administrador): información del servidor, registro, diagnóstico, copia de seguridad, reinicio si está habilitado, actualización de los programas.
-- Las demás áreas están todavía vacías. El tema y el idioma se eligen en la cabecera.
+- **Todas las salidas:** hasta 8 emisoras FM y 4 múltiplex DAB a la vez, cada uno encendido o apagado tras confirmar. Todo es simulado.
+- **Emisión:** el múltiplex de radios por internet ([guía](CREATE_MULTIPLEX_spa.md)) y el fichero de múltiplex de la cadena DAB simulada.
+- **FM**, **DAB**, **Amplificador** y alimentación: lecturas, marcadas cuando son simuladas; nivel de salida según la hora (salida simulada).
+- **RF:** armar y emitir, solo hacia un supervisor simulado y solo si el servidor lo activa. **Analizador:** lo recibido por el analizador de RF, con niveles relativos.
+- **Programación**, **RDS**, **Ajustes**, **Nodos**, **Alarmas**, **Mantenimiento**, **Seguridad** y **Ayuda**. Todavía no se envía nada a un codificador RDS.
+- Los **Perfiles** no están implementados; las áreas de validación, sincronismo y red siguen vacías. El tema y el idioma se eligen en la cabecera.
 
 **Pedir silencio RF** solo silencia. La RF se muestra silenciada solo cuando llega la confirmación ("Confirmado por una lectura"); cualquier otra respuesta significa que la RF puede no estar silenciada. Las lecturas que dejan de llegar se muestran como antiguas o desconocidas, nunca como buenas.
 
@@ -145,7 +154,7 @@ Las contraseñas tienen al menos 10 caracteres. Cada usuario puede activar la ve
 
 ## 7. Aplicación Android
 
-No se ha publicado ningún paquete de la aplicación. Compila una versión de prueba e instálala con la depuración USB activada:
+Descarga `SYNWAVE-ANDROID-<version>.apk` y su `.sha256` de las versiones publicadas de SYNWAVE-ANDROID e instálalo, o compila una versión de prueba e instálala con la depuración USB activada:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-ANDROID.git
@@ -158,9 +167,11 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 2. Con un certificado autofirmado, escribe su huella SHA-256.
 3. Entra con usuario y contraseña (y el código de un solo uso), o escribe un token, que solo sirve para leer.
 
-Páginas: **Estado** (con la petición de silencio RF), **Programación**, **Alarmas**, **Ajustes** y **Sistema** (actualizaciones y copia de seguridad para los roles que pueden). Cada orden pide confirmación y ninguna se guarda para enviarla más tarde. "Recordarme" viene desactivado. `http://` sin cifrar solo se admite hacia una dirección de red privada y no va cifrado. La aplicación puede avisar, si se activa, de nuevas alarmas de error y críticas, solo mientras está abierta.
+Páginas: **Estado** (con la petición de silencio RF), **Programación**, **Alarmas**, **Ajustes** y **Sistema** (actualizaciones y copia de seguridad para los roles que pueden). Cada orden pide confirmación y ninguna se guarda para enviarla más tarde. "Recordarme" viene desactivado. `http://` sin cifrar solo se admite hacia una dirección de red privada y no va cifrado. La aplicación puede avisar, si se activa, de nuevas alarmas de error y críticas, solo mientras está abierta. Tiene además **Todas las salidas** (8 FM y 4 DAB), espectro, la página de emisoras DAB+, histórico y la página para armar y emitir (simulado).
 
 ## 8. Aplicación de reloj
+
+Descarga `SYNWAVE-WATCH-ANDROID-<version>.apk` de sus versiones publicadas, o compílala:
 
 ```bash
 git clone https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID.git
@@ -169,19 +180,19 @@ cd SYNWAVE-WATCH-ANDROID
 adb install wear/build/outputs/apk/debug/wear-debug.apk
 ```
 
-El reloj entra con usuario y contraseña, con un token, o toma la sesión del teléfono: en la aplicación del teléfono, **Enviar esta sesión al reloj**. El teléfono necesita tener guardada la huella del certificado, y las dos aplicaciones deben estar firmadas con la misma clave (dos compilaciones hechas en el mismo ordenador lo están). Antes de entrar muestra la huella del certificado: compárala con la del servidor.
+El reloj entra con usuario y contraseña, con un token, o toma la sesión del teléfono: en la aplicación del teléfono, **Enviar esta sesión al reloj**. El teléfono necesita tener guardada la huella del certificado, y las dos aplicaciones deben estar firmadas con la misma clave (las publicadas lo están). Antes de entrar muestra la huella del certificado: compárala con la del servidor.
 
-Muestra el estado del transmisor, la petición de silencio y las alarmas activas, y puede reconocer alarmas si el rol lo permite. No puede tocar la RF, la configuración ni los fallos. Los avisos con la aplicación cerrada son opcionales y comprueban más o menos cada 15 minutos. **No es una alarma de seguridad.**
+Muestra el estado del transmisor, la petición de silencio y las alarmas activas, puede reconocer alarmas si el rol lo permite y tiene un botón **PARAR** que pide confirmación. No puede armar, emitir ni tocar la configuración o los fallos. Los avisos con la aplicación cerrada son opcionales y comprueban más o menos cada 15 minutos. **No es una alarma de seguridad.**
 
 ## 9. Pantalla de pared
 
-El firmware **no se ha probado en una pantalla**. Está compilado para la Guition JC1060P470C (ESP32-P4). Descarga los ficheros del flujo "Firmware images" de SYNWAVE-HMI y graba la imagen completa (esto borra la pantalla):
+El firmware **no se ha probado en una pantalla**. Está compilado para la Guition JC1060P470C (ESP32-P4). Descarga `synwave-hmi-<version>-esp32p4-complete.bin` de las versiones publicadas de SYNWAVE-HMI y grábalo (esto borra la pantalla):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
 ```
 
-En la pantalla elige el idioma en los ajustes y, en la página de red, el origen de los datos: enlace USB (por defecto, solo estado y silencio) o el servidor por red, con su dirección y el token de un `operator`. Por HTTPS solo acepta certificados de una autoridad pública; no admite un certificado autofirmado del servidor. Fija el código de técnico en la página de actualización durante la instalación.
+En la pantalla elige el idioma en **Ajustes** y, en **Red**, el origen de datos: enlace USB (por defecto, solo estado y silencio) o el servidor de red, con su dirección, el token de un `operator` (`engineer` para cambiar ajustes técnicos y el múltiplex) y el emparejado de su certificado por huella. Fija el código de técnico en la página **Actualizar** durante la instalación.
 
 ## 10. Actualizaciones
 
@@ -215,7 +226,7 @@ En la página de actualización: desde GitHub, o "Receive a package" y envíalo 
 
 ### Android y reloj
 
-Las aplicaciones no se actualizan solas: compila e instala la versión nueva sobre la anterior.
+Las aplicaciones no se actualizan solas: descarga el APK nuevo e instálalo sobre el anterior.
 
 ### Fuentes en un ordenador de trabajo
 
