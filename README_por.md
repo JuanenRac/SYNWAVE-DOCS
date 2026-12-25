@@ -63,7 +63,7 @@ Os geradores mantêm uma única fonte para os oito idiomas, os banners e as figu
 
 ## 🔧 O que existe hoje
 
-Os geradores de README, banners, figuras e ficheiros comuns, o banner do ecossistema e o mapa da família, uma vista da arquitetura e testes dos geradores.
+Os geradores de README, banners, figuras e ficheiros comuns, o banner do ecossistema e o mapa da família, uma vista da arquitetura e testes dos geradores. Escrevem também o manual e o guia [Crie o seu multiplex](docs/manual/CREATE_MULTIPLEX_por.md).
 
 ## 📊 Estado do projeto
 

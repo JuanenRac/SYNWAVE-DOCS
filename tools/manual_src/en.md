@@ -1,6 +1,6 @@
 # SYNWAVE user and installation manual
 
-**Nothing in SYNWAVE has been validated on hardware.** The server works on a simulated subsystem, nothing transmits, and no action described here starts a transmission. This manual describes the main branches of the repositories; some functions are newer than the last published release.
+**Nothing in SYNWAVE has been validated on hardware.** The server works on a simulated subsystem, nothing transmits and no action described here starts a transmission. This manual describes the latest published releases. To make a multiplex of internet radio stations step by step: [Create your multiplex]{guide}.
 
 ## 1. The parts
 
@@ -44,6 +44,12 @@ In another terminal, start Studio and open `http://127.0.0.1:5179`:
 
 The installer was rehearsed in a container, **not on a real machine**. Installing never enables RF.
 
+One command installs the latest published releases, DAB+ station service included:
+
+@@mux_install@@
+
+By hand:
+
 **Step 1.** On the machine, as your user:
 
 @@os_fetch@@
@@ -73,21 +79,22 @@ There is no built-in user or password. An administrator creates users in the **S
 | viewer | yes | no | no | no | no | no | no |
 | operator | yes | yes | no | yes | no | yes | no |
 | engineer | yes | yes | yes | yes | no | yes | no |
-| service | yes | no | no | yes | yes | no | yes |
-| administrator | yes | no | no | yes | yes | no | yes |
+| service | yes | yes | no | yes | yes | no | yes |
+| administrator | yes | yes | no | yes | yes | no | yes |
+| auditor | no | no | no | no | no | no | no |
 
-Passwords have at least 10 characters. Each user can switch on two-step verification (a code from an authenticator application) in the Security area and gets ten single-use recovery codes, shown once. Keep them away from the phone with the authenticator. An administrator can reset the two-step verification of another user.
+The role `auditor` only reads the audit. Passwords have at least 10 characters. Each user can switch on two-step verification (a code from an authenticator application) in the Security area and gets ten single-use recovery codes, shown once. Keep them away from the phone with the authenticator. An administrator can reset the two-step verification of another user.
 
 ## 6. Using Studio
 
 - **Header:** connection, transmitter state, RF condition, user, critical alarms and **Request RF mute**.
 - **Dashboard:** transmitter status, time reference, health, active alarms, telemetry.
-- **Profiles:** configuration transaction (create, stage, validate, prepare, commit). It changes parameters only and never arms. Profiles themselves are not implemented.
-- **Programme:** what is in force, the weekly grid and one-off events, manual override. It never starts transmission.
-- **RDS:** PI, PS, radio text, traffic announcements and the settings text for the encoder. Nothing is sent to an encoder yet.
-- **Alarms:** acknowledge alarms, clear latched faults, read events. Closed alarms show when they closed and can still be acknowledged. Browser notices of new error and critical alarms are optional and work only while the page is open.
-- **Maintenance** (administrator): server information, log, diagnostics, backup, restart when enabled, program updates.
-- The other areas are still empty. Themes and language are chosen in the header.
+- **All outputs:** up to 8 FM stations and 4 DAB multiplexes at once, each switched on or off after a confirmation. All of it is simulated.
+- **Broadcast:** the multiplex of internet radio stations ([guide]{guide}) and the multiplex file for the simulated DAB chain.
+- **FM**, **DAB**, **Power amplifier** and **Power:** readings, marked when they are simulated; the output level by time of day (simulated output).
+- **RF:** arming and going on air, only to a simulated supervisor and only when the server switches it on. **Analyzer:** what the RF analyzer received, with relative levels.
+- **Programme**, **RDS**, **Settings**, **Nodes**, **Alarms**, **Maintenance**, **Security** and **Help**. Nothing is sent to an RDS encoder yet.
+- **Profiles** are not implemented; **Validation**, **Sync** and **Network** are still empty. Themes and language are chosen in the header.
 
 **Request RF mute** only mutes. The RF is shown as muted only when the confirmation arrives ("Confirmed by a reading"); any other answer means the RF may not be muted. Readings that stop arriving are shown as stale or unknown, never as good.
 
@@ -95,7 +102,7 @@ Passwords have at least 10 characters. Each user can switch on two-step verifica
 
 ## 7. Android app
 
-No app package has been released. Build a test version and install it with USB debugging on:
+Download `SYNWAVE-ANDROID-<version>.apk` and its `.sha256` from the releases of SYNWAVE-ANDROID and install it, or build a test version and install it with USB debugging on:
 
 @@android_build@@
 
@@ -103,23 +110,25 @@ No app package has been released. Build a test version and install it with USB d
 2. With a self-signed certificate, write its SHA-256 fingerprint.
 3. Sign in with user and password (and the one-time code), or enter a token, which only reads.
 
-Pages: **Status** (with the request to mute RF), **Programme**, **Alarms**, **Settings** and **System** (updates and backup for the roles that may). Every order asks for confirmation and none is kept to be sent later. "Remember me" is off by default. Plain `http://` is only accepted to a private network address and is not encrypted. The app can optionally notify new error and critical alarms, only while it is open.
+Pages: **Status** (with the request to mute RF), **Programme**, **Alarms**, **Settings** and **System** (updates and backup for the roles that may). Every order asks for confirmation and none is kept to be sent later. "Remember me" is off by default. Plain `http://` is only accepted to a private network address and is not encrypted. The app can optionally notify new error and critical alarms, only while it is open. It also has **All outputs** (8 FM and 4 DAB), **Spectrum**, the DAB+ stations page, history and the page to arm and go on air (simulated).
 
 ## 8. Watch app
 
+Download `SYNWAVE-WATCH-ANDROID-<version>.apk` from its releases, or build it:
+
 @@watch_build@@
 
-The watch signs in with a user and password, a token, or takes the session of the phone: in the phone app, **Send this session to the watch**. The phone needs the certificate fingerprint saved, and both apps must be signed with the same key (two builds made on the same computer are). Before signing in it shows the certificate fingerprint: compare it with the one of the server.
+The watch signs in with a user and password, a token, or takes the session of the phone: in the phone app, **Send this session to the watch**. The phone needs the certificate fingerprint saved, and both apps must be signed with the same key (the published ones are). Before signing in it shows the certificate fingerprint: compare it with the one of the server.
 
-It shows the transmitter state, the mute request and the active alarms, and can acknowledge alarms when the role allows it. It cannot touch RF, configuration or faults. Alerts with the app closed are optional and check about every 15 minutes. **It is not a safety alarm.**
+It shows the transmitter state, the mute request and the active alarms, can acknowledge alarms when the role allows it and has a **STOP** button that asks for confirmation. It cannot arm, go on air or touch configuration or faults. Alerts with the app closed are optional and check about every 15 minutes. **It is not a safety alarm.**
 
 ## 9. Wall screen
 
-The firmware has **not been tried on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download the files of the workflow "Firmware images" of SYNWAVE-HMI and write the complete image (this erases the display):
+The firmware has **not been tried on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download `synwave-hmi-<version>-esp32p4-complete.bin` from the releases of SYNWAVE-HMI and write it (this erases the display):
 
 @@hmi_flash@@
 
-On the display choose the language in **Settings** and, in **Network**, the data source: USB link (default, state and mute only) or the server over the network with its address and the token of an `operator`. It accepts HTTPS only with a certificate from a public authority; a self-signed server certificate is not accepted. Set the technician code on the **Update** page during installation.
+On the display choose the language in **Settings** and, in **Network**, the data source: USB link (default, state and mute only) or the network server, with its address, the token of an `operator` (`engineer` to change technical settings and the multiplex) and the pairing of its certificate by fingerprint. Set the technician code on the **Update** page during installation.
 
 ## 10. Updates
 
@@ -145,7 +154,7 @@ On the **Update** page: from GitHub, or "Receive a package" and send it with `to
 
 ### Android and watch
 
-The apps do not update themselves: build and install the new version over the old one.
+The applications do not update themselves: download the new APK and install it over the old one.
 
 ### Sources on a work computer
 
