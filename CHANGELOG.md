@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.5] - README sources brought up to date with the whole ecosystem
+
 - README sources (eight languages): single frequency network timing and the other new parts of the DAB modulator, real audio in the chain service, transmitter identification and the limits of the RF analyzer, DAB network settings from the screen and the phone, and the test counts.
 - Links to a file of `docs/` in a generated architecture page now work from inside that folder.
 - README sources (eight languages) and architecture pages brought up to date with what is merged: the RDS editor, the output level timetable, the multiplex editor, changes from the screen and the latest functions of the other repositories, with the current numbers of tests; text written by hand in the README files and pages of RF, MEDIA, FPGA and the screenshot notes is now in the sources. SYNWAVE-IOS, on hold, keeps its CI files.
