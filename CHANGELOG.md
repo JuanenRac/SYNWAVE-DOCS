@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-ANDROID (eight languages): RDS, level timetable, EDI reception, level meters, server search, encoder and language of each station, server settings and the new pages.
+- README sources of SYNWAVE-HMI (eight languages): the paragraph about the no-data reasons, meters, RDS profiles and EDI reception back in the shared source, encoder and language of each station, preflight, and the emergency warning page that does not work end to end yet.
+- README sources of SYNWAVE-MUX and SYNWAVE-SERVER (eight languages): the project's own loudness leveller, ETI and EDI files off as shipped, server settings from a client and backups that keep them.
+- README sources of SYNWAVE-ENCODER (eight languages): GStreamer, VLC and JACK inputs.
+- README sources of SYNWAVE-CONTROL (eight languages): CAN host, I2C rules, messages between two units and the supervisor against the simulated FPGA.
+- README sources of SYNWAVE-RF-ANALYZER and SYNWAVE-OS (eight languages): measurement campaigns and the ITU mask of FM; update agent installed ready, restart and analyzer switch from Studio.
+- README sources: test counts of fourteen repositories as the CI of main runs them.
+- Shared files: the CodeQL action of the common workflow is the version already merged in most repositories.
 - README sources of SYNWAVE-BROADCAST (eight languages): the FM program with its emergency warning, and the test count.
 - README sources of SYNWAVE-FPGA (eight languages): the emission gate and the joined design as they are now, and the message engine, off from the factory.
 - README sources: captions of the new screenshots of SYNWAVE-STUDIO, SYNWAVE-HMI and SYNWAVE-ANDROID in eight languages.
