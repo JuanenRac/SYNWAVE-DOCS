@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Guide to create your multiplex and manual brought up to date
+
 - README sources of SYNWAVE-ANDROID (eight languages): RDS, level timetable, EDI reception, level meters, server search, encoder and language of each station, server settings and the new pages.
 - README sources of SYNWAVE-HMI (eight languages): the paragraph about the no-data reasons, meters, RDS profiles and EDI reception back in the shared source, encoder and language of each station, preflight, and the emergency warning page that does not work end to end yet.
 - README sources of SYNWAVE-MUX and SYNWAVE-SERVER (eight languages): the project's own loudness leveller, ETI and EDI files off as shipped, server settings from a client and backups that keep them.
