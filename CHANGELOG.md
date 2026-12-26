@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-MUX (eight languages): the FIC and the EDI output in the four transmission modes, and the modulator model through a reconfiguration.
+
+- CodeQL Action 4.39.7 in the shared workflow files.
+
 - README sources of SYNWAVE-FPGA (eight languages): correction of the I/Q modulator, PRBS self-test and the parallel bus of the four ensembles, all in simulation; test count.
 
 - README sources of SYNWAVE-BROADCAST (eight languages): the audio processor, lone sideband stereo and SCA of the simulated multiplex, and its number of tests.
