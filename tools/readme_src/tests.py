@@ -14,7 +14,7 @@ TESTS = {
     "SYNWAVE-CORE": (250, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
     "SYNWAVE-ENCODER": (37, "`ctest`"),
-    "SYNWAVE-FPGA": (29, "`iverilog`, `unittest`"),
+    "SYNWAVE-FPGA": (32, "`iverilog`, `unittest`"),
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (32, "`ctest`"),
