@@ -9,6 +9,10 @@ All notable changes to this project are documented here.
 - README sources of SYNWAVE-ENCODER and SYNWAVE-MUX (eight languages): switches and band AGC of the FM audio processor, and the processor as an option of the FM signal engine.
 - Shared files: package builds for SYNWAVE-BROADCAST and SYNWAVE-CONTROL (ARM64 programs, to be signed like the other parts).
 
+### Changed
+
+- The package builds of SYNWAVE-MUX, SYNWAVE-ENCODER and SYNWAVE-TOOLS are made for arm64 and amd64 and put together into one list of checksums.
+
 ## [0.0.7] - Guide to create your multiplex and manual brought up to date
 
 - README sources of SYNWAVE-ANDROID (eight languages): RDS, level timetable, EDI reception, level meters, server search, encoder and language of each station, server settings and the new pages.
