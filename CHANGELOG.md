@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-BROADCAST (eight languages): the FM program with its emergency warning, and the test count.
 - README sources of SYNWAVE-FPGA (eight languages): the emission gate and the joined design as they are now, and the message engine, off from the factory.
 - README sources: captions of the new screenshots of SYNWAVE-STUDIO, SYNWAVE-HMI and SYNWAVE-ANDROID in eight languages.
 

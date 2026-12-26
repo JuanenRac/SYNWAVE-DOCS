@@ -9,7 +9,7 @@ LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Te
 
 TESTS = {
     "SYNWAVE-ANDROID": (129, "`gradle test`"),
-    "SYNWAVE-BROADCAST": (41, "`cargo test`"),
+    "SYNWAVE-BROADCAST": (71, "`cargo test`"),
     "SYNWAVE-CONTROL": (26, "`ctest`"),
     "SYNWAVE-CORE": (250, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
