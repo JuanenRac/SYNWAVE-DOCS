@@ -9,12 +9,12 @@ LABEL = {'en': 'Tests', 'es': 'Pruebas', 'de': 'Tests', 'fr': 'Tests', 'it': 'Te
 
 TESTS = {
     "SYNWAVE-ANDROID": (147, "`gradle test`"),
-    "SYNWAVE-BROADCAST": (65, "`cargo test`"),
+    "SYNWAVE-BROADCAST": (71, "`cargo test`"),
     "SYNWAVE-CONTROL": (34, "`ctest`"),
     "SYNWAVE-CORE": (256, "`unittest`"),
     "SYNWAVE-DOCS": (7, "`unittest`"),
     "SYNWAVE-ENCODER": (39, "`ctest`"),
-    "SYNWAVE-FPGA": (29, "`iverilog`, `unittest`"),
+    "SYNWAVE-FPGA": (32, "`iverilog`, `unittest`"),
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (37, "`ctest`"),
