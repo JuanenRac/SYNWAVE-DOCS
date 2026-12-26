@@ -124,11 +124,11 @@ It shows the transmitter state, the mute request and the active alarms, can ackn
 
 ## 9. Wall screen
 
-The firmware has **not been tried on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download `synwave-hmi-<version>-esp32p4-complete.bin` from the releases of SYNWAVE-HMI and write it (this erases the display):
+Only this has been tried on hardware: the firmware written to a display over USB is shown by it and the display responds. Its pages, touch, network, USB link and updates have **not been checked on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download `synwave-hmi-<version>-esp32p4-complete.bin` from the releases of SYNWAVE-HMI and write it (this erases the display):
 
 @@hmi_flash@@
 
-On the display choose the language in **Settings** and, in **Network**, the data source: USB link (default, state and mute only) or the network server, with its address, the token of an `operator` (`engineer` to change technical settings and the multiplex) and the pairing of its certificate by fingerprint. Set the technician code on the **Update** page during installation.
+On the display choose the language in **Settings** and, in **Network**, the data source: USB link (default, state and mute only) or the network server, with its address, the token of an `operator` (`engineer` to change technical settings and the multiplex) and the pairing of its certificate by fingerprint. Set the technician code on the **Update** page during installation. On the computer side the USB link is served by `synwave-hmi-link` of SYNWAVE-HMI or by `hmi-bridge` of SYNWAVE-SERVER (off as shipped, see `docs/HMI_USB.md` there); run one of the two, never both.
 
 ## 10. Updates
 

@@ -186,13 +186,13 @@ Mostra lo stato del trasmettitore, la richiesta di silenziamento e gli allarmi a
 
 ## 9. Schermo a parete
 
-Il firmware **non è stato provato su uno schermo**. È compilato per la Guition JC1060P470C (ESP32-P4). Scarica `synwave-hmi-<version>-esp32p4-complete.bin` dalle versioni pubblicate di SYNWAVE-HMI e scrivilo (questo cancella lo schermo):
+Su hardware è stato provato solo questo: il firmware scritto su uno schermo via USB viene mostrato e lo schermo risponde. Le pagine, il tocco, la rete, il collegamento USB e gli aggiornamenti **non sono stati verificati su uno schermo**. È compilato per la Guition JC1060P470C (ESP32-P4). Scarica `synwave-hmi-<version>-esp32p4-complete.bin` dalle versioni pubblicate di SYNWAVE-HMI e scrivilo (questo cancella lo schermo):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
 ```
 
-Sullo schermo scegli la lingua in **Impostazioni** e, in **Rete**, l'origine dei dati: collegamento USB (predefinito, solo stato e silenziamento) oppure il server di rete, con il suo indirizzo, il token di un `operator` (`engineer` per cambiare le impostazioni tecniche e il multiplex) e l'abbinamento del certificato tramite impronta. Imposta il codice tecnico nella pagina **Aggiorna** durante l'installazione.
+Sullo schermo scegli la lingua in **Impostazioni** e, in **Rete**, l'origine dei dati: collegamento USB (predefinito, solo stato e silenziamento) oppure il server di rete, con il suo indirizzo, il token di un `operator` (`engineer` per cambiare le impostazioni tecniche e il multiplex) e l'abbinamento del certificato tramite impronta. Imposta il codice tecnico nella pagina **Aggiorna** durante l'installazione. Dal lato del computer il collegamento USB è gestito da `synwave-hmi-link` di SYNWAVE-HMI oppure da `hmi-bridge` di SYNWAVE-SERVER (disattivato di serie, vedi lì `docs/HMI_USB.md`); usa uno dei due, mai entrambi.
 
 ## 10. Aggiornamenti
 

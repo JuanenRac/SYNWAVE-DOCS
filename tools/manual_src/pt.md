@@ -124,11 +124,11 @@ Mostra o estado do emissor, o pedido de silêncio e os alarmes ativos, pode reco
 
 ## 9. Ecrã de parede
 
-O firmware **não foi experimentado num ecrã**. É compilado para a Guition JC1060P470C (ESP32-P4). Descarregue `synwave-hmi-<version>-esp32p4-complete.bin` das versões publicadas do SYNWAVE-HMI e grave-o (isto apaga o ecrã):
+Em hardware só foi experimentado isto: o firmware gravado por USB num ecrã é mostrado e o ecrã responde. As páginas, o toque, a rede, a ligação USB e as atualizações **não foram verificados num ecrã**. É compilado para a Guition JC1060P470C (ESP32-P4). Descarregue `synwave-hmi-<version>-esp32p4-complete.bin` das versões publicadas do SYNWAVE-HMI e grave-o (isto apaga o ecrã):
 
 @@hmi_flash@@
 
-No ecrã escolha o idioma em **Definições** e, em **Rede**, a origem dos dados: ligação USB (por omissão, só estado e silêncio) ou o servidor de rede, com o seu endereço, o token de um `operator` (`engineer` para alterar definições técnicas e o multiplex) e o emparelhamento do certificado pela impressão digital. Defina o código de técnico na página **Atualizar** durante a instalação.
+No ecrã escolha o idioma em **Definições** e, em **Rede**, a origem dos dados: ligação USB (por omissão, só estado e silêncio) ou o servidor de rede, com o seu endereço, o token de um `operator` (`engineer` para alterar definições técnicas e o multiplex) e o emparelhamento do certificado pela impressão digital. Defina o código de técnico na página **Atualizar** durante a instalação. Do lado do computador, a ligação USB é assegurada pelo `synwave-hmi-link` do SYNWAVE-HMI ou pelo `hmi-bridge` do SYNWAVE-SERVER (desligado de origem, ver lá `docs/HMI_USB.md`); use um dos dois, nunca os dois.
 
 ## 10. Atualizações
 

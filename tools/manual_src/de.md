@@ -124,11 +124,11 @@ Sie zeigt Senderzustand, Stummschaltungsanforderung und aktive Alarme, kann Alar
 
 ## 9. Wandbildschirm
 
-Die Firmware wurde **noch auf keinem Display erprobt**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade `synwave-hmi-<version>-esp32p4-complete.bin` aus den Veröffentlichungen von SYNWAVE-HMI und schreibe sie (dabei wird das Display gelöscht):
+Auf Hardware wurde nur dies erprobt: Die über USB auf ein Display geschriebene Firmware wird angezeigt, und das Display reagiert. Seiten, Touch, Netzwerk, USB-Verbindung und Updates wurden **auf keinem Display geprüft**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade `synwave-hmi-<version>-esp32p4-complete.bin` aus den Veröffentlichungen von SYNWAVE-HMI und schreibe sie (dabei wird das Display gelöscht):
 
 @@hmi_flash@@
 
-Wähle am Display die Sprache unter **Einstellungen** und unter **Netzwerk** die Datenquelle: USB-Verbindung (Standard, nur Zustand und Stummschaltung) oder Netzwerkserver mit Adresse, dem Token eines `operator` (`engineer`, um technische Einstellungen und den Multiplex zu ändern) und der Kopplung seines Zertifikats per Fingerabdruck. Lege bei der Installation auf der Seite **Update** den Technikercode fest.
+Wähle am Display die Sprache unter **Einstellungen** und unter **Netzwerk** die Datenquelle: USB-Verbindung (Standard, nur Zustand und Stummschaltung) oder Netzwerkserver mit Adresse, dem Token eines `operator` (`engineer`, um technische Einstellungen und den Multiplex zu ändern) und der Kopplung seines Zertifikats per Fingerabdruck. Lege bei der Installation auf der Seite **Update** den Technikercode fest. Auf der Rechnerseite bedient `synwave-hmi-link` von SYNWAVE-HMI oder `hmi-bridge` von SYNWAVE-SERVER die USB-Verbindung (ab Werk aus, siehe dort `docs/HMI_USB.md`); nutze eines von beiden, nie beide.
 
 ## 10. Aktualisierungen
 

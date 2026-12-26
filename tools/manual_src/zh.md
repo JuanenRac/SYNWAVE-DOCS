@@ -124,11 +124,11 @@
 
 ## 9. 墙面屏幕
 
-固件 **尚未在任何屏幕上试用**。它为 Guition JC1060P470C (ESP32-P4) 编译。从 SYNWAVE-HMI 的发布版本下载 `synwave-hmi-<version>-esp32p4-complete.bin` 并写入（这会擦除屏幕）：
+在硬件上只试过一点：通过 USB 写入屏幕的固件能够显示，屏幕有响应。其页面、触摸、网络、USB 连接和更新 **尚未在屏幕上验证**。它为 Guition JC1060P470C (ESP32-P4) 编译。从 SYNWAVE-HMI 的发布版本下载 `synwave-hmi-<version>-esp32p4-complete.bin` 并写入（这会擦除屏幕）：
 
 @@hmi_flash@@
 
-在屏幕的 **设置** 中选择语言，在 **网络** 中选择数据来源：USB 连接（默认，仅状态和静音）或网络服务器，填写其地址、`operator` 的令牌（要修改技术设置和复用需 `engineer`），并按指纹配对其证书。安装时在 **更新** 页面设置技术员代码。
+在屏幕的 **设置** 中选择语言，在 **网络** 中选择数据来源：USB 连接（默认，仅状态和静音）或网络服务器，填写其地址、`operator` 的令牌（要修改技术设置和复用需 `engineer`），并按指纹配对其证书。安装时在 **更新** 页面设置技术员代码。计算机端的 USB 连接由 SYNWAVE-HMI 的 `synwave-hmi-link` 或 SYNWAVE-SERVER 的 `hmi-bridge` 提供（后者出厂关闭，见该仓库的 `docs/HMI_USB.md`）；两者只运行其一，切勿同时运行。
 
 ## 10. 更新
 

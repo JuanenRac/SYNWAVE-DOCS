@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 - Architecture page: the equipment profile the factory fixes (FM, DAB or both, and the power model) and what each program shows with it.
 - README sources of SYNWAVE-ENCODER and SYNWAVE-MUX (eight languages): switches and band AGC of the FM audio processor, and the processor as an option of the FM signal engine.
 - Shared files: package builds for SYNWAVE-BROADCAST and SYNWAVE-CONTROL (ARM64 programs, to be signed like the other parts).
+- README sources and manual (eight languages): four DAB ensembles of the FPGA, the screen of the equipment and its USB link, the equipment profile, the new pages of the Android app and what has been seen on a display.
 
 ## [0.0.7] - Guide to create your multiplex and manual brought up to date
 
