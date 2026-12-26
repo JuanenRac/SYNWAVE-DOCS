@@ -124,11 +124,11 @@ Elle montre l'état de l'émetteur, la demande de coupure et les alarmes actives
 
 ## 9. Écran mural
 
-Le micrologiciel **n'a été essayé sur aucun écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez `synwave-hmi-<version>-esp32p4-complete.bin` dans les versions publiées de SYNWAVE-HMI et écrivez-le (cela efface l'écran) :
+Seul ceci a été essayé sur du matériel : le micrologiciel écrit sur un écran par USB s'y affiche et l'écran répond. Ses pages, le tactile, le réseau, la liaison USB et les mises à jour **n'ont pas été vérifiés sur un écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez `synwave-hmi-<version>-esp32p4-complete.bin` dans les versions publiées de SYNWAVE-HMI et écrivez-le (cela efface l'écran) :
 
 @@hmi_flash@@
 
-Sur l'écran, choisissez la langue dans **Réglages** et, dans **Réseau**, la source des données : liaison USB (par défaut, état et coupure seulement) ou serveur réseau, avec son adresse, le jeton d'un `operator` (`engineer` pour changer les réglages techniques et le multiplex) et l'association de son certificat par empreinte. Définissez le code technicien sur la page **Mise à jour** lors de l'installation.
+Sur l'écran, choisissez la langue dans **Réglages** et, dans **Réseau**, la source des données : liaison USB (par défaut, état et coupure seulement) ou serveur réseau, avec son adresse, le jeton d'un `operator` (`engineer` pour changer les réglages techniques et le multiplex) et l'association de son certificat par empreinte. Définissez le code technicien sur la page **Mise à jour** lors de l'installation. Côté ordinateur, la liaison USB est assurée par `synwave-hmi-link` de SYNWAVE-HMI ou par `hmi-bridge` de SYNWAVE-SERVER (désactivé d'origine, voir `docs/HMI_USB.md` là-bas) ; utilisez l'un des deux, jamais les deux.
 
 ## 10. Mises à jour
 
