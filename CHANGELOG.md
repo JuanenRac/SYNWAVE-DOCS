@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-FPGA (eight languages): the emission gate and the joined design as they are now, and the message engine, off from the factory.
 - README sources: captions of the new screenshots of SYNWAVE-STUDIO, SYNWAVE-HMI and SYNWAVE-ANDROID in eight languages.
 
 - Guide "Create your multiplex" (eight languages): sources and coding of each station, and the player of SYNWAVE-TOOLS in a web browser.
