@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Guide to create your multiplex and manual brought up to date
+
 - README sources of SYNWAVE-MUX (eight languages): the FIC and the EDI output in the four transmission modes, and the modulator model through a reconfiguration.
 
 - CodeQL Action 4.39.7 in the shared workflow files.
