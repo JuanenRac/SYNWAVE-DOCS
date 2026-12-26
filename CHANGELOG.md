@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Shared files: package builds for SYNWAVE-BROADCAST and SYNWAVE-CONTROL (ARM64 programs, to be signed like the other parts).
+
 ## [0.0.7] - Guide to create your multiplex and manual brought up to date
 
 - README sources of SYNWAVE-ANDROID (eight languages): RDS, level timetable, EDI reception, level meters, server search, encoder and language of each station, server settings and the new pages.
