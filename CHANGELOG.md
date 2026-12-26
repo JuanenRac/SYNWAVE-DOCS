@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- SYNWAVE-HMI-NETWORK, the panel of its own on the network with a 10.1 inch screen, joins the registry and the README sources in eight languages.
+
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - The README and banner generators read maturity and evidence from each manifest, with the wording for a repository seen on a bench in eight languages; the overview pages and manuals say what has been seen on real hardware.
 

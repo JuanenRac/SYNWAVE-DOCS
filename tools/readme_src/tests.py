@@ -18,6 +18,7 @@ TESTS = {
     "SYNWAVE-FIRMWARE": (17, "`ctest`"),
     "SYNWAVE-HARDWARE": (17, "`unittest`"),
     "SYNWAVE-HMI": (37, "`ctest`"),
+    "SYNWAVE-HMI-NETWORK": (32, "`ctest`"),
     "SYNWAVE-INFRA": (58, "`unittest`"),
     "SYNWAVE-IOS": (64, "`swift test`"),
     "SYNWAVE-MEDIA": (14, "`ctest`"),

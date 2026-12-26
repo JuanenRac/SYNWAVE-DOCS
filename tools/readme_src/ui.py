@@ -74,6 +74,7 @@ ENTRIES = {
     ".github": L("Workflows and templates", "Flujos de trabajo y plantillas", "Workflows und Vorlagen", "Flux de travail et modèles", "Flussi di lavoro e modelli", "ワークフローとテンプレート", "工作流与模板", "Fluxos de trabalho e modelos"),
     "docs": L("Documentation and figure sources", "Documentación y fuentes de las figuras", "Dokumentation und Grafikquellen", "Documentation et sources des figures", "Documentazione e sorgenti delle figure", "ドキュメントと図の元データ", "文档与插图来源", "Documentação e fontes das figuras"),
     "images": L("Banner, icon and figures", "Banner, icono y figuras", "Banner, Symbol und Grafiken", "Bannière, icône et figures", "Banner, icona e figure", "バナー、アイコン、図", "横幅、图标和插图", "Banner, ícone e figuras"),
+    "variants": L("Settings of other chip revisions", "Ajustes de otras revisiones del chip", "Einstellungen anderer Chip-Revisionen", "Réglages d'autres révisions de la puce", "Impostazioni di altre revisioni del chip", "別のチップリビジョン向け設定", "其他芯片版本的设置", "Definições de outras revisões do chip"),
     "tools": L("Repository tools and validator", "Herramientas y validador del repositorio", "Werkzeuge und Prüfskript", "Outils et validateur du dépôt", "Strumenti e validatore", "ツールと検証スクリプト", "仓库工具与校验器", "Ferramentas e validador"),
     "tests": L("Tests", "Pruebas", "Tests", "Tests", "Test", "テスト", "测试", "Testes"),
     "src": L("Source code", "Código fuente", "Quellcode", "Code source", "Codice sorgente", "ソースコード", "源代码", "Código-fonte"),
