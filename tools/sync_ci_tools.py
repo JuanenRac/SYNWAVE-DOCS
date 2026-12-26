@@ -596,7 +596,11 @@ PACKAGES = {"SYNWAVE-CORE": "wheel", "SYNWAVE-TEST": "wheel", "SYNWAVE-RF-ANALYZ
             # installed by update_cm5.py of SYNWAVE-OS (tools/radio_cm5.py)
             "SYNWAVE-BROADCAST": "broadcast", "SYNWAVE-CONTROL": "control"}
 # built for the processor of the compute module
-ARM = ("mux", "encoder", "broadcast", "control")
+ARM = ("broadcast", "control")
+# built for arm64 (the compute module) and amd64, one package each, by tools/make_package.py of the repository
+# part: (folder of CMake, targets)
+BOTH = {"mux": (".", "synwave-muxd synwave-leveller"), "encoder": (".", "synwave-encoderd synwave-aacenc"),
+        "tools": ("src/native", "synwave-rx")}
 
 PACK_TAR = """          python3 - "out/__NAME__-$VERSION.tgz" <<'PY'
           import gzip, os, sys, tarfile
@@ -691,19 +695,14 @@ def build_programs(*targets: str) -> str:
         'test "$(uname -m)" = aarch64'))
 
 
-MUX_PYTHON = ("chain_audio.py", "chain_cpu.py", "chain_network.py", "synwave_stations.py", "station_audio.py", "station_languages.py",
-              "station_leveller.py", "station_model.py", "station_net.py", "station_text.py", "synwave_chain.py")
-
-
 def part_steps(kind: str) -> str:
     pack = lines_of("mkdir -p out")
-    if kind == "mux":
-        files = [("build/synwave-muxd", "synwave-muxd"), ("build/libsynwave-leveller.so", "libsynwave-leveller.so"),
-                 ("docs/examples/stations.example.json", "stations.example.json")] + [(f"tools/{name}", name) for name in MUX_PYTHON]
-        return build_programs("synwave-muxd", "synwave-leveller") + run_step("Pack the programs", pack + pack_part("mux", files))
-    if kind == "encoder":
-        names = ("synwave-encoderd", "synwave-aacenc")
-        return build_programs(*names) + run_step("Pack the programs", pack + pack_part("encoder", [(f"build/{n}", n) for n in names]))
+    if kind in BOTH:
+        folder, targets = BOTH[kind]
+        pack = run_step("Pack the programs", lines_of('python3 tools/make_package.py --build build --out out --arch "$ARCH"'))
+        pack = pack.replace("        shell: bash\n", "        shell: bash\n        env:\n          ARCH: ${{ matrix.arch }}\n")
+        return run_step("Build the programs", lines_of(
+            f"cmake -S {folder} -B build -DCMAKE_BUILD_TYPE=Release", f"cmake --build build --target {targets} -j 4")) + pack
     if kind == "broadcast":
         names = ("synwave-fm", "synwave-broadcastd")
         build = run_step("Build the programs", lines_of("cargo build --release --locked", 'test "$(uname -m)" = aarch64'))
@@ -712,8 +711,6 @@ def part_steps(kind: str) -> str:
         files = [("build/synwave-supervisor-sim", "synwave-supervisor-sim"),
                  ("tests/transmitter_limits_example.cfg", "limits.example.cfg")]
         return build_programs("synwave-supervisor-sim") + run_step("Pack the programs", pack + pack_part("control", files))
-    if kind == "tools":
-        return run_step("Pack the programs", pack + pack_part("tools", [("src/synwave_tools", "synwave_tools")]))
     return run_step("Pack the files", pack + pack_part("os", [("systemd", "systemd"), ("tools", "tools"), ("config", "config")]))
 
 
@@ -757,7 +754,7 @@ def package_yaml(entry: dict) -> str:
     idf = PACKAGES[name] == "idf"
     container = "    container: espressif/idf:v5.5.5\n" if idf else ""
     signature = "unsigned"
-    return HEADER.format(title="Manual package build (build here, sign locally)", license=entry["license"]) + f"""#
+    text = HEADER.format(title="Manual package build (build here, sign locally)", license=entry["license"]) + f"""#
 # Started by hand only (workflow_dispatch). It builds the commit of the main branch it was started from, writes SHA256SUMS, attests the provenance of
 # the files and uploads them as one artifact. It holds no key, signs nothing ({signature} files) and publishes no release.
 
@@ -858,6 +855,66 @@ jobs:
             echo "attestation ok: $file"
           done
 """
+    return two_processors(name, text) if PACKAGES[name] in BOTH else text
+
+
+def two_processors(name: str, text: str) -> str:
+    """One build job per processor; their files are put together, listed, attested and uploaded by one job more."""
+    start = text.index("      - name: Write SHA256SUMS\n")
+    middle = text.index("      - name: Attest the provenance of the files\n")
+    end = text.index("  verify:\n")
+    build, sums, rest = text[:start], text[start:middle], text[middle:end]
+    build = build.replace("""  build:
+    name: Build and attest
+    runs-on: ubuntu-24.04
+""", """  build:
+    name: Build (${{ matrix.arch }})
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+          - arch: amd64
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+""").replace("""    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+""", """    outputs:
+""")
+    build += f"""      - name: Keep the files of this processor
+        uses: {UPLOAD}
+        with:
+          name: parts-${{{{ matrix.arch }}}}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 1
+
+"""
+    assemble = f"""  assemble:
+    name: List and attest
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download the files of both processors
+        uses: {DOWNLOAD}
+        with:
+          pattern: parts-*
+          merge-multiple: true
+          path: out
+
+""" + sums.replace("        shell: bash\n", "        shell: bash\n        env:\n          VERSION: ${{ needs.build.outputs.version }}\n") + rest.replace(
+        "${{ steps.plan.outputs.version }}", "${{ needs.build.outputs.version }}")
+    verify = text[end:].replace("    needs: build\n", "    needs: [build, assemble]\n")
+    return build + assemble + verify
 
 
 # lines of .gitignore that only one repository needs
