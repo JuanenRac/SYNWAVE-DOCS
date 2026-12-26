@@ -124,7 +124,7 @@ Elle montre l'état de l'émetteur, la demande de coupure et les alarmes actives
 
 ## 9. Écran mural
 
-Seul ceci a été essayé sur du matériel : le micrologiciel écrit sur un écran par USB s'y affiche et l'écran répond. Ses pages, le tactile, le réseau, la liaison USB et les mises à jour **n'ont pas été vérifiés sur un écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez `synwave-hmi-<version>-esp32p4-complete.bin` dans les versions publiées de SYNWAVE-HMI et écrivez-le (cela efface l'écran) :
+Au banc, seul ceci a été vu : écrit sur un écran par USB, le micrologiciel démarre, affiche ses pages et l'écran répond. Le réseau, la liaison USB et les mises à jour **n'ont pas été vérifiés sur un écran**. Il est compilé pour le Guition JC1060P470C (ESP32-P4). Téléchargez `synwave-hmi-<version>-esp32p4-complete.bin` dans les versions publiées de SYNWAVE-HMI et écrivez-le (cela efface l'écran) :
 
 @@hmi_flash@@
 

@@ -11,8 +11,8 @@
     "SVG"
   ],
   "deployment_target": "Repository documentation",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Platform",
   "parent": "SYNWAVE-CORE",

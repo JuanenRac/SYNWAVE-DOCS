@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
+- The README and banner generators read maturity and evidence from each manifest, with the wording for a repository seen on a bench in eight languages; the overview pages and manuals say what has been seen on real hardware.
+
 ## [0.0.8] - Guide to create your multiplex and manual brought up to date
 
 - README sources of SYNWAVE-MUX (eight languages): the FIC and the EDI output in the four transmission modes, and the modulator model through a reconfiguration.

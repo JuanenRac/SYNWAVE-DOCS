@@ -186,7 +186,7 @@ adb install wear/build/outputs/apk/debug/wear-debug.apk
 
 ## 9. 壁面画面
 
-実機で試したのは、USB でディスプレイに書き込んだファームウェアが表示され、ディスプレイが応答することだけです。各ページ、タッチ、ネットワーク、USB 接続、更新は **実機では確認していません**。Guition JC1060P470C (ESP32-P4) 向けにビルドされています。SYNWAVE-HMI の公開版から `synwave-hmi-<version>-esp32p4-complete.bin` を取得して書き込みます (ディスプレイの内容は消えます)。
+ベンチで確認できたのは次のことだけです。USB でディスプレイに書き込んだファームウェアは起動してページを表示し、ディスプレイは応答します。ネットワーク、USB 接続、更新は **実機では確認していません**。Guition JC1060P470C (ESP32-P4) 向けにビルドされています。SYNWAVE-HMI の公開版から `synwave-hmi-<version>-esp32p4-complete.bin` を取得して書き込みます (ディスプレイの内容は消えます)。
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin

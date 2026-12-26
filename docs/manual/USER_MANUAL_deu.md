@@ -186,7 +186,7 @@ Sie zeigt Senderzustand, Stummschaltungsanforderung und aktive Alarme, kann Alar
 
 ## 9. Wandbildschirm
 
-Auf Hardware wurde nur dies erprobt: Die über USB auf ein Display geschriebene Firmware wird angezeigt, und das Display reagiert. Seiten, Touch, Netzwerk, USB-Verbindung und Updates wurden **auf keinem Display geprüft**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade `synwave-hmi-<version>-esp32p4-complete.bin` aus den Veröffentlichungen von SYNWAVE-HMI und schreibe sie (dabei wird das Display gelöscht):
+Am Prüftisch wurde nur dies beobachtet: per USB auf ein Display geschrieben, startet die Firmware, zeigt ihre Seiten, und das Display reagiert. Netzwerk, USB-Verbindung und Updates wurden **auf keinem Display geprüft**. Sie ist für das Guition JC1060P470C (ESP32-P4) gebaut. Lade `synwave-hmi-<version>-esp32p4-complete.bin` aus den Veröffentlichungen von SYNWAVE-HMI und schreibe sie (dabei wird das Display gelöscht):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -91,6 +92,12 @@ def document(width: int, height: int, title: str, body: str) -> str:
             f'{body}\n</svg>\n')
 
 
+def maturity_of(name: str) -> str:
+    """The maturity in the manifest of the repository; scaffolding when it is not next to this one."""
+    manifest = ROOT / name / "synwave.project.json"
+    return json.loads(manifest.read_text(encoding="utf-8"))["maturity"] if manifest.is_file() else "scaffolding"
+
+
 def banner(entry: dict) -> str:
     name, kind = entry["name"], entry["kind"]
     label = f"SYNWAVE \u00b7 {kind}"
@@ -119,7 +126,7 @@ def banner(entry: dict) -> str:
         "  </g>",
         f'  <g transform="translate(1030 30)"><rect x="0" y="0" width="140" height="24" rx="12" fill="{BLACK}" stroke="{SILVER_DARK}"/>'
         f'<circle cx="16" cy="12" r="4" fill="{RED_BRIGHT}"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle>'
-        f'<text x="29" y="16" font-family="monospace" font-weight="700" font-size="11" fill="{SILVER_LIGHT}">SCAFFOLDING</text></g>',
+        f'<text x="29" y="16" font-family="monospace" font-weight="700" font-size="11" fill="{SILVER_LIGHT}">{maturity_of(name).upper()}</text></g>',
     ))
     return document(1200, 300, f"{name} - SYNWAVE", body)
 

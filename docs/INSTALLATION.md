@@ -1,6 +1,6 @@
 # Installing SYNWAVE
 
-Everything here runs on a computer with simulated data. Nothing transmits and nothing has been tried on SYNWAVE hardware.
+Everything here runs with simulated radio data. Nothing transmits and there is no SYNWAVE radio hardware yet; on a bench, only the screen, the server and Studio have been seen on real hardware.
 
 | What | How | Guide |
 |---|---|---|

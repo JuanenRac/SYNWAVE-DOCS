@@ -186,7 +186,7 @@ Muestra el estado del transmisor, la petición de silencio y las alarmas activas
 
 ## 9. Pantalla de pared
 
-En hardware solo se ha probado esto: el firmware grabado por USB en una pantalla se muestra en ella y la pantalla responde. Sus páginas, el tacto, la red, el enlace USB y las actualizaciones **no se han comprobado en una pantalla**. Está compilado para la Guition JC1060P470C (ESP32-P4). Descarga `synwave-hmi-<version>-esp32p4-complete.bin` de las versiones publicadas de SYNWAVE-HMI y grábalo (esto borra la pantalla):
+En banco solo se ha visto esto: grabado por USB en una pantalla, el firmware arranca, muestra sus páginas y la pantalla responde. La red, el enlace USB y las actualizaciones **no se han comprobado en una pantalla**. Está compilado para la Guition JC1060P470C (ESP32-P4). Descarga `synwave-hmi-<version>-esp32p4-complete.bin` de las versiones publicadas de SYNWAVE-HMI y grábalo (esto borra la pantalla):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin

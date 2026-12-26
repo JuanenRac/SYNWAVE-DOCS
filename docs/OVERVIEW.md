@@ -1,6 +1,6 @@
 # SYNWAVE overview
 
-SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level RF output for external power amplifiers. Every repository is still at the scaffolding stage: what exists runs on a computer with simulated data, and nothing has been tried on SYNWAVE hardware.
+SYNWAVE is a digital FM and DAB transmitter and exciter project with a low-level RF output for external power amplifiers. Most repositories are functional and tested with simulated data; the hardware design repositories are still at the scaffolding stage. On a bench, the screen firmware has been seen running on a display, and the server and Studio run on a Raspberry Pi Compute Module 5 with the radio part simulated. No SYNWAVE radio hardware exists yet.
 
 ## Layers
 
