@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of SYNWAVE-BROADCAST (eight languages): the audio processor, lone sideband stereo and SCA of the simulated multiplex, and its number of tests.
 - README sources of SYNWAVE-SERVER (eight languages): the single programme grid, off as shipped.
 - Architecture page: the equipment profile the factory fixes (FM, DAB or both, and the power model) and what each program shows with it.
 - README sources of SYNWAVE-ENCODER and SYNWAVE-MUX (eight languages): switches and band AGC of the FM audio processor, and the processor as an option of the FM signal engine.
