@@ -10,7 +10,7 @@ All notable changes to this project are documented here.
 - README sources of SYNWAVE-ENCODER (eight languages): GStreamer, VLC and JACK inputs.
 - README sources of SYNWAVE-CONTROL (eight languages): CAN host, I2C rules, messages between two units and the supervisor against the simulated FPGA.
 - README sources of SYNWAVE-RF-ANALYZER and SYNWAVE-OS (eight languages): measurement campaigns and the ITU mask of FM; update agent installed ready, restart and analyzer switch from Studio.
-- README sources: test counts of fifteen repositories as the CI of main runs them.
+- README sources: test counts of fourteen repositories as the CI of main runs them.
 - Shared files: the CodeQL action of the common workflow is the version already merged in most repositories.
 - README sources of SYNWAVE-BROADCAST (eight languages): the FM program with its emergency warning, and the test count.
 - README sources of SYNWAVE-FPGA (eight languages): the emission gate and the joined design as they are now, and the message engine, off from the factory.
