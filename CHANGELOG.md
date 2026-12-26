@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Architecture page: the equipment profile the factory fixes (FM, DAB or both, and the power model) and what each program shows with it.
 - README sources of SYNWAVE-ENCODER and SYNWAVE-MUX (eight languages): switches and band AGC of the FM audio processor, and the processor as an option of the FM signal engine.
 - Shared files: package builds for SYNWAVE-BROADCAST and SYNWAVE-CONTROL (ARM64 programs, to be signed like the other parts).
 
