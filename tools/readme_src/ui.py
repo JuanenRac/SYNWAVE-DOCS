@@ -20,7 +20,6 @@ UI = {
     "glance": L("At a glance", "De un vistazo", "Auf einen Blick", "En un coup d'œil", "In breve", "概要", "概览", "Resumo"),
     "version": L("Version", "Versión", "Version", "Version", "Versione", "バージョン", "版本", "Versão"),
     "maturity": L("Maturity", "Madurez", "Reifegrad", "Maturité", "Maturità", "成熟度", "成熟度", "Maturidade"),
-    "scaffolding": L("Scaffolding", "Fase inicial", "Frühe Phase", "Phase initiale", "Fase iniziale", "初期段階", "初期阶段", "Fase inicial"),
     "stack": L("Stack", "Tecnología", "Technik", "Technologies", "Tecnologie", "技術構成", "技术栈", "Tecnologia"),
     "runs": L("Target", "Destino", "Ziel", "Cible", "Destinazione", "対象", "目标环境", "Destino"),
     "about": L("What it is", "Qué es", "Worum es geht", "De quoi il s'agit", "Che cos'è", "これは何か", "项目简介", "O que é"),

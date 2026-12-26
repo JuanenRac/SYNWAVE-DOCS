@@ -186,7 +186,7 @@ It shows the transmitter state, the mute request and the active alarms, can ackn
 
 ## 9. Wall screen
 
-Only this has been tried on hardware: the firmware written to a display over USB is shown by it and the display responds. Its pages, touch, network, USB link and updates have **not been checked on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download `synwave-hmi-<version>-esp32p4-complete.bin` from the releases of SYNWAVE-HMI and write it (this erases the display):
+On a bench, only this has been seen: written to a display over USB, the firmware starts, shows its pages and the display responds. The network, the USB link and the updates have **not been checked on a display**. It is built for the Guition JC1060P470C (ESP32-P4). Download `synwave-hmi-<version>-esp32p4-complete.bin` from the releases of SYNWAVE-HMI and write it (this erases the display):
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin

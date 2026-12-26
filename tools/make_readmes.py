@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from readme_src.maturity import BENCH, MATURITY, ON_HARDWARE  # noqa: E402
 from readme_src.repos import FEATURES_STARTED, LANGUAGES, REPOS  # noqa: E402
 from readme_src.shots import SHOTS, TITLE  # noqa: E402
 from readme_src.tests import LABEL as TESTS_LABEL, TESTS  # noqa: E402
@@ -165,8 +166,9 @@ THIS_REPO = {'en': 'this repository', 'es': 'este repositorio', 'de': 'dieses Re
 AUTHOR = {"en": "Author", "es": "Autor", "de": "Autor", "fr": "Auteur", "it": "Autore", "ja": "作者", "zh": "作者", "pt": "Autor"}
 
 
-def readme(entry: dict, language: str, version: str) -> str:
+def readme(entry: dict, language: str, version: str, maturity: str = "scaffolding", evidence: str = "none") -> str:
     name, words = entry["name"], REPOS[entry["name"]]
+    on_hardware = evidence in ON_HARDWARE
 
     def ui(key: str) -> str:
         return UI[key][language]
@@ -177,7 +179,7 @@ def readme(entry: dict, language: str, version: str) -> str:
         f'  <img src="https://img.shields.io/badge/License-{"CERN--OHL--S%202.0" if entry["license"] == CERN else "GPL%203.0--or--later"}-D90429.svg" alt="{entry["license"]}">',
         badge("Language", entry["technologies"][0], "5E656E"),
         badge("Version", version, "D90429"),
-        badge("Maturity", "scaffolding", "0B0B0D"),
+        badge("Maturity", maturity, "0B0B0D"),
     ))
     del license_label
     build, test = commands(entry)
@@ -187,11 +189,12 @@ def readme(entry: dict, language: str, version: str) -> str:
         + f" - {REPOS[other['name']]['what'][language]}" for other in REPOSITORIES)
     related = FAMILY_INTRO[language] + "\n\n" + family
     sections = "".join(f"### {heading[language]}\n\n{body[language]}\n\n" for heading, body in words.get("sections", ()))
-    status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | 🔴 |"))
-    glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {ui('scaffolding')} |",
+    status = "\n".join((f"| {ui('item')} | {ui('state')} |", "|---|---|", f"| {ui('row_skeleton')} | 🟡 |", f"| {ui('row_features')} | {'🟡' if name in FEATURES_STARTED else '💡'} |",f"| {ui('row_hardware')} | {'🟡' if on_hardware else '🔴'} |"))
+    glance = "\n".join(("| | |", "|---|---|", f"| {ui('version')} | `{version}` |", f"| {ui('maturity')} | {MATURITY[maturity][language]} |",
                         f"| {ui('stack')} | {entry['stack']} |", f"| {ui('runs')} | {TARGETS[entry['deployment_target']][language]} |", f"| {ui('license')} | {entry['license']} |"))
     if name in TESTS:
         glance += f"\n| {TESTS_LABEL[language]} | {TESTS[name][0]} ({TESTS[name][1]}) |"
+    honesty = BENCH[name][language] if on_hardware else ui('honesty_text')
     return f"""<p align="center">
   <img src="images/SYNWAVE_BANNER.svg" alt="{name} banner" width="100%">
 </p>
@@ -210,7 +213,7 @@ def readme(entry: dict, language: str, version: str) -> str:
 
 ---
 
-**{ui('honesty')}:** {ui('honesty_text')}
+**{ui('honesty')}:** {honesty}
 
 ---
 
@@ -309,7 +312,8 @@ def assets() -> dict[Path, str]:
     out: dict[Path, str] = {}
     for entry in REPOSITORIES:
         folder = ROOT / entry["name"]
-        version = json.loads((folder / "synwave.project.json").read_text(encoding="utf-8"))["version"]
+        manifest = json.loads((folder / "synwave.project.json").read_text(encoding="utf-8"))
+        version = manifest["version"]
         # the figures and the documentation must be on disk before the tree of the README is listed
         for path, content in ((folder / "images" / "architecture.svg", architecture_svg(entry)), (folder / "docs" / "ARCHITECTURE.md", architecture_md(entry))):
             out[path] = content
@@ -322,7 +326,7 @@ def assets() -> dict[Path, str]:
                 path.write_text("", encoding="utf-8")
         out[folder / "images" / "repository-structure.svg"] = structure_svg(entry["name"])
         for language in LANGUAGES:
-            out[folder / FILE_NAME[language]] = AUTHOR_HEAD.format(name=entry["name"], license=entry["license"]) + readme(entry, language, version)
+            out[folder / FILE_NAME[language]] = AUTHOR_HEAD.format(name=entry["name"], license=entry["license"]) + readme(entry, language, version, manifest["maturity"], manifest["evidence"])
     return out
 
 

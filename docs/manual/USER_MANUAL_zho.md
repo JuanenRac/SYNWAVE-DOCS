@@ -186,7 +186,7 @@ adb install wear/build/outputs/apk/debug/wear-debug.apk
 
 ## 9. 墙面屏幕
 
-在硬件上只试过一点：通过 USB 写入屏幕的固件能够显示，屏幕有响应。其页面、触摸、网络、USB 连接和更新 **尚未在屏幕上验证**。它为 Guition JC1060P470C (ESP32-P4) 编译。从 SYNWAVE-HMI 的发布版本下载 `synwave-hmi-<version>-esp32p4-complete.bin` 并写入（这会擦除屏幕）：
+测试台上只确认过一点：通过 USB 写入屏幕后，固件能启动并显示页面，屏幕有响应。网络、USB 连接和更新 **尚未在屏幕上验证**。它为 Guition JC1060P470C (ESP32-P4) 编译。从 SYNWAVE-HMI 的发布版本下载 `synwave-hmi-<version>-esp32p4-complete.bin` 并写入（这会擦除屏幕）：
 
 ```bash
 python -m esptool --chip esp32p4 -p <port> -b 460800 write-flash 0x0 synwave-hmi-<version>-esp32p4-complete.bin
