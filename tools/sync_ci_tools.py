@@ -592,9 +592,11 @@ ATTEST = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504d
 PACKAGES = {"SYNWAVE-CORE": "wheel", "SYNWAVE-TEST": "wheel", "SYNWAVE-RF-ANALYZER": "wheel", "SYNWAVE-UPDATER": "wheel", "SYNWAVE-SDK": "sdk",
             "SYNWAVE-SERVER": "server", "SYNWAVE-STUDIO": "web", "SYNWAVE-HMI": "idf",
             # parts of the compute module that the update agent installs (docs/API.md of SYNWAVE-SERVER names what each package holds)
-            "SYNWAVE-MUX": "mux", "SYNWAVE-ENCODER": "encoder", "SYNWAVE-TOOLS": "tools", "SYNWAVE-OS": "os"}
+            "SYNWAVE-MUX": "mux", "SYNWAVE-ENCODER": "encoder", "SYNWAVE-TOOLS": "tools", "SYNWAVE-OS": "os",
+            # installed by update_cm5.py of SYNWAVE-OS (tools/radio_cm5.py)
+            "SYNWAVE-BROADCAST": "broadcast", "SYNWAVE-CONTROL": "control"}
 # built for the processor of the compute module
-ARM = ("mux", "encoder")
+ARM = ("mux", "encoder", "broadcast", "control")
 
 PACK_TAR = """          python3 - "out/__NAME__-$VERSION.tgz" <<'PY'
           import gzip, os, sys, tarfile
@@ -702,6 +704,14 @@ def part_steps(kind: str) -> str:
     if kind == "encoder":
         names = ("synwave-encoderd", "synwave-aacenc")
         return build_programs(*names) + run_step("Pack the programs", pack + pack_part("encoder", [(f"build/{n}", n) for n in names]))
+    if kind == "broadcast":
+        names = ("synwave-fm", "synwave-broadcastd")
+        build = run_step("Build the programs", lines_of("cargo build --release --locked", 'test "$(uname -m)" = aarch64'))
+        return build + run_step("Pack the programs", pack + pack_part("broadcast", [(f"target/release/{n}", n) for n in names]))
+    if kind == "control":
+        files = [("build/synwave-supervisor-sim", "synwave-supervisor-sim"),
+                 ("tests/transmitter_limits_example.cfg", "limits.example.cfg")]
+        return build_programs("synwave-supervisor-sim") + run_step("Pack the programs", pack + pack_part("control", files))
     if kind == "tools":
         return run_step("Pack the programs", pack + pack_part("tools", [("src/synwave_tools", "synwave_tools")]))
     return run_step("Pack the files", pack + pack_part("os", [("systemd", "systemd"), ("tools", "tools"), ("config", "config")]))
@@ -725,7 +735,7 @@ def package_steps(entry: dict) -> str:
     if kind == "sdk":
         return setup_python() + setup_node() + wheel + check_wheel + run_step("Check and pack the TypeScript client", lines_of(
             "npm --prefix typescript ci --ignore-scripts", "npm --prefix typescript run typecheck", '(cd typescript && npm pack --pack-destination ../out)', "ls -l out"))
-    if kind in ("mux", "encoder", "tools", "os"):
+    if kind in ("mux", "encoder", "tools", "os", "broadcast", "control"):
         return part_steps(kind)
     if kind == "server":
         return setup_node() + run_step("Install the locked dependencies and build", lines_of(
